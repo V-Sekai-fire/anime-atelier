@@ -77,8 +77,10 @@ test('a staged companion and MCP run outside the checkout without npm, private d
   assert.ok(files.includes(join('scripts','hair-studio','safe-hair.py')))
   assert.ok(files.includes(join('scripts','hair-studio','build-safe-template.py')))
   assert.ok(files.includes(join('public','licenses','SAFE-Hair.txt')))
-  for(const name of ['macos-arm64','macos-x64','windows-x64','windows-cuda'])
-    assert.ok(files.includes(join('services','hair-python',name+'.txt')))
+  for(const path of [['hair-python','pixi.toml'],['hair-python','pixi.lock'],
+    ['hair-python','cuda','pixi.toml'],['hair-python','cuda','pixi.lock'],
+    ['character-tools','pixi.toml'],['character-tools','pixi.lock']])
+    assert.ok(files.includes(join('services',...path)),path.join('/'))
   assert.equal(files.filter(file=>file.endsWith('.png')).length,8)
   const read=file=>readFile(join(stage,file),'utf8')
   assert.deepEqual(JSON.parse(await read('companion/origin.json')),{origin})

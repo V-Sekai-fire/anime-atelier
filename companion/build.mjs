@@ -29,7 +29,7 @@ const sources=[
   'services/character-maps/index.mjs','services/character-maps/bake.mjs','services/character-maps/recipe.json',
   'services/managed-python.mjs',
   'services/character-tools/setup.mjs','services/character-tools/python.mjs','services/character-tools/projection.py','services/character-tools/results.mjs',
-  ...['macos-arm64','macos-x64','windows-x64','linux-x64'].map(name=>'services/character-tools/'+name+'.txt'),
+  'services/character-tools/pixi.toml','services/character-tools/pixi.lock',
   'services/character-head/index.mjs','services/character-head/convert.py',
   ...['rig','dna'].flatMap(group=>['index.mjs','convert.py','recipe.json'].map(file=>'services/character-'+group+'/'+file)),
   'src/math/mesh.js','src/platform/portrait-pigment.js','services/package-download.mjs','services/safe-hair-package.mjs',
@@ -39,7 +39,8 @@ const sources=[
   'scripts/hair-studio/turnaround.mjs','services/safe-hair.mjs','scripts/hair-studio/safe-hair.py',
   'services/safe-hair-setup.mjs','services/safe-hair-assets.mjs','services/safe-hair-python.mjs',
   'scripts/hair-studio/build-safe-template.py','public/licenses/SAFE-Hair.txt',
-  ...['macos-arm64','macos-x64','windows-x64','windows-cuda'].map(name=>'services/hair-python/'+name+'.txt'),
+  'services/hair-python/pixi.toml','services/hair-python/pixi.lock',
+  'services/hair-python/cuda/pixi.toml','services/hair-python/cuda/pixi.lock',
   'scripts/speech/metahuman.py','scripts/speech/requirements.txt',
   ...['solve.py','body.py','body.cpp','fold.py','knit_motion.py','pullover.py','apple_optimizer.py','garment.py','garment_portable.py','setup.sh']
     .map(file=>'scripts/cloth-bake/'+file),

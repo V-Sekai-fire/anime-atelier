@@ -20,23 +20,25 @@ async function sandbox(t){
   return dir
 }
 
-test('character tools pin CPython 3.12 binary wheels and never request CUDA or the optional hair environment',async()=>{
-  const platforms={'darwin-arm64':'arm64','darwin-x64':'x86_64','win32-x64':'win_amd64','linux-x64':'x86_64'}
-  for(const [platform,suffix] of Object.entries(platforms)){
+test('character tools pin the pixi installer and a conda-forge lock for CPython 3.12 with NumPy and SciPy on every platform',async()=>{
+  for(const platform of ['darwin-arm64','darwin-x64','win32-x64','linux-x64']){
     const target=pythonTargets[platform]
     assert.match(target.sha256,/^[a-f0-9]{64}$/)
     assert.ok(target.size>0)
-    const lock=new URL('../../services/character-tools/'+target.wheels+'.txt',import.meta.url)
-    const names=[]
-    for(const item of (await readFile(lock,'utf8')).trim().split(/\r?\n/)){
-      assert.match(item,/^https:\/\/files\.pythonhosted\.org\/packages\/\S+\.whl --hash=sha256:[a-f0-9]{64}$/)
-      const wheel=new URL(item.split(' ')[0]).pathname.split('/').at(-1)
-      assert.match(wheel,/-cp312-cp312-/)
-      assert.ok(wheel.endsWith(suffix+'.whl'))
-      names.push(wheel.split('-')[0])
-    }
-    assert.deepEqual(names,['numpy','scipy',...platform==='win32-x64'?['msvc_runtime']:[]])
+    assert.match(target.archive,/^pixi-.+\.(tar\.gz|zip)$/)
   }
+  const lock=await readFile(new URL('../../services/character-tools/pixi.lock',import.meta.url),'utf8')
+  for(const subdir of ['linux-64','osx-64','osx-arm64','win-64'])
+    for(const [name,semver] of [['python','3.12.15'],['numpy','2.5.5'],['scipy','1.18.1']])
+      assert.ok(new RegExp('/conda-forge/'+subdir+'/'+name+'-'+semver.replace(/\./g,'\\.')+'-').test(lock),
+        'lock is missing '+name+' '+semver+' for '+subdir)
+  // Every pinned package comes from conda-forge and carries a sha256. The
+  // conversion tools never pull a PyPI wheel, CUDA, or the hair environment.
+  const urls=[...new Set(lock.match(/https:\/\/\S+\.(conda|tar\.bz2)/g)||[])]
+  assert.ok(urls.length>0)
+  for(const url of urls)assert.ok(url.startsWith('https://conda.anaconda.org/conda-forge/'),'unexpected host '+url)
+  assert.ok((lock.match(/sha256: [a-f0-9]{64}/g)||[]).length>=urls.length)
+  assert.doesNotMatch(lock,/pypi:|cuda|pytorch/i)
 })
 
 test('CLI diagnostics stay offline and reject invalid commands and bad overrides without writing',async t=>{
@@ -51,7 +53,7 @@ test('CLI diagnostics stay offline and reject invalid commands and bad overrides
 })
 
 // The synthetic Python probe below is a POSIX script.
-const previous={'darwin-arm64':'592556faf3ec758b','darwin-x64':'f2ec91bde9f03a18','linux-x64':'b67a9add07dc2860'}
+const previous={'darwin-arm64':'3f9bde0f0ba1e2da','darwin-x64':'eda2e13886f99047','linux-x64':'92c7e43a4bbc8a47'}
 const revision=previous[process.platform+'-'+process.arch]
 test('offline checks reuse the previous environment only if it still passes the Python probe',{
   skip:!revision||process.platform==='darwin'&&parseInt(release())<23
@@ -95,7 +97,7 @@ test('truncated installer cannot publish an interpreter',async t=>{
   const code=`
     import {setupCharacterTools} from './services/character-tools/setup.mjs'
     globalThis.fetch=async url=>{
-      if(!url.startsWith('https://github.com/astral-sh/uv/'))throw Error('Unexpected request')
+      if(!url.startsWith('https://github.com/prefix-dev/pixi/'))throw Error('Unexpected request')
       return new Response('truncated')
     }
     await setupCharacterTools()

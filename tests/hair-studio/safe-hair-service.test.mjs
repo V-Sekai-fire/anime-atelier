@@ -38,9 +38,9 @@ test('local jobs deduplicate, reject overlap, clean up and return a bounded bina
       await mkdir(join(home,dirname(path)),{recursive:true})
       await writeFile(join(home,path),'fixture')
     }
-    await mkdir(join(home,'env/.venv/bin'),{recursive:true})
-    await symlink(process.execPath,join(home,'env/.venv/bin/node'))
-    await writeFile(join(home,'env/.venv/bin/python'),`#!/usr/bin/env node
+    await mkdir(join(home,'env/.pixi/envs/default/bin'),{recursive:true})
+    await symlink(process.execPath,join(home,'env/.pixi/envs/default/bin/node'))
+    await writeFile(join(home,'env/.pixi/envs/default/bin/python'),`#!/usr/bin/env node
 const fs=require('node:fs')
 fs.writeFileSync(process.argv.at(-1)+'/scratch',process.cwd())
 const id=fs.readFileSync('portrait')[3]
