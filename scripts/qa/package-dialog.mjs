@@ -29,7 +29,7 @@ try{
       // must work with either response and never schedule that import.
       if(url===characterBase)return Response.json({present,installed,canImport:posts.length?true:undefined})
       const item=catalog.find(x=>x.route===url)
-      if(!item||init.method!=='POST'||init.headers['X-Humanoit']!==item.revision)throw Error('Unexpected request')
+      if(!item||init.method!=='POST'||init.headers['X-Atelier']!==item.revision)throw Error('Unexpected request')
       posts.push(item.id)
       if(posts.length===2)return new Promise((_,reject)=>{
         init.signal.addEventListener('abort',()=>reject(init.signal.reason),{once:true})

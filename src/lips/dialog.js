@@ -126,7 +126,7 @@ export function openLipDialog(ctx,fromFront=false){
     swap.hidden=!output?.generated
     swap.disabled=busy
     swap.lastChild.textContent=useAI?'Use local surface':'Use generated surface'
-    aiNote.textContent=!connected?'Connect Humanoit Companion for optional Nano Banana generation. The local surface is ready to use.':
+    aiNote.textContent=!connected?'Connect Anime Atelier Companion for optional Nano Banana generation. The local surface is ready to use.':
       service?.available?'One paid Google request sends only the chart shown here. Generated relief is an estimate.':
       service?.message||(web?'Check Nano Banana availability before generating.':'Checking the local image service…')
     gen.lastChild.textContent=output?.generated?'Regenerate with Nano Banana':'Generate with Nano Banana'

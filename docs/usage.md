@@ -1,6 +1,6 @@
-# Humanoit Usage
+# Anime Atelier Usage
 
-Open [the private dashboard](https://humanoit.dev/usage/) after reporting is enabled. Enter the 64-character password from the Railway web service variable `HUMANOIT_USAGE_PASSWORD`. The browser stays signed in for 30 days from sign-in. **Sign out** revokes this session. Rotating the password invalidates existing sessions. Refresh to update the totals. The dashboard shows the latest 30 UTC days. [Download the full history](https://humanoit.dev/usage/daily.csv) or read the same aggregates at [report.json](https://humanoit.dev/usage/report.json) in the same signed-in browser.
+Open [the private dashboard](https://atelier.chibifire.com/usage/) after reporting is enabled. Enter the 64-character password from the Railway web service variable `ANIME_ATELIER_USAGE_PASSWORD`. The browser stays signed in for 30 days from sign-in. **Sign out** revokes this session. Rotating the password invalidates existing sessions. Refresh to update the totals. The dashboard shows the latest 30 UTC days. [Download the full history](https://atelier.chibifire.com/usage/daily.csv) or read the same aggregates at [report.json](https://atelier.chibifire.com/usage/report.json) in the same signed-in browser.
 
 ## Reading the Numbers
 
@@ -19,7 +19,7 @@ There are no sign-ins for editor users. A shared browser can undercount people. 
 
 ## Data and Controls
 
-The official website uses one random ID in local storage (`humanoit.usage`). To stop future reporting and remove that ID, switch off **About Humanoit → Include this browser in usage counts**. Re-enabling starts with a fresh identity on the next load. The client skips other origins, automation marked by WebDriver, Do Not Track, Global Privacy Control and unavailable storage.
+The official website uses one random ID in local storage (`atelier.usage`). To stop future reporting and remove that ID, switch off **About Anime Atelier → Include this browser in usage counts**. Re-enabling starts with a fresh identity on the next load. The client skips other origins, automation marked by WebDriver, Do Not Track, Global Privacy Control and unavailable storage.
 
 For usage counts the browser sends only the ID and milestone to the same site without credentials or a referrer. The database retains a SHA-256 hash of the ID and the latest UTC day for each milestone, plus aggregate daily totals. It keeps these across releases to recognize returning browsers. There is no click history, recording, project data, URL, typed content or IP address in that database. The HTTP handler uses addresses in memory for up to one minute to limit submissions. This feature operates independently of the optional Stripe payment webhook and sends nothing to PostHog.
 
@@ -27,8 +27,8 @@ The dashboard uses a separate 30-day session cookie scoped to `/usage/` with `Se
 
 ## Enable on the Authorized Website Release
 
-1. Use the [prepared release](companion.md#hosting-the-prepared-editor) for Humanoit production, service `web`. Keep a single replica. Attach a dedicated [Railway volume](https://docs.railway.com/volumes/reference) at `/data` and enable daily backups. A volume can briefly interrupt service on redeploy. Keep the existing Companion bucket separate.
-2. Set a fresh random server-only `HUMANOIT_USAGE_PASSWORD` (32 cryptographically random bytes encoded as 64 lowercase hexadecimal characters). Keep it in Railway. Never put it in a URL, a Vite variable or a build. The server uses Railway's automatic `RAILWAY_VOLUME_MOUNT_PATH` and will not write to an ephemeral fallback. The Docker image defaults to user `node`. For a root-owned volume use Railway's `RAILWAY_RUN_UID=0` override with this build. Startup prepares only `/data/usage` and drops privileges to the image's Node UID and GID 1000 before serving requests. Remove that override before reverting to a build without this startup code.
+1. Use the [prepared release](companion.md#hosting-the-prepared-editor) for Anime Atelier production, service `web`. Keep a single replica. Attach a dedicated [Railway volume](https://docs.railway.com/volumes/reference) at `/data` and enable daily backups. A volume can briefly interrupt service on redeploy. Keep the existing Companion bucket separate.
+2. Set a fresh random server-only `ANIME_ATELIER_USAGE_PASSWORD` (32 cryptographically random bytes encoded as 64 lowercase hexadecimal characters). Keep it in Railway. Never put it in a URL, a Vite variable or a build. The server uses Railway's automatic `RAILWAY_VOLUME_MOUNT_PATH` and will not write to an ephemeral fallback. The Docker image defaults to user `node`. For a root-owned volume use Railway's `RAILWAY_RUN_UID=0` override with this build. Startup prepares only `/data/usage` and drops privileges to the image's Node UID and GID 1000 before serving requests. Remove that override before reverting to a build without this startup code.
 3. Verify deployment success. Expect a 204 for `HEAD /activity`, a sign-in form at `/usage/`, a 401 for unauthenticated `GET /usage/report.json` and a 200 for the signed-in report. Check the totals and CSV without creating synthetic production activity. Confirm persistence on the next deployment. If storage is missing or initialization fails, the usage endpoints return 404 and the editor remains available. Review the web service startup logs.
 4. Back up the volume before replacing it. Retain the SQLite database with its WAL files. A CSV contains aggregates only and cannot restore browser deduplication.
 

@@ -769,7 +769,7 @@ def main():
     assets = home / "assets"
     if options.probe:
         return probe(assets, device)
-    pigment = os.environ.get("HUMANOIT_HAIR_PIGMENT") == "1"
+    pigment = os.environ.get("ANIME_ATELIER_HAIR_PIGMENT") == "1"
     export(work, *solve(source, assets, device, pigment))
 
 

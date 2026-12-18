@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // The desktop application: one process that serves the static editor and runs
-// the Companion beside it, so opening Humanoit is all a user has to do. The
+// the Companion beside it, so opening Anime Atelier is all a user has to do. The
 // Companion's grants and downloaded character files stay where they have always
-// been, under ~/Humanoit/PrivateAssets.
+// been, under ~/atelier/PrivateAssets.
 import {app, BrowserWindow, dialog, Menu, shell} from 'electron'
 import {spawn} from 'node:child_process'
 import {createServer} from 'node:net'
@@ -10,6 +10,7 @@ import {once} from 'node:events'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {webServer} from '../deploy/web.mjs'
+import {appIdentity,squirrel,startUpdates} from './squirrel.mjs'
 
 // The editor's CORS allow-list names these ports, so the window's origin is one
 // of them and Companion accepts the pairing without an extra setting.
@@ -40,7 +41,7 @@ function startCompanionProcess(){
     stdio:['ignore','inherit','inherit']
   })
   child.on('exit',code=>{
-    if(code)console.error('Humanoit Companion exited with '+code)
+    if(code)console.error('Anime Atelier Companion exited with '+code)
   })
   return child
 }
@@ -59,10 +60,14 @@ async function startEditor(){
     await listen(server,port)
     return {server,port}
   }
-  throw Error('Ports '+editorPorts.join(', ')+' are in use. Close the other Humanoit windows and reopen.')
+  throw Error('Ports '+editorPorts.join(', ')+' are in use. Close the other Anime Atelier windows and reopen.')
 }
 
 async function main(){
+  // Squirrel launches the application once per install step. Those runs create
+  // or remove the shortcut and end; they do not open a window.
+  if(squirrel())return
+  appIdentity()
   const companion=await startCompanion()
   const {server,port}=await startEditor()
 
@@ -71,7 +76,7 @@ async function main(){
   Menu.setApplicationMenu(null)
   const window=new BrowserWindow({
     width:1440,height:900,backgroundColor:'#101014',
-    title:'Humanoit',autoHideMenuBar:true,
+    title:'Anime Atelier',autoHideMenuBar:true,
     webPreferences:{contextIsolation:true,sandbox:true,spellcheck:false}
   })
   // The editor pairs through a pop-up it opens as about:blank and then points at
@@ -84,7 +89,7 @@ async function main(){
     return {action:'deny'}
   })
   await window.loadURL('http://127.0.0.1:'+port+'/editor')
-  console.log('Humanoit editor at http://127.0.0.1:'+port+'/editor, Companion on '+
+  console.log('Anime Atelier editor at http://127.0.0.1:'+port+'/editor, Companion on '+
               (companion.running?'the running instance':'a child process, port '+companionPort))
 
   const stop=()=>{
@@ -94,11 +99,13 @@ async function main(){
   }
   window.on('closed',()=>{stop();app.quit()})
   app.on('before-quit',stop)
+  // The installed application keeps itself current; a checkout does not.
+  startUpdates()
 }
 
 app.on('window-all-closed',()=>app.quit())
 main().catch(error=>{
   console.error(error.message)
-  dialog?.showMessageBoxSync?.({type:'error',message:'Humanoit did not start',detail:error.message})
+  dialog?.showMessageBoxSync?.({type:'error',message:'Anime Atelier did not start',detail:error.message})
   app.exit(1)
 })

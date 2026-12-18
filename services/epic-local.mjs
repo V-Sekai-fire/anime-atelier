@@ -12,9 +12,9 @@ import sources from './body-sources.json' with {type:'json'}
 const allowed=new Set(runtime.map(key=>'/'+key))
 const local=new Set(['127.0.0.1','::1','::ffff:127.0.0.1'])
 const mime={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}
-const manifest='/api/humanoit/epic-tables'
-const detail='/api/humanoit/body-detail'
-const athletic='/api/humanoit/athletic-body'
+const manifest='/api/atelier/epic-tables'
+const detail='/api/atelier/body-detail'
+const athletic='/api/atelier/athletic-body'
 const textures=new Map(sources.textures.map((_,i)=>[detail+'/'+i,i]))
 textures.set(detail,2)
 
@@ -65,6 +65,6 @@ export async function epicRequest(req,res,next){
   }
 }
 export const epicLocal={
-  name:'humanoit-private-character-data',
+  name:'atelier-private-character-data',
   configureServer(server){server.middlewares.use(epicRequest)}
 }

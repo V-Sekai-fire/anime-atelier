@@ -15,7 +15,7 @@ import {companionCommand} from '../../src/platform/web/install-command.js'
 
 const origin='http://localhost:5848'
 const sha256='0123456789abcdef'.repeat(4)
-const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
 const data=(extra={})=>({protocol:1,downloads:[{platform:'cli',arch:'any',size:15000,sha256,file,...extra}]})
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex')
 
@@ -32,7 +32,7 @@ test('copy one command pinned to this editor and download, without evaluating ma
     const runtime=command.indexOf('https://nodejs.org/dist/')
     assert(runtime>command.indexOf(sha256))
     assert(runtime<command.indexOf(platform==='windows'?'tar.exe -xf':'tar -xzf'))
-    assert(command.includes('Humanoit/Tools'))
+    assert(command.includes('Anime Atelier/Tools'))
     assert(!/sudo|\bwinget\b|\bbrew\b|Invoke-Expression|\biex\b/i.test(command))
   }
   assert.match(companionCommand(data(),'https://editor.example','macos').command,/https:\/\/editor\.example\//)
@@ -48,11 +48,11 @@ const run=promisify(execFile)
 const windows=process.platform==='win32'
 const mac=process.platform==='darwin'
 async function localCommand(t){
-  const home=await realpath(await mkdtemp(join(tmpdir(),'humanoit bootstrap-')))
+  const home=await realpath(await mkdtemp(join(tmpdir(),'atelier bootstrap-')))
   t.after(()=>rm(home,{recursive:true,force:true}))
-  const bytes=zipSync({'Humanoit Companion/install.mjs':strToU8('console.log("BOOT "+process.execPath)')})
+  const bytes=zipSync({'Anime Atelier Companion/install.mjs':strToU8('console.log("BOOT "+process.execPath)')})
   const sha256=createHash('sha256').update(bytes).digest('hex')
-  const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+  const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
   const server=createServer((req,res)=>res.end(bytes))
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
@@ -67,7 +67,7 @@ test('the copied command uses a compatible installed Node without touching a pri
   const {home,start}=await localCommand(t)
   await symlink(process.execPath,join(home,'node'))
   assert((await start()).stdout.includes('BOOT '+process.execPath))
-  assert(!(await readdir(home)).includes('Humanoit'))
+  assert(!(await readdir(home)).includes('Anime Atelier'))
 })
 
 test('a failed runtime probe triggers a verified install and a corrupt archive cannot run', {skip:windows},async t=>{
@@ -87,7 +87,7 @@ test('a failed runtime probe triggers a verified install and a corrupt archive c
     assert(!error.stdout.includes('BOOT '))
     return true
   })
-  assert(!(await readdir(home)).includes('Humanoit'))
+  assert(!(await readdir(home)).includes('Anime Atelier'))
 })
 
 test('download Node from the publisher once, verify reuse and reject a changed executable', {
@@ -97,7 +97,7 @@ test('download Node from the publisher once, verify reuse and reject a changed e
   await writeFile(join(home,'node'),'#!/bin/sh\nexit 1\n',{mode:0o700})
   const first=await start()
   const binary=first.stdout.match(/^BOOT (.+)$/m)?.[1]
-  assert(binary?.startsWith(join(home,'Humanoit','Tools','node-v')))
+  assert(binary?.startsWith(join(home,'Anime Atelier','Tools','node-v')))
   assert.equal(await realpath(binary),binary)
   assert.match(first.stdout,/node.tgz: OK/)
   const second=await start()
@@ -121,31 +121,31 @@ test('the browser build needs no native launcher and has no deployment grant by 
   assert.equal(companionCommand(manifest,origin,'macos').size,archive.length)
   const files=unzipSync(archive)
   const [item]=manifest.downloads
-  assert.equal(item.installerSha256,hash(files['Humanoit Companion/install.mjs']))
+  assert.equal(item.installerSha256,hash(files['Anime Atelier Companion/install.mjs']))
   for(const platform of ['macos','windows','linux']){
     const {command}=companionCommand(manifest,origin,platform)
-    assert(command.includes('Humanoit/Companion/'+item.sha256.slice(0,16)))
+    assert(command.includes('Anime Atelier/Companion/'+item.sha256.slice(0,16)))
     assert(command.includes(item.installerSha256))
     assert(command.indexOf(item.installerSha256)<command.indexOf('curl'))
-    assert(command.includes('humanoit-node.'))
+    assert(command.includes('atelier-node.'))
     if(platform==='windows'){
       assert(command.includes('Get-FileHash -Algorithm SHA256 -LiteralPath $entry'))
       assert(command.includes("$bundle=Join-Path $tmp 'node.zip'"))
     }
   }
   for(const path of ['install.mjs','companion/main.mjs','companion/windows/setup.mjs','mcp/server.mjs'])
-    assert(files['Humanoit Companion/'+path]?.length)
+    assert(files['Anime Atelier Companion/'+path]?.length)
   assert(!Object.keys(files).some(name=>/origin\.json|\/bin\/|\.app\/|\/PrivateAssets\//.test(name)))
 })
 
 test('the same command recovers interrupted setup, then starts the verified copy offline without setup', {skip:windows},async t=>{
-  const home=await realpath(await mkdtemp(join(tmpdir(),"humanoit's home-")))
+  const home=await realpath(await mkdtemp(join(tmpdir(),"atelier's home-")))
   t.after(()=>rm(home,{recursive:true,force:true}))
   const built=new Map()
   await buildCli(({fileName,source})=>built.set(fileName,source))
   const manifest=JSON.parse(built.get('companion/manifest.json'))
   const [item]=manifest.downloads
-  const release=join(home,'Humanoit','Companion',item.sha256.slice(0,16))
+  const release=join(home,'Anime Atelier','Companion',item.sha256.slice(0,16))
   const server=createServer((req,res)=>res.end(built.get('companion/'+item.file)))
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
@@ -157,11 +157,11 @@ test('the same command recovers interrupted setup, then starts the verified copy
   const hook=join(home,'offline.mjs')
   await writeFile(hook,"import {Server} from 'node:net'\nServer.prototype.listen=function(port){console.log('BOOT '+port);return this}")
   const python=join(home,'test-python')
-  const env={HOME:home,TMPDIR:home,PATH:home+':'+process.env.PATH,HUMANOIT_CHARACTER_PYTHON:python,
+  const env={HOME:home,TMPDIR:home,PATH:home+':'+process.env.PATH,ANIME_ATELIER_CHARACTER_PYTHON:python,
     NODE_OPTIONS:'--import='+pathToFileURL(hook).href}
   await symlink(process.execPath,join(home,'node'))
   const start=(text=command)=>run(mac?'/bin/zsh':'/bin/sh',['-c',text],{cwd:home,env,timeout:30000})
-  await assert.rejects(start(),error=>/HUMANOIT_CHARACTER_PYTHON/.test(error.stderr))
+  await assert.rejects(start(),error=>/ANIME_ATELIER_CHARACTER_PYTHON/.test(error.stderr))
   server.close()
   const main=join(release,'companion/main.mjs')
   const installed=await stat(main)
@@ -176,7 +176,7 @@ test('the same command recovers interrupted setup, then starts the verified copy
   assert(shortcut?.includes(item.installerSha256))
   for(const text of [command,shortcut]){
     const {stdout}=await start(text)
-    assert.match(stdout,/Starting Humanoit Companion from/)
+    assert.match(stdout,/Starting Anime Atelier Companion from/)
     assert.match(stdout,/BOOT 5868/)
     assert.doesNotMatch(stdout,/Preparing local tools|installed in/)
   }
@@ -186,7 +186,7 @@ test('the same command recovers interrupted setup, then starts the verified copy
     const {stdout}=await run('/bin/sh',['-c',linux],{cwd:home,env,timeout:30000})
     assert.match(stdout,/BOOT 5868/)
   }
-  assert.deepEqual(await readdir(join(home,'Humanoit/Companion')),[item.sha256.slice(0,16)])
+  assert.deepEqual(await readdir(join(home,'Anime Atelier/Companion')),[item.sha256.slice(0,16)])
   assert.equal((await stat(main)).ino,installed.ino)
   // A missing private runtime must never overwrite files in the calling folder.
   await unlink(join(home,'mktemp'))
@@ -198,7 +198,7 @@ test('the same command recovers interrupted setup, then starts the verified copy
   assert.equal(await readFile(join(home,'node.tgz'),'utf8'),'keep this')
   const arch=(await run('uname',['-m'])).stdout.trim()
   const pkg=command.match(/pkg=(node-[^;]+)/g).find(value=>value.endsWith(/arm64|aarch64/.test(arch)?'-arm64':'-x64'))
-  const tools=join(home,'Humanoit/Tools',pkg.slice(4),'bin')
+  const tools=join(home,'Anime Atelier/Tools',pkg.slice(4),'bin')
   await mkdir(tools,{recursive:true})
   await writeFile(join(tools,'node'),'#!/bin/sh\necho UNVERIFIED\n',{mode:0o700})
   await assert.rejects(start(),error=>/Check the cached runtime/.test(error.stderr)&&!error.stdout.includes('UNVERIFIED'))
@@ -226,7 +226,7 @@ test('failed or corrupt downloads cannot get as far as unpacking', {skip:process
   const base='http://127.0.0.1:'+server.address().port
   const {command}=companionCommand(data(),base,process.platform==='darwin'?'macos':'linux')
   for(status of [200,404]){
-    const home=await mkdtemp(join(tmpdir(),'humanoit test-'))
+    const home=await mkdtemp(join(tmpdir(),'atelier test-'))
     t.after(()=>rm(home,{recursive:true,force:true}))
     const child=spawn('/bin/sh',['-c',command],{cwd:home,env:{HOME:home,TMPDIR:home,PATH:process.env.PATH}})
     let output=''
@@ -234,6 +234,6 @@ test('failed or corrupt downloads cannot get as far as unpacking', {skip:process
     const [code]=await once(child,'close')
     assert.notEqual(code,0)
     assert.match(output,status===200?/FAILED|did NOT match/:/404/)
-    assert(!(await readdir(home)).includes('Humanoit'))
+    assert(!(await readdir(home)).includes('Anime Atelier'))
   }
 })

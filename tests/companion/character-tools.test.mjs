@@ -43,7 +43,7 @@ test('CLI diagnostics stay offline and reject invalid commands and bad overrides
   await assert.rejects(run(process.execPath,[cli,'--check'],{env}),/missing or incomplete|Automatic Python setup/)
   await assert.rejects(run(process.execPath,[cli,'--install','--other'],{env}),/Use setup.mjs/)
   await assert.rejects(run(process.execPath,[cli,'--install','--with-decoder'],{env}),/Use setup.mjs/)
-  env.HUMANOIT_CHARACTER_PYTHON='relative'
+  env.ANIME_ATELIER_CHARACTER_PYTHON='relative'
   await assert.rejects(run(process.execPath,[cli,'--install'],{env}),/absolute Python path/)
   assert.deepEqual(await readdir(home),[])
 })
@@ -58,7 +58,7 @@ test('offline checks reuse the previous environment only if it still passes the 
   const python=managedPython(join(folder,'py-abcdef'))
   await mkdir(dirname(python),{recursive:true})
   await writeFile(join(folder,'current'),'py-abcdef')
-  const env={HUMANOIT_PACKAGES_ROOT:root,HOME:root}
+  const env={ANIME_ATELIER_PACKAGES_ROOT:root,HOME:root}
   await writeFile(python,'#!/bin/sh\n[ "$1" = "-IB" ] && [ "$2" = "-c" ] && [ -n "$3" ]\n',{mode:0o700})
   const {stdout}=await run(process.execPath,[cli,'--check'],{env})
   assert.ok(stdout.includes(python))
@@ -100,7 +100,7 @@ test('truncated installer cannot publish an interpreter',async t=>{
   `
   await assert.rejects(run(process.execPath,['--input-type=module','--eval',code],{
     cwd:fileURLToPath(new URL('../..',import.meta.url)),env:{
-      HOME:root,USERPROFILE:root,SystemRoot:process.env.SystemRoot,HUMANOIT_PACKAGES_ROOT:root
+      HOME:root,USERPROFILE:root,SystemRoot:process.env.SystemRoot,ANIME_ATELIER_PACKAGES_ROOT:root
     }
   }),/integrity check|Automatic Python setup/)
   for(const folder of await readdir(root)){

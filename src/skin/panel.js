@@ -165,12 +165,12 @@ export function skinPanel({read,change,base,saved,resetLabel,focus,stage,view,on
       if(item.size>1.4e6)throw Error()
       const values=readSkinFile(JSON.parse(await item.text()))
       if(root.isConnected)edit(look=>Object.assign(look,values))
-    }catch{status.textContent='Choose a Humanoit skin JSON saved from this panel.'}
+    }catch{status.textContent='Choose an Anime Atelier skin JSON saved from this panel.'}
     file.value=''
   }
   save.onclick=()=>{
-    const data=JSON.stringify({format:'humanoit-skin-1',skin:skinValues(read())},null,2)
-    download(data,'Humanoit-skin.json','application/json')
+    const data=JSON.stringify({format:'atelier-skin-1',skin:skinValues(read())},null,2)
+    download(data,'Anime Atelier-skin.json','application/json')
   }
   refresh()
   return {root,refresh,clearView:()=>{

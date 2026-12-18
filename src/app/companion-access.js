@@ -22,7 +22,7 @@ export function accessNotice(access,signal){
       (tried?'Access is still blocked. Check this site’s permissions.':'Allow this site to reach apps on your computer.'):
       busy?'Choose Allow in the prompt near the address bar.':
       tried?'No prompt? Follow the steps below.':
-      'Humanoit needs permission to reach Companion on this computer. Choose Allow when your browser asks.'
+      'Anime Atelier needs permission to reach Companion on this computer. Choose Allow when your browser asks.'
     notice.classList.toggle('can-request',!access.denied&&!tried)
     action.disabled=busy
     action.lastElementChild.textContent=busy?'Waiting…':access.denied?'Check again':tried?'Try again':'Request access'

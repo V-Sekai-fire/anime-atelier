@@ -1,6 +1,6 @@
 // First-party counts only. No URLs, file names, event targets or key values.
-const key='humanoit.usage'
-const hosted=()=>location.origin==='https://humanoit.dev'
+const key='atelier.usage'
+const hosted=()=>location.origin==='https://atelier.chibifire.com'
 const privateMode=()=>navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true
 const options={credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'}
 

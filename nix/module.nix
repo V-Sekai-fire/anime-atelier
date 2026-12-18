@@ -1,26 +1,26 @@
 # SPDX-License-Identifier: MIT
-# Humanoit as a NixOS service: the static editor over HTTP and the Companion
+# Anime Atelier as a NixOS service: the static editor over HTTP and the Companion
 # that fetches character packages onto this machine. The desktop shell is a
-# package (bin/humanoit), not a service — it needs a screen.
+# package (bin/atelier), not a service — it needs a screen.
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.services.humanoit;
+  cfg = config.services.atelier;
 in {
-  options.services.humanoit = {
-    enable = lib.mkEnableOption "the Humanoit editor and Companion";
+  options.services.atelier = {
+    enable = lib.mkEnableOption "the Anime Atelier editor and Companion";
 
-    package = lib.mkPackageOption pkgs "humanoit" { nullable = true; };
+    package = lib.mkPackageOption pkgs "atelier" { nullable = true; };
 
     user = lib.mkOption {
       type = lib.types.str;
-      default = "humanoit";
+      default = "atelier";
       description = "Account both services run as. Its home holds the packages Companion downloads.";
     };
 
     group = lib.mkOption {
       type = lib.types.str;
-      default = "humanoit";
+      default = "atelier";
     };
 
     web = {
@@ -30,7 +30,7 @@ in {
     };
 
     companion = {
-      enable = lib.mkEnableOption "the Humanoit Companion" // { default = true; };
+      enable = lib.mkEnableOption "the Anime Atelier Companion" // { default = true; };
       # The Companion listens on 127.0.0.1:5868 and the editor's CORS allow-list
       # names the editor ports below, so neither port is configurable here.
     };
@@ -41,7 +41,7 @@ in {
       assertions = [
         {
           assertion = cfg.web.port != 5868;
-          message = "services.humanoit.web.port must not be 5868: that is the Companion's port.";
+          message = "services.atelier.web.port must not be 5868: that is the Companion's port.";
         }
       ];
 
@@ -50,18 +50,18 @@ in {
         group = cfg.group;
         home = "/var/lib/${cfg.user}";
         createHome = true;
-        description = "Humanoit editor and Companion";
+        description = "Anime Atelier editor and Companion";
       };
       users.groups.${cfg.group} = { };
     }
 
     (lib.mkIf cfg.web.enable {
-      systemd.services.humanoit-web = {
-        description = "Humanoit static editor";
+      systemd.services.atelier-web = {
+        description = "Anime Atelier static editor";
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
         serviceConfig = {
-          ExecStart = "${cfg.package}/bin/humanoit-web";
+          ExecStart = "${cfg.package}/bin/atelier-web";
           User = cfg.user;
           Group = cfg.group;
           Restart = "on-failure";
@@ -69,7 +69,7 @@ in {
           WorkingDirectory = "/var/lib/${cfg.user}";
           Environment = [
             "PORT=${toString cfg.web.port}"
-            "HUMANOIT_WEB_HOST=${cfg.web.host}"
+            "ANIME_ATELIER_WEB_HOST=${cfg.web.host}"
             "HOME=/var/lib/${cfg.user}"
           ];
           NoNewPrivileges = true;
@@ -82,17 +82,17 @@ in {
     })
 
     (lib.mkIf cfg.companion.enable {
-      systemd.services.humanoit-companion = {
-        description = "Humanoit Companion (package downloads and local solvers)";
+      systemd.services.atelier-companion = {
+        description = "Anime Atelier Companion (package downloads and local solvers)";
         wantedBy = [ "multi-user.target" ];
         after = [ "network.target" ];
         serviceConfig = {
-          ExecStart = "${cfg.package}/bin/humanoit-companion";
+          ExecStart = "${cfg.package}/bin/atelier-companion";
           User = cfg.user;
           Group = cfg.group;
           Restart = "on-failure";
           # Companion keeps grants and downloaded character files under
-          # $HOME/Humanoit/PrivateAssets, so HOME is the state directory.
+          # $HOME/Anime Atelier/PrivateAssets, so HOME is the state directory.
           StateDirectory = cfg.user;
           WorkingDirectory = "/var/lib/${cfg.user}";
           Environment = [ "HOME=/var/lib/${cfg.user}" ];

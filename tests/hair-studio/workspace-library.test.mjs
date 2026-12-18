@@ -82,7 +82,7 @@ const wig=new Uint8Array(encodeAsset({
   src:new Float32Array(stride).fill(.1),fibers:new Float32Array(stride).fill(.1),links:new Uint16Array([0])
 }))
 const synthetic=recipe({...settings('custom'),fit:fitDefaults,pending:false,density:1},wig)
-function refresh(){window.dispatchEvent(new Event('humanoit-projects-changed'))}
+function refresh(){window.dispatchEvent(new Event('atelier-projects-changed'))}
 async function mount(t,list,read,initial={},rows=[]){
   db.clear()
   for(const row of rows)db.set('hair:'+row.id,row)
@@ -215,7 +215,7 @@ test('native IDs match the same hosted project folder only, without rewriting sa
   let folderId=store.id
   const groom={...settings('waves'),libraryId:'folder:local:Waves.hair'}
   const s={look:{hair:'studio',groom},attachments:{},hairHistoryId:'history'}
-  const origin={file:'Character.humanoit',folderId}
+  const origin={file:'Character.atelier',folderId}
   const {ctx,card,calls}=await mount(t,async()=>[row('Waves',{folderId}),row('Bun',{folderId})],null,{s,origin})
   const selected=()=>card().getAttribute('aria-pressed')
   assert.equal(selected(),'true')
@@ -225,7 +225,7 @@ test('native IDs match the same hosted project folder only, without rewriting sa
   await tick()
   assert.equal(selected(),'false')
   folderId='first'
-  ctx.origin={file:'Character.humanoit'}
+  ctx.origin={file:'Character.atelier'}
   refresh()
   await tick()
   assert.equal(selected(),'false')

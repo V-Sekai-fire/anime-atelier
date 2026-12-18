@@ -8,7 +8,7 @@ import {once} from 'node:events'
 import {localMotion,motionRequest} from '../../services/motion-local.mjs'
 
 test('optional captures are limited to local development and exact same-origin requests',async t=>{
-  const tmp=mkdtempSync(join(tmpdir(),'humanoit-motion-'))
+  const tmp=mkdtempSync(join(tmpdir(),'atelier-motion-'))
   const home=process.env.HOME
   process.env.HOME=tmp
   t.after(()=>{
@@ -16,9 +16,9 @@ test('optional captures are limited to local development and exact same-origin r
     else process.env.HOME=home
     rmSync(tmp,{recursive:true,force:true})
   })
-  const demos=env=>JSON.parse(localMotion.config({},env).define.__HUMANOIT_MOTION_DEMOS__)
+  const demos=env=>JSON.parse(localMotion.config({},env).define.__ANIME_ATELIER_MOTION_DEMOS__)
   assert.deepEqual(demos({command:'serve'}),[])
-  const root=join(tmp,'Humanoit','PrivateAssets','Motion')
+  const root=join(tmp,'Anime Atelier','PrivateAssets','Motion')
   const motionFile=name=>join(root,name)
   mkdirSync(root,{recursive:true})
   writeFileSync(motionFile('Sitting.bin'),'demo')

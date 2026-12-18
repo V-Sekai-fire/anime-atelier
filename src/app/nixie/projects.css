@@ -660,7 +660,7 @@ dialog.pg-project-modal {
   padding: 0 14px;
 }
 
-/* Native dialog constraints and compact layouts for Humanoit. */
+/* Native dialog constraints and compact layouts for Anime Atelier. */
 dialog.pg-project-launcher,dialog.pg-project-modal{
   --pg-text-3:#a89b91;--pg-text-4:#998c82;
   color:var(--pg-text);margin:auto

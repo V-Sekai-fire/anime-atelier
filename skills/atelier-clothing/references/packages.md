@@ -1,6 +1,6 @@
 # Clothing package delivery
 
-Read [the current package guide](../../../docs/packages.md#humanoit-content-library) and [repository rules](../../../AGENTS.md). Paths below start at the repository root.
+Read [the current package guide](../../../docs/packages.md#atelier-content-library) and [repository rules](../../../AGENTS.md). Paths below start at the repository root.
 
 ## Choose the route
 

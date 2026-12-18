@@ -11,7 +11,7 @@ const completion=once(video,'exit')
 try{
   const page=await browser.newPage({viewport:{width:1620,height:765}})
   page.on('pageerror',console.error)
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/face-lab.html')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848')+'/face-lab.html')
   await page.waitForFunction(()=>!!window.faceStudio)
   for(let i=0;i<240;i++){
     const png=await page.evaluate(i=>{

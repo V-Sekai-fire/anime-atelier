@@ -104,7 +104,7 @@ test('failed installs and corrupt storage cannot replace valid recipes',()=>{
 
 test('the Silver jewelry manifest and package match Companion pins and reject tampering',async t=>{
   const pack=includedAccessories
-  const root=await mkdtemp(join(tmpdir(),'humanoit-accessories-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-accessories-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const item=contentItems.find(i=>i.id===pack.id)
   assert.equal(item.kind,'accessories')

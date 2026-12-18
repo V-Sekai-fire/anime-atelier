@@ -1,9 +1,9 @@
-Humanoit Companion for Windows
+Anime Atelier Companion for Windows
 
 Start and connect
 1. Choose Extract All on the ZIP. Keep the extracted files together.
-2. Double-click Start Humanoit Companion.cmd. Leave its window open.
-3. In the Humanoit editor, choose Connect. Allow local network access if
+2. Double-click Start Anime Atelier Companion.cmd. Leave its window open.
+3. In the Anime Atelier editor, choose Connect. Allow local network access if
    prompted. Check the address in the popup and approve only your editor.
 
 Stop and remove
@@ -15,7 +15,7 @@ Optional portrait hair generation (Windows 10 or later, x64)
 Connect the editor and open Settings > Integrations > Companion. Choose
 Set up hair generation. Review the research-only terms and download sizes
 before starting. Python and the required models install in a separate
-folder under %LOCALAPPDATA%\Humanoit\safe-hair. Keep Companion running
+folder under %LOCALAPPDATA%\atelier\safe-hair. Keep Companion running
 while it installs and tests the models. Compatible NVIDIA systems can
 use CUDA. Other supported systems use the CPU. See the SAFE-Hair notice
 in public\licenses for usage restrictions and credits.
@@ -35,7 +35,7 @@ NeDO and its dependencies. Setup tests the CPU solver and selects CUDA
 for garments when the local test succeeds. Other PCs can use CPU mode.
 When the checks finish, start the companion and connect again.
 
-The optional solver files stay under %LOCALAPPDATA%\Humanoit\cloth-bake
+The optional solver files stay under %LOCALAPPDATA%\atelier\cloth-bake
 unless you set FORMA_NEDO_HOME. Keep them when updating the portable app.
 Python and compiler caches are separate. Removing the portable app leaves
 your solver files, project data and settings in place.

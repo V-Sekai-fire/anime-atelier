@@ -10,7 +10,7 @@ const expected=readZmod(await readFile(file))
 const browser=await chromium.launch({channel:'chrome',headless:true})
 const page=await browser.newPage({viewport:{width:1580,height:990},reducedMotion:'reduce'})
 const output='output/playwright/clothing-zmod'
-const url=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+const url=new URL(process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
 const errors=[]
 page.on('pageerror',error=>errors.push(error.message))
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})

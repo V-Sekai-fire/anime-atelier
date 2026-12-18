@@ -37,7 +37,7 @@ storageState.json
 .npmrc
 
 # Saved projects, recoveries and loose exports
-*.humanoit
+*.atelier
 *.ultrahuman
 *.forma
 *.face
@@ -122,8 +122,8 @@ leg-widths.json
 *.WEBP
 *.dng
 *.DNG
-!/public/humanoit.png
-!/public/humanoit-favicon.png
+!/public/atelier.png
+!/public/atelier-favicon.png
 !/public/hair-bust/lime-back.png
 !/public/hair-bust/lime-front.png
 !/public/hair-bust/lime-wearerLeft.png
@@ -212,3 +212,4 @@ leg-widths.json
 
 # Desktop release archives built by scripts/package-app.mjs.
 out/
+public/atelier.ico

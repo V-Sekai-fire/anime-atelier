@@ -1,10 +1,10 @@
-// NixieFX ProjectSupportActions and CoffeeSupport, using Humanoit's native dialogs.
+// NixieFX ProjectSupportActions and CoffeeSupport, using Anime Atelier's native dialogs.
 import {attr,button,div,h,icon,span} from '../ui.js'
 import {projectModal} from './project-dialogs.js'
 import './coffee.css'
 
 export function coffeeButton(){
-  return attr(button('Buy us coffee',openCoffee,'Coffee','pg-app-btn pg-coffee-btn','Support Humanoit with a coffee'),
+  return attr(button('Buy us coffee',openCoffee,'Coffee','pg-app-btn pg-coffee-btn','Support Anime Atelier with a coffee'),
     {'aria-label':'Buy us coffee','aria-haspopup':'dialog'})
 }
 
@@ -18,7 +18,7 @@ function dialogFor(title,ic){
 export function thankForCoffee(){
   const dialog=dialogFor('Thank you','Heart')
   const thanks=div('pg-coffee-thanks',icon('Coffee'),h('strong','','That coffee is very much appreciated.'),
-    span('','Humanoit stays free — you just made the next update a little easier to write.'))
+    span('','Anime Atelier stays free — you just made the next update a little easier to write.'))
   dialog.append(div('pg-coffee-body',thanks),
     div('pg-dialog-foot',button('Back to work',()=>dialog.close(),'','pg-btn primary')))
   dialog.showModal()
@@ -43,9 +43,9 @@ function openCoffee(){
   submit.disabled=true
   let selected,tab
   dialog.append(div('pg-coffee-body',
-    h('p','pg-coffee-intro','Humanoit is free, and it stays that way. If it made your work easier, a coffee is a lovely way to say so — nothing is unlocked, nothing changes, we just get a nicer morning.'),
+    h('p','pg-coffee-intro','Anime Atelier is free, and it stays that way. If it made your work easier, a coffee is a lovely way to say so — nothing is unlocked, nothing changes, we just get a nicer morning.'),
     options,error,
-    div('pg-coffee-secure',icon('Lock'),span('','Payment is handled on Stripe’s own checkout page. Card details never reach Humanoit.'))),
+    div('pg-coffee-secure',icon('Lock'),span('','Payment is handled on Stripe’s own checkout page. Card details never reach Anime Atelier.'))),
     div('pg-dialog-foot',button('Maybe later',close,'','pg-btn'),submit))
   dialog.addEventListener('close',()=>{
     controller.abort()

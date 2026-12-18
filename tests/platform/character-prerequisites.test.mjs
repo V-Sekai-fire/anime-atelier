@@ -20,7 +20,7 @@ test('the review counts shared archives once and does not charge for decoder too
 })
 
 test('review and installation agree on Python requirements before fetching any sources',async t=>{
-  const root=await mkdtemp(join(tmpdir(),'humanoit-prerequisites-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-prerequisites-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const stop=Error('stop before setup')
   const options={root,pack:root,signal:new AbortController().signal,progress:()=>{},

@@ -18,7 +18,7 @@ import files from '../../services/pack-files.json' with {type:'json'}
 import tables from '../../services/epic-tables.json' with {type:'json'}
 
 async function setup(t){
-  const home=await mkdtemp(join(tmpdir(),'humanoit-first-run-'))
+  const home=await mkdtemp(join(tmpdir(),'atelier-first-run-'))
   t.after(()=>rm(home,{recursive:true,force:true}))
   const paths=companionPaths(home,{})
   const handler=packageHandler(paths)
@@ -49,8 +49,8 @@ test('checking a new Companion neither requires nor creates a local source or in
   assert.deepEqual(await (await get(characterBase)).json(),{present:[],installed:[]})
   assert.deepEqual(await (await get(packageBase)).json(),{present:[],installed:[]})
   assert.deepEqual(await readdir(home),[])
-  assert.equal(companionPaths(home,{HUMANOIT_EPIC_ROOT:source}).source,undefined)
-  assert.equal(companionPaths(home,{HUMANOIT_IMPORT_ROOT:home}).source,home)
+  assert.equal(companionPaths(home,{ANIME_ATELIER_EPIC_ROOT:source}).source,undefined)
+  assert.equal(companionPaths(home,{ANIME_ATELIER_IMPORT_ROOT:home}).source,home)
 })
 
 test('managed data alone passes the startup check, CLI verification and local table reader',async t=>{
@@ -130,7 +130,7 @@ test('private textile import verifies the entire set and leaves unrelated files 
   // any image bytes into workers or projects.
   for(const table of tables)
     await fixture(t,pack,'Tables/'+table,table.endsWith('.json')?'{}':'export const example=1')
-  const manifest=await (await packResponse(root,'api/humanoit/epic-tables')).json()
+  const manifest=await (await packResponse(root,'api/atelier/epic-tables')).json()
   assert.deepEqual(manifest.textiles,textileKeys)
   await cp(join(pack,'Tables'),join(source,'Tables'),{recursive:true})
   assert.equal(loadTables(pack,home).textiles,undefined)

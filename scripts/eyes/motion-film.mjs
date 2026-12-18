@@ -11,7 +11,7 @@ try{
   const page=await browser.newPage({viewport:{width:1660,height:724}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/face-lab.html?region=Eyes')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848')+'/face-lab.html?region=Eyes')
   await page.waitForFunction(()=>!!window.faceStudio)
   await page.evaluate(async()=>{
     const {eyeMotion}=await import('/src/portrait/eye-motion.js')

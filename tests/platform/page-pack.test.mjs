@@ -27,7 +27,7 @@ test('embedded readers deny missing, invalid and unknown files without forwardin
   globalThis.location=new URL('https://editor.test/editor')
   usePageReader(reader)
   t.after(()=>{usePageReader(null);delete globalThis.location})
-  for(const name of ['/api/humanoit/projects','/api/humanoit/athletic-body','/api/humanoit/body-detail/2','/epic/form-v1.bin']){
+  for(const name of ['/api/atelier/projects','/api/atelier/athletic-body','/api/atelier/body-detail/2','/epic/form-v1.bin']){
     const response=await packFetch(name)
     assert.equal(response.status,404)
     assert.match(response.headers.get('cache-control'),/no-store/)
@@ -35,9 +35,9 @@ test('embedded readers deny missing, invalid and unknown files without forwardin
   assert.deepEqual(calls,['Runtime/epic/form-v1.bin'])
   assert.throws(()=>packFetch('https://outside.test/epic/form-v1.bin'))
   assert.throws(()=>packFetch('/epic/form-v1.bin',{method:'POST'}))
-  assert.throws(()=>packFetch('/api/humanoit/grooms?file=private'))
-  assert.equal((await packFetch('/api/humanoit/grooms')).status,404)
-  await assert.rejects(packFetch('/api/humanoit/grooms',{signal:AbortSignal.abort()}),{name:'AbortError'})
+  assert.throws(()=>packFetch('/api/atelier/grooms?file=private'))
+  assert.equal((await packFetch('/api/atelier/grooms')).status,404)
+  await assert.rejects(packFetch('/api/atelier/grooms',{signal:AbortSignal.abort()}),{name:'AbortError'})
   reader.close()
   await assert.rejects(packFetch('/epic/form-v1.bin'),/closed/)
   assert.equal(request.mock.callCount(),0)

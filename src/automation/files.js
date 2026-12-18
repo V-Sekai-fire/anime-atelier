@@ -10,21 +10,21 @@ export async function run(ctx,name,args,{signal,progress}){
   const folderId=projectStore.id
   const current=()=>ctx.origin.folderId===folderId?ctx.origin.file??null:null
   switch(name){
-    case 'humanoit_list_projects':{
+    case 'atelier_list_projects':{
       const rows=await projectStore.list()
       const start=args.offset??0,end=start+100
       return {files:rows.map(row=>row.file).sort().slice(start,end),
         nextOffset:end<rows.length?end:null,current:current()}
     }
-    case 'humanoit_open_project':{
+    case 'atelier_open_project':{
       progress('Opening project…')
       const opened=await ctx.files.open({file:args.name,folderId},signal)
       if(!opened||current()!==args.name)throw new CommandError('Could not open this file. Check the project list and any editor warnings.')
       return {file:current()}
     }
-    case 'humanoit_save_project':{
-      if(!args.name&&(!current()?.endsWith('.humanoit')||!ctx.origin.version))
-        throw new CommandError('Supply a new name to save this document as a .humanoit project.')
+    case 'atelier_save_project':{
+      if(!args.name&&(!current()?.endsWith('.atelier')||!ctx.origin.version))
+        throw new CommandError('Supply a new name to save this document as a .atelier project.')
       progress('Saving project…')
       try{await ctx.files.saveProject(args.name,signal)}
       catch(e){
@@ -33,7 +33,7 @@ export async function run(ctx,name,args,{signal,progress}){
       }
       return {file:current()}
     }
-    case 'humanoit_export':return exportGlb(ctx,args,folderId,signal,progress)
+    case 'atelier_export':return exportGlb(ctx,args,folderId,signal,progress)
     default:throw new CommandError('Unknown file operation.')
   }
 }

@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
-<title>Hair viewer · Humanoit</title>
+<title>Hair viewer · Anime Atelier</title>
 <style>
 *{box-sizing:border-box}body{color-scheme:dark;--line:#3b3633;--muted:#b1a8a1;--peach:#ffb492;--text:#f3eee8;background:#161514;color:var(--text);margin:0;font:14px/1.5 system-ui,sans-serif;accent-color:var(--peach)}
 main{max-width:1520px;margin:auto;padding:clamp(14px,2vw,26px) clamp(14px,3vw,40px) clamp(14px,3vw,40px)}header,.bar,.pair,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -44,7 +44,7 @@ aside fieldset{border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
 <body><main>
-<header><div><div class="brand">Humanoit · Hair Studio</div><h1>Hair viewer</h1></div><label class="file">Open game ZIP<input type="file" id="file" accept=".zip,application/zip" aria-label="Open game ZIP"></label></header>
+<header><div><div class="brand">Anime Atelier · Hair Studio</div><h1>Hair viewer</h1></div><label class="file">Open game ZIP<input type="file" id="file" accept=".zip,application/zip" aria-label="Open game ZIP"></label></header>
 <div class="grid">
 <div>
 <div class="stage"><canvas id="view" aria-label="Hair preview. Drag to orbit and pinch to zoom."></canvas><span id="lod">Local preview</span><div id="curtain" hidden>Measuring with hair on and off…</div></div>
@@ -79,7 +79,7 @@ aside fieldset{border-top:1px solid var(--line);padding-top:16px}
 <table><thead><tr><th>Time · ms</th><th>On p50</th><th>On p95</th><th>Off p50</th><th>Off p95</th><th>Δ p50</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="summary"></p><p>Δ is the median of paired differences. Frame intervals include browser scheduling and display refresh. CPU submission includes animation and draw submission. GPU timing measures rendering only. Small negative differences can reflect noise.</p></section>
 <details><summary>How to test on a phone</summary><ol>
-<li>From the Humanoit directory, run <code>node scripts/hair-studio/game-bench.mjs --serve --host=YOUR_LAN_IP</code> on a trusted private network. Open its printed address on the phone. The server exposes only the bundled lab. Stop it with Ctrl+C when done.</li>
+<li>From the Anime Atelier directory, run <code>node scripts/hair-studio/game-bench.mjs --serve --host=YOUR_LAN_IP</code> on a trusted private network. Open its printed address on the phone. The server exposes only the bundled lab. Stop it with Ctrl+C when done.</li>
 <li>Transfer the game ZIP to the phone and choose it above. Use the same camera, size, level and count for each comparison. Native uses the on-screen canvas at device pixel ratio. Automatic uses a 20 cm projected head diameter with 8% hysteresis.</li>
 <li>Record the phone, OS, browser, power mode and refresh rate. Close other tabs. Run three passes at 720p and again at native resolution. Repeat after ten minutes of continuous playback to check for thermal slowdown. Save each JSON report.</li>
 <li>Compare frame p95 against the intended frame budget. A 60 Hz display has 16.67 ms per frame. GPU times may be unavailable on some phones. Desktop and headless results apply only to their own environments.</li>

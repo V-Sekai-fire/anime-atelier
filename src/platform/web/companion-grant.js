@@ -1,6 +1,6 @@
 // The browser retains only an encrypted grant for this editor origin. The
 // running local service still decides whether it is valid on every request.
-const preference='humanoit.remember-companion'
+const preference='atelier.remember-companion'
 const duration=12*60*60*1000
 const encode=text=>new TextEncoder().encode(text)
 const params=({iv,id,expires})=>({name:'AES-GCM',iv,additionalData:encode(JSON.stringify([location.origin,id,expires]))})
@@ -17,7 +17,7 @@ export function rememberPreference(value){
 let database
 async function access(mode,run){
   const db=await (database??=new Promise((resolve,reject)=>{
-    const request=indexedDB.open('humanoit.companion',1)
+    const request=indexedDB.open('atelier.companion',1)
     request.onupgradeneeded=()=>request.result.createObjectStore('access')
     request.onsuccess=()=>resolve(request.result)
     request.onerror=()=>reject(request.error)

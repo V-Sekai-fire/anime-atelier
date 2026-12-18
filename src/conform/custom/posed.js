@@ -52,7 +52,7 @@ function recenter(bytes,c,centerRotations){
 /**
  * StateToDna(combined=true,usePosedJoints=true) for a completed custom scan.
  * The scan frame stays in Y-up centimetres. Do not use the editor's neutral
- * floor correction, remap to a second pose, or add a Humanoit project payload.
+ * floor correction, remap to a second pose, or add an Anime Atelier project payload.
  */
 export async function exportPosedBodyDNA(b,fit,name='Custom_Posed',{compensate=false}={}){
   requireDNA(fit?.variant==='body'||fit?.variant==='combined','Fit a body or a complete scan before exporting a pose.')

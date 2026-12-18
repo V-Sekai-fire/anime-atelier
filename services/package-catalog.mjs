@@ -1,6 +1,6 @@
 import {libraryProtocol,libraryRoute,libraryStatusRoute,contentItems} from './content-catalog.mjs'
 // Fixed publisher inputs. The library also accepts a manifest ID, resolved
-// only against allowlisted Humanoit objects. No client-supplied URLs or paths.
+// only against allowlisted Anime Atelier objects. No client-supplied URLs or paths.
 import {characterRoutes,requiredKeys} from './character-catalog.mjs'
 import {anatomyArchive} from './anatomy-source.mjs'
 import files from './pack-files.json' with {type:'json'}
@@ -16,7 +16,7 @@ export const groups={
     use:'Legacy body rig and studio shading. Repack the v1.2.2 rig locally.'},
   anatomy:{title:'Facial anatomy',publisher:'BodyParts3D',license:'CC BY 4.0',terms:'./licenses/BodyParts3D.txt',
     use:'Skull geometry for tissue simulation. Run the atlas converter locally.'},
-  textiles:{title:'After Hours textile detail',publisher:'Humanoit · private authoring',revision:'after-hours-textiles-v1',
+  textiles:{title:'After Hours textile detail',publisher:'Anime Atelier · private authoring',revision:'after-hours-textiles-v1',
     license:'Local use only · distribution pending review',terms:'https://ai.google.dev/gemini-api/terms',
     source:'Local material swatches generated with Google Nano Banana from user-supplied references',
     use:'Optional garment surface maps. Import only an authorized local copy and reopen the workspace.'},
@@ -36,7 +36,7 @@ export function matchesHash(record,size,hash){
 }
 export const entries=Object.entries(files)
 export const textileKeys=entries.filter(([,record])=>record.group==='textiles').map(([key])=>key)
-export const packageBase='/api/humanoit/packages'
+export const packageBase='/api/atelier/packages'
 export const fileRoute=key=>packageBase+'/file/'+key
 export const modelRoute=id=>packageBase+'/model/'+id
 export const models={

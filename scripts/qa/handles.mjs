@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core'
 import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import * as T from 'three'
-const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const root=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const port=new URL(root).port
 const out='output/qa/handles-'+port+'/'
 await mkdir(out,{recursive:true})

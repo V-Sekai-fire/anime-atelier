@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title Humanoit - Set Up Cloth Baking
+title Anime Atelier - Set Up Cloth Baking
 pushd "%~dp0" || exit /b 1
 if not exist "bin\node.exe" goto incomplete
 if not exist "companion\windows\setup.mjs" goto incomplete

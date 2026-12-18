@@ -39,7 +39,7 @@ export async function exportLipMaps(look){
     if(channel===0)files['normal.png']=linearPng(normals(plane),width,height,3)
   }
   const metadata={
-    format:'Humanoit lip detail',version:1,source,width,height,
+    format:'Anime Atelier lip detail',version:1,source,width,height,
     uv:{origin:'top left',u:'Character right to character left',
       v:'Upper rim to upper contact in rows 0–127, lower contact to lower rim in rows 128–255'},
     interpretation:'Linear data, raw chart before material controls. Colors are sRGB tint settings. All detail is estimated in artistic units.',

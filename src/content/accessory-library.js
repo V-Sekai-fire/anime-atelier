@@ -8,7 +8,7 @@ import {digest} from '../platform/web/projects.js'
 import {includedAccessories} from '../clothing/definitions.js'
 import {accessoryPackage,parseAccessories} from './accessories.js'
 
-const prefix='humanoit.accessories.'
+const prefix='atelier.accessories.'
 const hiddenKey=prefix+'hidden'
 const local=prefix+'local.'
 const reserved=new Set(contentItems.map(item=>item.id))

@@ -2,7 +2,7 @@ import {saveSettings} from './settings-controls.mjs'
 import {mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 await mkdir('output/playwright/pose-gizmo',{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})
 const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})

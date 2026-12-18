@@ -22,7 +22,7 @@ const read=async name=>readFile(await checkedSource(name),'utf8')
 // Do not copy the checkout recursively. A developer machine can contain
 // credentials, private character packs, exports and local Python environments.
 const sources=[
-  'companion/main.mjs','companion/ports.mjs','companion/native.mjs','companion/server.mjs','companion/pairing.mjs',
+  'companion/main.mjs','companion/paths.mjs','companion/ports.mjs','companion/native.mjs','companion/server.mjs','companion/pairing.mjs',
   'services/companion-install.mjs','services/character-catalog.mjs','services/character-pins.json','services/character-download.mjs','services/character-install.mjs',
   'services/character-maps/index.mjs','services/character-maps/bake.mjs','services/character-maps/recipe.json',
   'services/managed-python.mjs',
@@ -32,7 +32,7 @@ const sources=[
   ...['rig','dna'].flatMap(group=>['index.mjs','convert.py','recipe.json'].map(file=>'services/character-'+group+'/'+file)),
   'src/math/mesh.js','src/platform/portrait-pigment.js','services/package-download.mjs','services/safe-hair-package.mjs',
   'services/content-catalog.mjs','services/accessory-catalog.json','services/content-store.mjs','services/package-catalog.mjs','services/anatomy-source.mjs','services/package-service.mjs','services/package-store.mjs','services/pack-files.json',
-  'services/epic-paths.mjs','services/epic-runtime.json','services/epic-tables.json',
+    'services/epic-paths.mjs','services/epic-runtime.json','services/epic-tables.json','services/paths.mjs',
   'services/cloth-bake.mjs','services/speech.mjs','services/api-keys.mjs','services/hair-studio.mjs','services/lips.mjs',
   'scripts/hair-studio/turnaround.mjs','services/safe-hair.mjs','scripts/hair-studio/safe-hair.py',
   'services/safe-hair-setup.mjs','services/safe-hair-assets.mjs','services/safe-hair-python.mjs',
@@ -44,7 +44,7 @@ const sources=[
   ...['lime','magenta'].flatMap(key=>['front','back','wearerLeft','wearerRight'].map(view=>'public/hair-bust/'+key+'-'+view+'.png')),
   'mcp/SKILL.md','AUTHORS','LICENSE','LICENSES.md','public/body/NOTICE.txt','public/body/LICENSE.txt',
   'public/hair-solver/NOTICE.txt','public/hair-solver/LICENSE',
-  ...['index.html','Humanoit.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
+  ...['index.html','Anime-Atelier.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
     'MediaPipe.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
 ]
 
@@ -74,7 +74,7 @@ async function bundleMcp(stage){
     else if(!bundledSources.has(path))throw Error('Unexpected Companion bundle input '+path)
   }
   const lock=JSON.parse(await read('package-lock.json'))
-  const notices=['Humanoit MCP and package converter dependencies']
+  const notices=['Anime Atelier MCP and package converter dependencies']
   for(const dir of [...packages].sort()){
     const {name,version}=JSON.parse(await read(dir+'/package.json'))
     if(lock.packages[dir]?.version!==version)throw Error('Unexpected version for '+name)
@@ -98,7 +98,7 @@ async function bundleMcp(stage){
 
 export async function stageShared(stage,origin){
   if(origin&&!origin.startsWith('https://'))
-    throw Error('HUMANOIT_EDITOR_ORIGIN must be one exact HTTPS origin without a trailing slash.')
+    throw Error('ANIME_ATELIER_EDITOR_ORIGIN must be one exact HTTPS origin without a trailing slash.')
   if(origin)editorOrigin(origin)
   await mkdir(stage)
   for(const name of sources){
@@ -130,7 +130,7 @@ async function packageCompanions(selected){
   const work=await mkdtemp(join(output,'.build-'))
   try{
     const shared=join(work,'shared')
-    await stageShared(shared,process.env.HUMANOIT_EDITOR_ORIGIN)
+    await stageShared(shared,process.env.ANIME_ATELIER_EDITOR_ORIGIN)
     const downloads=[]
     for(const target of selected){
       const {platform,arch,label}=target

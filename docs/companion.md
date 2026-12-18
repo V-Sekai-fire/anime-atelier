@@ -1,10 +1,10 @@
-# Humanoit Companion
+# Anime Atelier Companion
 
 The website and [local editor](http://localhost:5848/editor) both require Companion to prepare character files on your computer. Companion also runs cloth simulation and 3D hair generation on your GPU when supported. Projects stay in a browser-selected folder. The static server serves the browser app and installer downloads.
 
 ## First Use
 
-If Humanoit shows **Allow access to Companion**, select **Request access** and then **Allow** in your browser. This lets the editor check for the app on this computer. You can also choose **Show install options** before granting access.
+If Anime Atelier shows **Allow access to Companion**, select **Request access** and then **Allow** in your browser. This lets the editor check for the app on this computer. You can also choose **Show install options** before granting access.
 
 If you missed the prompt or blocked access in Chrome, click the sliders icon beside the site address. Turn on **Apps on device**. If the switch is missing, open **Site settings** and set **Apps on device** to **Allow**. The editor checks again when you return. If access changes while you work, the same instructions appear above the toolbar. You can keep the editor open.
 
@@ -19,7 +19,7 @@ If you missed the prompt or blocked access in Chrome, click the sliders icon bes
 
 If Companion stops, the editor shows **Start Companion again**. Use either copy button or the restart command printed in the terminal. The command verifies the installed release and starts it without downloading it again. It resumes unfinished tool setup when needed. Leave that terminal open. The editor reconnects automatically with a valid saved approval and never resubmits an interrupted job.
 
-If the requested release is missing, the same command downloads and installs it under `~/Humanoit/Companion/<release>`. It adds no login item. To update a running older version, choose **Show install options**, stop the old process with **Ctrl+C** and run the new command. Approve the connection once if prompted. You can remove unused release folders independently of projects and `~/Humanoit/PrivateAssets`.
+If the requested release is missing, the same command downloads and installs it under `~/anime Atelier/Companion/<release>`. It adds no login item. To update a running older version, choose **Show install options**, stop the old process with **Ctrl+C** and run the new command. Approve the connection once if prompted. You can remove unused release folders independently of projects and `~/anime Atelier/PrivateAssets`.
 
 ### What Runs Where
 
@@ -43,27 +43,27 @@ If the requested release is missing, the same command downloads and installs it 
 
 Use **Attach reference → Use photo directly** for a fully local solve. **Generate with Nano Banana** is a separate online action. Existing hairstyles and editing brushes work without installing the solver. An older Companion may still connect but lack the setup action. Update it and reconnect.
 
-The optional runtime stays in `~/Library/Application Support/Humanoit/safe-hair` on macOS or `%LOCALAPPDATA%\Humanoit\safe-hair` on Windows. Close Companion before removing that folder to uninstall the optional solver. Project files and saved hairstyles live separately. Developers can set `HUMANOIT_SAFE_HAIR_HOME` to an existing complete runtime root containing `env/.venv`, `assets`, `features` and `model/source`. This override bypasses managed installation.
+The optional runtime stays in `~/Library/ Application Support/anime Atelier/safe-hair` on macOS or `% LOCALAPPDATA%\anime Atelier\safe-hair` on Windows. Close Companion before removing that folder to uninstall the optional solver. Project files and saved hairstyles live separately. Developers can set `ANIME_ATELIER_SAFE_HAIR_HOME` to an existing complete runtime root containing `env/.venv`, `assets`, `features` and `model/source`. This override bypasses managed installation.
 
 Review the [SAFE-Hair notices](../public/licenses/SAFE-Hair.txt). The reference head and scalp roots come from Liwen Hu, Chongyang Ma, Linjie Luo and Hao Li, *Single-View Hair Modeling Using a Hairstyle Database* (2015). [USC-HairSalon](https://huliwenkidkid.github.io/liwenhu.github.io/) prohibits redistribution and requires citation and forwarding of public reports or papers to the principal investigator on release. The [SAFE-Hair weights](https://huggingface.co/WANGAndyYucheng/SAFE-Hair) and [face parser](https://huggingface.co/jonathandinu/face-parsing#license-and-citation) have additional terms.
 
 **Cloth** requires a separate setup. Open the installed release directory printed by Companion. On Mac install uv and Xcode Command Line Tools, then run `sh scripts/cloth-bake/setup.sh`. On Windows install Git, uv and Visual Studio Build Tools with Desktop development with C++ and the Windows SDK. Run `node companion/windows/setup.mjs` in an x64 Visual Studio Developer PowerShell. These are developer preview prerequisites. Setup fetches pinned NeDO sources and Python packages and builds a local accelerator. Wait for running cloth jobs to finish before setup.
 
-From source use `npm run setup:cloth` on macOS or `scripts/cloth-bake/setup-windows.ps1` from an x64 Visual Studio Developer PowerShell on Windows. The default solver directory is `~/.local/share/ultrahuman/cloth-bake` on macOS and `%LOCALAPPDATA%\Humanoit\cloth-bake` on Windows. Set `FORMA_NEDO_HOME` consistently for setup and launch to override it. Mac launcher logs are in `~/Library/Logs/Humanoit/Companion.log`.
+From source use `npm run setup:cloth` on macOS or `scripts/cloth-bake/setup-windows.ps1` from an x64 Visual Studio Developer PowerShell on Windows. The default solver directory is `~/.local/share/anime Atelier/cloth-bake` on macOS and `% LOCALAPPDATA%\anime Atelier\cloth-bake` on Windows. Set `FORMA_NEDO_HOME` consistently for setup and launch to override it. Mac launcher logs are in `~/Library/Logs/atelier/Companion.log`.
 
 The probe runs a small solve including collision, fold and stitch constraints. The two cloth services test their devices independently. On Apple silicon the tailored probe also counts learned updates on Metal through MLX. A failed Metal probe triggers a separate CPU test. Missing runtimes leave the authored cut available in the Library. Install the solver to settle loose garments over their lower layers.
 
 In the Clothing inspector, check the fit and device on the garment itself. **Metal + CPU** means the neural update runs on the GPU while integration and contact checks use the CPU. Browser caches distinguish backend results. A saved, authored drape stays portable. Different solvers can yield different folds, and a successful probe does not guarantee that every mesh will settle or be free of clipping.
 
-**Voice** requires `Humanoit/PrivateAssets/Speech` under the user's home directory. Provide `face.bin`, the licensed `epic/Source/MetaHumanSpeech2Face/Private/DataDefs.h` and the audio encoder and animation decoder assets under `epic/data`. Install [the requirements](../scripts/speech/requirements.txt) in `Speech/.venv`. A short silence sample verifies the actual mapping and output. The bundle excludes private models and licensed packs.
+**Voice** requires `Anime Atelier/PrivateAssets/Speech` under the user's home directory. Provide `face.bin`, the licensed `epic/Source/MetaHumanSpeech2Face/Private/DataDefs.h` and the audio encoder and animation decoder assets under `epic/data`. Install [the requirements](../scripts/speech/requirements.txt) in `Speech/.venv`. A short silence sample verifies the actual mapping and output. The bundle excludes private models and licensed packs.
 
-**AI services** use **Settings → Integrations → Nano Banana** or **Tripo**. The local settings file is `~/Library/Application Support/Humanoit/api-keys.json` on Mac and `%LOCALAPPDATA%\Humanoit\api-keys.json` on Windows. The file stores credentials as plain JSON under the local account. The settings API returns presence flags and permissions. A new key passes from its input field to the companion. It is never included in a project or the MCP instructions. If a paid request loses its response, check the provider before resubmitting.
+**AI services** use **Settings → Integrations → Nano Banana** or **Tripo**. The local settings file is `~/Library/ Application Support/anime Atelier/api-keys.json` on Mac and `% LOCALAPPDATA%\anime Atelier\api-keys.json` on Windows. The file stores credentials as plain JSON under the local account. The settings API returns presence flags and permissions. A new key passes from its input field to the companion. It is never included in a project or the MCP instructions. If a paid request loses its response, check the provider before resubmitting.
 
 ## Shared Architecture
 
 The [CLI installer](../companion/install.mjs) and optional native launchers start [one Node entry point](../companion/main.mjs). It reuses the editor's local middleware modules on a narrow set of authenticated routes. The [listener](../companion/server.mjs) binds only to `127.0.0.1:5868`. It exposes read-only access to exact catalogued pack files and accepts empty install requests for named packages. It has no general file, command or project endpoint. The site must run on a dedicated, trusted origin.
 
-The [browser client](../src/platform/web/companion.js) waits for explicit use. An unpaired status request reveals the service identifier, protocol and support for remembering connections. Approval is a separate, non-embeddable loopback window. It validates the requested origin and uses a single-use challenge. The page verifies the popup, its origin and a random nonce. The grant is bound to the exact editor origin. The popup explicitly states when the grant can survive restarts. For a remembered connection, Companion stores the origin and a SHA-256 hash of the token in `~/Humanoit/PrivateAssets/Companion/connections.json`. This browser keeps the encrypted token in the site’s IndexedDB and checks it with Companion before use. Turning off remembering removes both saved records and leaves a temporary session in memory. Temporary sessions end on disconnect, page exit, Companion restart or after twelve hours. URLs and projects never include the grant. Approval grants the trusted editor access to all companion services, including provider settings. It does not authorize an MCP assistant to use them.
+The [browser client](../src/platform/web/companion.js) waits for explicit use. An unpaired status request reveals the service identifier, protocol and support for remembering connections. Approval is a separate, non-embeddable loopback window. It validates the requested origin and uses a single-use challenge. The page verifies the popup, its origin and a random nonce. The grant is bound to the exact editor origin. The popup explicitly states when the grant can survive restarts. For a remembered connection, Companion stores the origin and a SHA-256 hash of the token in `~/anime Atelier/PrivateAssets/Companion/connections.json`. This browser keeps the encrypted token in the site’s IndexedDB and checks it with Companion before use. Turning off remembering removes both saved records and leaves a temporary session in memory. Temporary sessions end on disconnect, page exit, Companion restart or after twelve hours. URLs and projects never include the grant. Approval grants the trusted editor access to all companion services, including provider settings. It does not authorize an MCP assistant to use them.
 
 Preview workers use a dedicated [message channel](../src/platform/companion.js) to ask the owning tab for cloth jobs. The tab transfers the progress stream and keeps the grant. An automatic cache miss cannot open an installation dialog. [MCP](browser-and-mcp.md) has a separate one-time code and listener on port 5867, 15867 or 25867. The copied instructions include the installed executable and script paths, editor origin, selected port and guide URI. The agent gets only the editor tools exposed by the chosen session.
 
@@ -72,8 +72,8 @@ Preview workers use a dedicated [message channel](../src/platform/companion.js) 
 Run the release from a trusted maintainer checkout on your own machine. The ordinary `build:web` and `dev` workflows stay self-contained. They never call Railway.
 
 1. Install dependencies with `npm ci`. Run `npm run publish:companion -- --dry-run` to build and audit the release without contacting Railway.
-2. The first time on a new computer, sign in with `railway login` and run `railway link --project Humanoit --environment production` in this checkout. The private [Railway bucket](https://docs.railway.com/storage-buckets) is named `companion`. Keep credentials out of files, including local dotenv files.
-3. Run `npm run publish:companion`. The script builds for `https://humanoit.dev` and the supported localhost origins, audits the editor and ZIP, then reads credentials from the local Railway CLI into memory. It uploads only the versioned CLI ZIP, checks a fresh download against the local size and SHA-256, and prepares `output/railway/`. Repeating the command verifies an existing object instead of overwriting it. The script never deploys a website or changes DNS.
+2. The first time on a new computer, sign in with `railway login` and run `railway link --project Anime Atelier --environment production` in this checkout. The private [Railway bucket](https://docs.railway.com/storage-buckets) is named `companion`. Keep credentials out of files, including local dotenv files.
+3. Run `npm run publish:companion`. The script builds for `https://atelier.chibifire.com` and the supported localhost origins, audits the editor and ZIP, then reads credentials from the local Railway CLI into memory. It uploads only the versioned CLI ZIP, checks a fresh download against the local size and SHA-256, and prepares `output/railway/`. Repeating the command verifies an existing object instead of overwriting it. The script never deploys a website or changes DNS.
 4. Run `npm run preview:railway` and open [the private preview](http://localhost:5872/editor). It serves the prepared editor on loopback and signs requests for that build’s ZIP. Restart the preview after publishing a new build. To test first use on a Mac with port 5868 free, run `node scripts/qa/companion-command.mjs --railway` in a second terminal.
 
 The ZIP excludes native launchers, model packs, projects and credentials. Node.js and Python tools may add separate downloads. The editor manifest pins the release. A copied command always starts at the editor’s own address and follows at most one HTTPS redirect. The server generates a [five-minute download link](https://docs.railway.com/storage-buckets/uploading-serving) only for that manifest’s ZIP. Do not log or save signed URLs.
@@ -97,12 +97,12 @@ For the official site, see [usage reporting](usage.md) for the persistent volume
 
 ## Build and Verify
 
-Run `npm ci`. For a source preview, start `npm run companion` alongside `npm run preview:web` after building the web editor. The default allowed origins are HTTP on localhost or 127.0.0.1 at ports 5848, 5850 and 5872. An extra origin can be specified explicitly with `HUMANOIT_EDITOR_ORIGIN`.
+Run `npm ci`. For a source preview, start `npm run companion` alongside `npm run preview:web` after building the web editor. The default allowed origins are HTTP on localhost or 127.0.0.1 at ports 5848, 5850 and 5872. An extra origin can be specified explicitly with `ANIME_ATELIER_EDITOR_ORIGIN`.
 
 The static site build creates the command-line package automatically. For a hosted build, replace the example origin with the dedicated site's exact HTTPS origin, excluding the path and trailing slash.
 
 ```sh
-HUMANOIT_EDITOR_ORIGIN=https://editor.example npm run build:web
+ANIME_ATELIER_EDITOR_ORIGIN=https://editor.example npm run build:web
 npm run preview:web
 ```
 
@@ -114,7 +114,7 @@ Run `node --test tests/companion/*.test.mjs`, then `npm run test:packages` and `
 
 On macOS with the default local editor running and port 5868 free, run `node scripts/qa/companion-command.mjs`. This test checks the copied command against an independent local build, runs it in a temporary home, approves a test tab and stops at the download review. It then stops Companion, restarts the same release and verifies that the editor reconnects and reloads without a second approval.
 
-To repeat the browser test with a trusted extracted native package, set `HUMANOIT_QA_RUNTIME` to its absolute runtime directory. On Mac this is `Humanoit Companion.app/Contents/Resources/runtime`. On Windows it is the extracted `Humanoit Companion` folder. Run `npm run test:web` from the checkout. The test starts both the service process and MCP server with the shipped Node executable while leaving the desktop launcher closed.
+To repeat the browser test with a trusted extracted native package, set `ANIME_ATELIER_QA_RUNTIME` to its absolute runtime directory. On Mac this is `Anime Atelier Companion.app/Contents/Resources/runtime`. On Windows it is the extracted `Anime Atelier Companion` folder. Run `npm run test:web` from the checkout. The test starts both the service process and MCP server with the shipped Node executable while leaving the desktop launcher closed.
 
 ### Public Release Work
 

@@ -8,7 +8,7 @@ import {hairPackage,templates,packageVerifier,writeHairReceipt} from '../../serv
 import {hairSetup,managedHairHome} from '../../services/safe-hair-setup.mjs'
 
 async function fixture(t){
-  const home=await mkdtemp(join(tmpdir(),'Humanoit Hair setup '))
+  const home=await mkdtemp(join(tmpdir(),'Anime Atelier Hair setup '))
   t.after(()=>rm(home,{recursive:true,force:true}))
   return {home,external:null,unsupported:'',check:()=>true}
 }
@@ -108,18 +108,18 @@ test('stopping Companion interrupts the installer and releases the setup lock wi
 
 test('source and Companion use the per-user runtime unless explicitly configured',async t=>{
   const {home}=await fixture(t)
-  const previous=process.env.HUMANOIT_SAFE_HAIR_HOME
+  const previous=process.env.ANIME_ATELIER_SAFE_HAIR_HOME
   try{
-    delete process.env.HUMANOIT_SAFE_HAIR_HOME
+    delete process.env.ANIME_ATELIER_SAFE_HAIR_HOME
     assert.equal(hairSetup().home,managedHairHome())
     assert.equal(hairSetup({home,unsupported:''}).status().state,'idle')
-    process.env.HUMANOIT_SAFE_HAIR_HOME=home
+    process.env.ANIME_ATELIER_SAFE_HAIR_HOME=home
     const external=hairSetup()
     assert.equal(external.home,home)
     assert.equal(external.status().state,'unsupported')
   }finally{
-    if(previous===undefined)delete process.env.HUMANOIT_SAFE_HAIR_HOME
-    else process.env.HUMANOIT_SAFE_HAIR_HOME=previous
+    if(previous===undefined)delete process.env.ANIME_ATELIER_SAFE_HAIR_HOME
+    else process.env.ANIME_ATELIER_SAFE_HAIR_HOME=previous
   }
   assert.deepEqual(await readdir(home),[])
 })
@@ -131,7 +131,7 @@ test('manual runtime overrides are read-only and unsupported systems never start
   const configured=hairSetup({...options,external:options.home})
   assert.equal(configured.start(accepted).state,'ready')
   const missing=hairSetup({...options,external:options.home,check:()=>false})
-  assert.throws(()=>missing.start(accepted),/HUMANOIT_SAFE_HAIR_HOME/)
+  assert.throws(()=>missing.start(accepted),/ANIME_ATELIER_SAFE_HAIR_HOME/)
   assert.deepEqual(await readdir(options.home),[])
 })
 

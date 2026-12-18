@@ -31,9 +31,9 @@ async function fixture(t,services=(_,res)=>res.end('ok'),grantFile){
     const html=await res.text()
     assert.ok(html.includes(editor)&&html.includes(nonce))
     assert.equal(html.includes('until you choose Disconnect'),remember)
-    return html.match(/'X-Humanoit-Approval':'([\w-]+)'/)[1]
+    return html.match(/'X-Atelier-Approval':'([\w-]+)'/)[1]
   }
-  const approve=(id,origin=local)=>send('/v1/approve',{origin,'x-humanoit-approval':id},'POST')
+  const approve=(id,origin=local)=>send('/v1/approve',{origin,'x-atelier-approval':id},'POST')
   async function pair(id){
     const res=await approve(id||await challenge())
     assert.equal(res.status,200)
@@ -79,7 +79,7 @@ test('preflight is limited to known editor methods and headers',async t=>{
   assert.match(res.headers.get('access-control-allow-headers'),/authorization/)
   assert.equal(res.headers.get('access-control-allow-credentials'),null)
   assert.equal((await preflight({'access-control-request-method':'GET'})).status,403)
-  assert.equal((await preflight({'access-control-request-headers':'x-humanoit-approval'})).status,403)
+  assert.equal((await preflight({'access-control-request-headers':'x-atelier-approval'})).status,403)
   assert.equal((await send('/v1/approve',options,'OPTIONS')).status,404)
 })
 
@@ -92,16 +92,16 @@ test('one-use approval binds a revocable token to exactly one editor',async t=>{
   assert.equal((await approve(id,editor)).status,403)
   const auth=await pair(id)
   assert.equal((await approve(id)).status,403)
-  const hidden={paired:false,protocol:1,service:'humanoit-companion'}
+  const hidden={paired:false,protocol:1,service:'atelier-companion'}
   for(const headers of [{},{authorization:'Bearer fake'},{...auth,origin:preview}]){
     assert.deepEqual(await (await send('/v1/status',headers)).json(),hidden)
-    assert.equal((await send('/api/humanoit/keys',headers)).status,401)
+    assert.equal((await send('/api/atelier/keys',headers)).status,401)
   }
   assert.equal(probes(),0)
   assert.deepEqual(await (await send('/v1/status',auth)).json(),{...hidden,paired:true,capabilities:{cloth:true}})
   assert.equal(probes(),1)
   assert.equal((await send('/v1/disconnect',auth,'POST')).status,204)
-  assert.equal((await send('/api/humanoit/keys',auth)).status,401)
+  assert.equal((await send('/api/atelier/keys',auth)).status,401)
   assert.deepEqual(await (await send('/v1/status',auth)).json(),hidden)
 })
 
@@ -124,7 +124,7 @@ test('only explicitly remembered connections survive restarts, bound to the appr
   if(process.platform!=='win32')assert.equal((await stat(file)).mode&0o777,0o600)
   await first.close()
   const second=await open()
-  const check=async(server,auth)=> (await server.send('/api/humanoit/keys',auth)).status
+  const check=async(server,auth)=> (await server.send('/api/atelier/keys',auth)).status
   assert.equal(await check(second,temporary),401)
   assert.equal(await check(second,{...remembered,origin:preview}),401)
   assert.equal(await check(second,remembered),200)
@@ -240,12 +240,12 @@ test('SAFE-Hair accepts only paired POSTs and exposes the result header to the e
 test('streams progress before completion, propagates cancellation and hides internal errors',async t=>{
   let closed
   const {send,pair}=await fixture(t,(req,res)=>{
-    if(req.url==='/api/humanoit/keys')throw Error('private')
+    if(req.url==='/api/atelier/keys')throw Error('private')
     closed=once(res,'close')
     res.write('{"progress":0}\n')
   })
   const auth=await pair()
-  const error=await send('/api/humanoit/keys',auth)
+  const error=await send('/api/atelier/keys',auth)
   assert.equal(error.status,500)
   assert.doesNotMatch(await error.text(),/private/)
   const res=await send('/api/clothing/bake',auth,'POST','{}')
@@ -275,7 +275,7 @@ test('the package catalog requires a grant and accepts no arbitrary path or inst
   assert.equal((await send(packageBase,grant)).status,200)
   assert.equal((await send(packageBase+'/file/other.txt',grant)).status,404)
   assert.equal((await send(packageBase+'?folder=home',grant)).status,404)
-  const options={...grant,'X-Humanoit':models.face.revision}
+  const options={...grant,'X-Atelier':models.face.revision}
   assert.equal((await send(modelRoute('face'),options,'POST','custom destination')).status,400)
   assert.equal((await send(modelRoute('face'),options,'POST')).status,200)
 })

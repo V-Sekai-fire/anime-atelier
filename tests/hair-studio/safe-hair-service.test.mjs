@@ -11,7 +11,7 @@ const jpeg=id=>'data:image/jpeg;base64,'+Buffer.from([255,216,255,id]).toString(
 test('a missing local runtime is optional and invalid inputs never reach a worker',async()=>{
   const service=safeHairService('missing-safe-hair-runtime')
   assert.equal(service.available,false)
-  await assert.rejects(service.start({image:jpeg(1)}),/HUMANOIT_SAFE_HAIR_HOME/)
+  await assert.rejects(service.start({image:jpeg(1)}),/ANIME_ATELIER_SAFE_HAIR_HOME/)
   await assert.rejects(service.poll({task:'../../file'}),/Unknown or expired/)
   for(const image of [null,{},'https://example.invalid/photo.jpg','data:image/png;base64,/9j/',
     'data:image/jpeg;base64,AA==',jpeg(1)+'?','data:image/jpeg;base64,'+'a'.repeat(16*1024*1024+4)]){
@@ -47,7 +47,7 @@ if(id===0){
   process.exitCode=2
 }else{
   console.log(JSON.stringify({stage:'export',message:'Exporting',edge:-131}))
-  const enhanced=id>=6&&process.env.HUMANOIT_HAIR_PIGMENT==='1'
+  const enhanced=id>=6&&process.env.ANIME_ATELIER_HAIR_PIGMENT==='1'
   const n=enhanced?480:1,legacy=16+n*(4+48*12)
   const out=Buffer.alloc(legacy+(enhanced?20+2*n:0))
   out.writeUInt32LE(n,0)

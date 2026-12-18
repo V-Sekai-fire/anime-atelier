@@ -13,7 +13,7 @@ import {attachments} from './attachment.js'
 import {browStyle} from './brows.js'
 
 /**
- * Portrait accessories fitted to Humanoit's welded neutral template.
+ * Portrait accessories fitted to Anime Atelier's welded neutral template.
  * Add group to the figure, then call update(posed, options) before drawing.
  * A true return means the linear RGB multiplier tint changed in place.
  * Hair choices are bun, crop and none. The frame range runs from -1 to +1.

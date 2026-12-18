@@ -3,7 +3,7 @@ import {libraryObjects} from '../services/content-catalog.mjs'
 import {AwsClient} from 'aws4fetch'
 
 export function companionObject(config,file){
-  if(!/^humanoit-companion-cli-[0-9a-f]{16}\.zip$/.test(file))throw Error('Invalid Companion filename.')
+  if(!/^atelier-companion-cli-[0-9a-f]{16}\.zip$/.test(file))throw Error('Invalid Companion filename.')
   return bucketObject(config,'companion/'+file)
 }
 
@@ -38,7 +38,7 @@ export function hostedDownload(env,manifest){
   if(manifest?.protocol!==1||manifest.downloads?.length!==1)throw Error('Expected a single CLI release.')
   const [item]=manifest.downloads
   if(item?.platform!=='cli'||item.arch!=='any'||!/^[a-f0-9]{64}$/.test(item.sha256)||
-     item.file!=='humanoit-companion-cli-'+item.sha256.slice(0,16)+'.zip')throw Error('Invalid CLI release.')
+     item.file!=='atelier-companion-cli-'+item.sha256.slice(0,16)+'.zip')throw Error('Invalid CLI release.')
   const config={
     endpoint:env.AWS_ENDPOINT_URL,bucketName:env.AWS_S3_BUCKET_NAME,
     region:env.AWS_DEFAULT_REGION,urlStyle:env.AWS_S3_URL_STYLE||'virtual',

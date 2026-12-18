@@ -1,4 +1,4 @@
-"""Data-only conversion of the pinned character rig into Humanoit's wire formats.
+"""Data-only conversion of the pinned character rig into Anime Atelier's wire formats.
 
 The caller owns acquisition, input validation, staging and publication. These
 readers handle binary and JSON data only. Never execute a file from the pack.

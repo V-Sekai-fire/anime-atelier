@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 const browser=await chromium.launch({channel:'chrome'})
 try{
   const page=await browser.newPage({viewport:{width:1440,height:840}})
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/editor.html?preset=asian&tab=Face&tool=Expression&focus=head&qa')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848')+'/editor.html?preset=asian&tab=Face&tool=Expression&focus=head&qa')
   await page.waitForFunction(()=>!!window.forma)
   console.log(await page.evaluate(async()=>{
     const {stage,s}=window.forma

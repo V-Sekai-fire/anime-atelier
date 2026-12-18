@@ -68,7 +68,7 @@ async function handle(angle,key,dx,dy){
  await move(start,dx??20*Math.cos(start[2]),dy??20*Math.sin(start[2]))
 }
 try{
- await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&tab=Pose&preset=asian&motion=off')
+ await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&tab=Pose&preset=asian&motion=off')
  await ready()
  await loc('.ref-toggle').click()
  const angles=['Front','Side','Back'],elbow='lowerarm_l'

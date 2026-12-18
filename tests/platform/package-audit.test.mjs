@@ -11,11 +11,11 @@ import {fileURLToPath} from 'node:url'
 import {strToU8,zipSync} from 'fflate'
 
 const script=fileURLToPath(new URL('../../scripts/package-audit.mjs',import.meta.url))
-const file='humanoit-companion-windows-x64.zip'
+const file='atelier-companion-windows-x64.zip'
 const hash=(bytes,algorithm='sha256')=>createHash(algorithm).update(bytes).digest('hex')
 
 function fixture(t){
-  const root=mkdtempSync(join(tmpdir(),'humanoit-audit-'))
+  const root=mkdtempSync(join(tmpdir(),'atelier-audit-'))
   t.after(()=>rmSync(root,{force:true,recursive:true}))
   // A test launched by a Git hook must never inherit its project index,
   // hooks directory or other repository selection settings.
@@ -44,7 +44,7 @@ test('a reviewed snapshot contains just the audited source, even without Git met
   const {root,put,run,archive}=fixture(t)
   put('src/reader.js','export const path="model.bin"')
   put('dist/NOTICE.txt','Citations')
-  archive('output/web/companion',{'Humanoit Companion/public/NOTICE.txt':strToU8('Citations')})
+  archive('output/web/companion',{'Anime Atelier Companion/public/NOTICE.txt':strToU8('Citations')})
   const result=run('snapshot')
   assert.equal(result.status,0,result.stderr)
   const copy=readdirSync(join(root,'output')).find(name=>name.startsWith('source-'))
@@ -93,12 +93,12 @@ test('renamed raw dependencies and licensed input copies inside an otherwise val
   put('services/character/provenance.json',JSON.stringify({inputs}))
   put('src/innocent.txt',raw)
   archive('output/companion',{
-    'Humanoit Companion/reader.js':strToU8(code),
-    'Humanoit Companion/cache/strands00001.data':strToU8('sample'),
-    'Humanoit Companion/../escaped.txt':strToU8('sample'),
-    'Humanoit Companion/hidden.zip':zipSync({}),
-    'Humanoit Companion/a.js':strToU8('a'),
-    'Humanoit Companion/A.js':strToU8('b')
+    'Anime Atelier Companion/reader.js':strToU8(code),
+    'Anime Atelier Companion/cache/strands00001.data':strToU8('sample'),
+    'Anime Atelier Companion/../escaped.txt':strToU8('sample'),
+    'Anime Atelier Companion/hidden.zip':zipSync({}),
+    'Anime Atelier Companion/a.js':strToU8('a'),
+    'Anime Atelier Companion/A.js':strToU8('b')
   })
   const result=run()
   assert.notEqual(result.status,0)
@@ -125,7 +125,7 @@ test('retired file fingerprints block renamed binaries and private sources',t=>{
   put('services/character/retired-hashes.json',JSON.stringify([hash(engine),hash(adapter)]))
   assert.equal(run().status,0)
   put('src/utility.js',engine)
-  archive('output/companion',{'Humanoit Companion/services/other.mjs':strToU8(adapter)})
+  archive('output/companion',{'Anime Atelier Companion/services/other.mjs':strToU8(adapter)})
   const result=run()
   assert.notEqual(result.status,0)
   assert.match(result.stderr,/Private package content · src\/utility\.js/)
@@ -135,7 +135,7 @@ test('retired file fingerprints block renamed binaries and private sources',t=>{
 test('published companion downloads require a matching manifest and verified hash',t=>{
   const {put,run,archive}=fixture(t)
   const folder='output/web/companion'
-  const bytes=archive(folder,{'Humanoit Companion/main.mjs':strToU8('export {}')})
+  const bytes=archive(folder,{'Anime Atelier Companion/main.mjs':strToU8('export {}')})
   put(folder+'/extra.zip',bytes)
   assert.match(run().stderr,/Unlisted Companion file/)
   bytes[8]^=1
@@ -147,7 +147,7 @@ test('isolated Railway releases audit the staged archive independently of the lo
   const {put,run,archive}=fixture(t)
   const root='output/.railway-a1B2c3/output/web'
   put('output/web/unrelated.webm','not part of this release')
-  const bytes=archive(root+'/companion',{'Humanoit Companion/main.mjs':strToU8('export {}')})
+  const bytes=archive(root+'/companion',{'Anime Atelier Companion/main.mjs':strToU8('export {}')})
   const check=()=>run('--release-web',root)
   assert.equal(check().status,0)
   assert.notEqual(run('--release-web').status,0)

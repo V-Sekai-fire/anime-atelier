@@ -1,6 +1,6 @@
-# Working on Humanoit
+# Working on Anime Atelier
 
-Read the [Humanoit clothing skill](skills/humanoit-clothing/SKILL.md) before assigning, creating, fitting, matching, reviewing or packaging Clothing Library garments, shoes or accessories. Makers, reviewers and the lead all apply its visual acceptance criteria.
+Read the [Anime Atelier clothing skill](skills/atelier-clothing/SKILL.md) before assigning, creating, fitting, matching, reviewing or packaging Clothing Library garments, shoes or accessories. Makers, reviewers and the lead all apply its visual acceptance criteria.
 
 ## Keep Restricted Assets Out of the Repository
 

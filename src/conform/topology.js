@@ -45,7 +45,7 @@ export function layout(slot){
 
 export function templateOBJ(t,p){
   if(p.length!==3*t.count)throw Error('Template geometry changed vertex count')
-  const lines=['# Humanoit · Creator template, neutral space, Y up, centimetres','# Preserve point order or UV correspondence.','o '+t.name]
+  const lines=['# Anime Atelier · Creator template, neutral space, Y up, centimetres','# Preserve point order or UV correspondence.','o '+t.name]
   for(let i=0;i<p.length;i+=3)lines.push('v '+p[i]+' '+p[i+1]+' '+p[i+2])
   for(let i=0;i<t.uv.length;i+=2)lines.push('vt '+t.uv[i]+' '+t.uv[i+1])
   for(let i=0;i<t.faces.length;i+=4){
@@ -74,14 +74,14 @@ export async function templatePackage(rest,neutral){
     files[slot+'.obj']=strToU8(templateOBJ(t,p))
   }
   files['README.txt']=strToU8([
-    'Humanoit · Creator template parts','',
+    'Anime Atelier · Creator template parts','',
     'These untextured neutral meshes use centimetres and the Y axis points up.',
     'combined.obj has the welded body and head in body space.',
     'body.obj uses the separate body order. The four face parts use the facial rig’s neutral coordinates.',
     'In a DCC, edit the neutral shape, keeping each part’s vertex order or original UVs.',
     'Keep the four face parts together when applying a transform.',
     'Choose Conform mesh to reopen individual OBJ files. Use the full mesh or separate parts.',
-    'For editable poses and materials, keep your .humanoit project.',
+    'For editable poses and materials, keep your .atelier project.',
     ...epicExportNotice
   ].join('\n'))
   return zipSync(files,{level:3})

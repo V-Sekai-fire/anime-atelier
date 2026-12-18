@@ -10,7 +10,7 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const ready=()=>page.waitForFunction(()=>window.forma&&!forma.loading&&document.documentElement.dataset.ready==='true')
- await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian&pose=asianFitted&tab=Pose')
+ await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian&pose=asianFitted&tab=Pose')
  await ready()
  if(process.env.REF_PROJECT){
    const chooser=page.waitForEvent('filechooser')

@@ -8,7 +8,7 @@ if(process.env.CLOTH_DRAFT==='1')test('Edit and undo garment pattern changes on 
   try{
     const page=await browser.newPage({viewport:{width:1580,height:990}}),errors=[]
     page.on('pageerror',e=>errors.push(e.message))
-    const base=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+    const base=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
     await page.goto(new URL('?preset=asian&pose=asianFitted&tab=Style&tool=Clothing',base).href,{waitUntil:'domcontentloaded'})
     await page.waitForFunction(()=>!!window.ultrahuman)
     assert.deepEqual(await page.evaluate(()=>[window.ultrahuman.s.preset,window.ultrahuman.s.pose]),['asian','asianFitted'])

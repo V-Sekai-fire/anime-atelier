@@ -29,11 +29,11 @@ function shellRuntime(platform,hash){
     "if command -v node >/dev/null && node -e 'var v=process.versions.node.split(\".\"); process.exit(+v[0]>22||+v[0]===22&&+v[1]>=12?0:1)'; then :; else "+
       'case "$(uname -m)" in arm64|aarch64) '+select('arm64')+';; x86_64|amd64) '+select('x64')+
       ";; *) echo 'Unsupported CPU. Install Node.js 22.12 or later.' >&2; exit 1;; esac",
-    'tools="${HOME:?}/Humanoit/Tools"',
+    'tools="${HOME:?}/Anime Atelier/Tools"',
     'runtime="$tools/$pkg/bin/node"',
     'if [ ! -e "$runtime" ]; then '+
-      'echo "Installing $pkg for Humanoit..."; '+
-      '(tmp=$(mktemp -d "${TMPDIR:-/tmp}/humanoit-node.XXXXXXXX") && cd "$tmp" && '+
+      'echo "Installing $pkg for Anime Atelier..."; '+
+      '(tmp=$(mktemp -d "${TMPDIR:-/tmp}/atelier-node.XXXXXXXX") && cd "$tmp" && '+
       'curl -qfsS --max-filesize 70000000 "'+nodeDist+'$pkg.tar.gz" -o node.tgz && '+
       'echo "$archive  node.tgz" | '+hash+' -c - && '+
       'tar -xzf node.tgz "$pkg/bin/node" "$pkg/LICENSE" && '+
@@ -48,10 +48,10 @@ function windowsRuntime(){
   return [
     "$runtime=Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source",
     "if ($runtime) { try { if ([version](& $runtime -p 'process.versions.node') -lt [version]'22.12.0') { $runtime=$null } } catch { $runtime=$null } }",
-    "if (-not $runtime) { $tools=Join-Path $HOME 'Humanoit/Tools'",
+    "if (-not $runtime) { $tools=Join-Path $HOME 'Anime Atelier/Tools'",
     "$runtime=Join-Path $tools '"+pkg+"/node.exe'",
-    "if (-not (Test-Path -LiteralPath $runtime)) { Write-Host 'Installing Node.js for Humanoit...'",
-    "$tmp=Join-Path ([IO.Path]::GetTempPath()) ('humanoit-node.'+[guid]::NewGuid().ToString('N'))",
+    "if (-not (Test-Path -LiteralPath $runtime)) { Write-Host 'Installing Node.js for Anime Atelier...'",
+    "$tmp=Join-Path ([IO.Path]::GetTempPath()) ('atelier-node.'+[guid]::NewGuid().ToString('N'))",
     "$null=New-Item -ItemType Directory -Path $tmp",
     "$bundle=Join-Path $tmp 'node.zip'",
     "curl.exe -qfsS --max-filesize 70000000 '"+nodeDist+pkg+".zip' -o $bundle",
@@ -73,7 +73,7 @@ export function companionCommand(manifest,origin,platform){
   const item=manifest.downloads.find(row=>row?.platform==='cli'&&row.arch==='any')
   const sha=item?.sha256
   const installer=item?.installerSha256
-  if(typeof sha!=='string'||!/^[a-f0-9]{64}$/.test(sha)||item.file!=='humanoit-companion-cli-'+sha.slice(0,16)+'.zip'||
+  if(typeof sha!=='string'||!/^[a-f0-9]{64}$/.test(sha)||item.file!=='atelier-companion-cli-'+sha.slice(0,16)+'.zip'||
     installer!==undefined&&(typeof installer!=='string'||!/^[a-f0-9]{64}$/.test(installer))||
     !Number.isSafeInteger(item.size)||item.size<=0||item.size>maxCompanionBytes)throw Error('Invalid Companion package.')
   const url=origin+'/companion/'+item.file
@@ -82,22 +82,22 @@ export function companionCommand(manifest,origin,platform){
   // Quote the protocol constraint because zsh expands words beginning with "=".
   const curl=(windows?'curl.exe':'curl')+" -qfsSL --proto-redir '=https' --max-redirs 1 --max-filesize "+maxCompanionBytes+" '"+url+"' -o "
   const hash=platform==='linux'?'sha256sum':'shasum -a 256'
-  const release='Humanoit/Companion/'+sha.slice(0,16)
+  const release='Anime Atelier/Companion/'+sha.slice(0,16)
   const fresh=windows?[
-    "$dir=Join-Path ([IO.Path]::GetTempPath()) ('humanoit.'+[guid]::NewGuid().ToString('N'))",
+    "$dir=Join-Path ([IO.Path]::GetTempPath()) ('atelier.'+[guid]::NewGuid().ToString('N'))",
     "$null=New-Item -ItemType Directory -Path $dir",
     "$zip=Join-Path $dir 'companion.zip'",
     curl+'$zip',
     "if ($LASTEXITCODE -ne 0 -or (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne '"+sha+"') { throw 'Companion download failed verification.' }",
     "Expand-Archive -LiteralPath $zip -DestinationPath $dir",
-    "$entry=Join-Path $dir 'Humanoit Companion/install.mjs'"
+    "$entry=Join-Path $dir 'Anime Atelier Companion/install.mjs'"
   ].join('; '):[
-    'dir=$(mktemp -d "${TMPDIR:-/tmp}/humanoit.XXXXXXXX")',
+    'dir=$(mktemp -d "${TMPDIR:-/tmp}/atelier.XXXXXXXX")',
     'cd "$dir"',
     curl+'companion.zip',
     "echo '"+sha+"  companion.zip' | "+hash+" -c -",
     'unzip -q companion.zip',
-    "entry='Humanoit Companion/install.mjs'"
+    "entry='Anime Atelier Companion/install.mjs'"
   ].join(' && ')
   // Older manifests only pin the ZIP and still need the original download.
   // For current releases, authenticate the local verifier before running it.

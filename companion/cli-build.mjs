@@ -11,9 +11,9 @@ import {maxCompanionBytes} from '../src/platform/web/install-command.js'
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 
 export async function buildCli(emit,origin){
-  const temp=await mkdtemp(join(tmpdir(),'humanoit-cli-'))
+  const temp=await mkdtemp(join(tmpdir(),'atelier-cli-'))
   try{
-    const stage=join(temp,'Humanoit Companion')
+    const stage=join(temp,'Anime Atelier Companion')
     await stageShared(stage,origin)
     await mkdir(join(stage,'companion/windows'))
     for(const name of ['install.mjs','windows/setup.mjs']){
@@ -32,7 +32,7 @@ export async function buildCli(emit,origin){
     for(const path of paths.sort())files[path]=await readFile(join(temp,path))
     // The editor pins this one entry point for offline restarts. Include the
     // hashes of every other file in it so no local manifest has to be trusted.
-    const prefix='Humanoit Companion/'
+    const prefix='Anime Atelier Companion/'
     const installer=prefix+'install.mjs'
     const inventory={}
     for(const [name,bytes] of Object.entries(files)){
@@ -43,7 +43,7 @@ export async function buildCli(emit,origin){
     const source=Buffer.from(zipSync(files,{level:6,mtime:new Date(2020,0,1)}))
     if(source.length>maxCompanionBytes)throw Error('Companion ZIP exceeds the installer download limit.')
     const sha256=digest(source)
-    const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+    const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
     const item={platform:'cli',arch:'any',label:'Node.js',file,size:source.length,sha256,installerSha256}
     emit({type:'asset',fileName:'companion/'+file,source})
     emit({type:'asset',fileName:'companion/manifest.json',source:JSON.stringify({protocol:1,downloads:[item]})})

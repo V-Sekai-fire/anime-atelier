@@ -9,17 +9,17 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  const url=new URL('editor.html?qa=1&preset=asian&tab=Hair&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+  const url=new URL('editor.html?qa=1&preset=asian&tab=Hair&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
   await page.goto(url.href)
-  await page.waitForFunction(()=>window.humanoit&&!humanoit.loading)
+  await page.waitForFunction(()=>window.atelier&&!atelier.loading)
   await page.evaluate(async()=>{
     const {settings}=await import('/src/hair-studio/curves.js')
-    humanoit.edit(s=>Object.assign(s.look,{hair:'studio',showHair:true,
+    atelier.edit(s=>Object.assign(s.look,{hair:'studio',showHair:true,
       groom:{...settings('bob'),density:20000,renderMode:'strands'}}))
   })
-  await page.waitForFunction(()=>!humanoit.loading&&humanoit.stage.figure.studio.view?.mesh.visible)
+  await page.waitForFunction(()=>!atelier.loading&&atelier.stage.figure.studio.view?.mesh.visible)
   const result=await page.evaluate(async()=>{
-    const {stage,view}=humanoit,{renderer,orbit,figure:{studio}}=stage
+    const {stage,view}=atelier,{renderer,orbit,figure:{studio}}=stage
     const {mesh,fibers}=studio.view
     const frame=()=>new Promise(requestAnimationFrame)
     view.focus('head','front',false)

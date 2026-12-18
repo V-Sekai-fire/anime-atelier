@@ -17,7 +17,7 @@ export async function libraryStatus(item,signal){
   const support=librarySupport()
   if(support!=='supported')return support
   const result=await localFetch('packages',libraryStatusRoute,{
-    signal,cache:'no-store',headers:{'X-Humanoit':item.revision}
+    signal,cache:'no-store',headers:{'X-Atelier':item.revision}
   },{interactive:false})
   if(!result.ok)throw Error('Could not check the local content library.')
   const data=await result.json()
@@ -30,7 +30,7 @@ export function requestContentFile(key,signal){
   const entry=contentFiles.get(key)
   if(!entry)throw Error('Unknown library file.')
   return localFetch('packages',libraryRoute,{signal,cache:'no-store',
-    headers:{'X-Humanoit':entry.item.revision+':'+entry.index}},{interactive:false})
+    headers:{'X-Atelier':entry.item.revision+':'+entry.index}},{interactive:false})
 }
 
 // A returning tab may still have a service worker from before this skin
@@ -53,12 +53,12 @@ export async function contentImage(key){
 
 // One quiet reminder per catalog, per browser. Viewing the offer never counts
 // as installation. After an upgrade the new download option is shown once.
-const seenKey='humanoit.library.seen'
+const seenKey='atelier.library.seen'
 const edition=()=>[librarySupport(),...libraryItems.map(item=>item.revision)].join(':')
 export function markLibrarySeen(){
   if(!web||librarySupport()==='offline')return
   try{localStorage.setItem(seenKey,edition())}catch{}
-  window.dispatchEvent(new Event('humanoit-library-seen'))
+  window.dispatchEvent(new Event('atelier-library-seen'))
 }
 
 export async function hasNewContent(){

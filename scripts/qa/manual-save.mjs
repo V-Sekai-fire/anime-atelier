@@ -8,7 +8,7 @@ try{
   const ready=()=>page.waitForFunction(()=>window.forma&&!forma.loading&&document.documentElement.dataset.ready==='true')
   const reload=async()=>{await page.reload();await ready()}
   const state=()=>page.evaluate(()=>[forma.saveId,forma.s.pose,forma.s.translations,forma.s.name])
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
   await ready()
   await page.evaluate(()=>forma.setPose('asianFitted'))
   await page.locator('.top-save').click();await ready()

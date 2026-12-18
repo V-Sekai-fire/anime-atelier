@@ -1,7 +1,7 @@
 // Exercise both collections in a fresh browser profile using a built-in rig.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const base=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+const base=new URL(process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
   const page=await browser.newPage({viewport:{width:1440,height:990},serviceWorkers:'block'})

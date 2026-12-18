@@ -15,7 +15,7 @@ import {makeupTypes} from '../../src/portrait/makeup.js'
 import {lashTypes} from '../../src/portrait/head-properties.js'
 
 async function sandbox(t){
-  const dir=await mkdtemp(join(tmpdir(),'humanoit-test-surfaces-'))
+  const dir=await mkdtemp(join(tmpdir(),'atelier-test-surfaces-'))
   t.after(()=>rm(dir,{force:true,recursive:true}))
   return dir
 }

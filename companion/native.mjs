@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs'
 import {homedir} from 'node:os'
 import {posix,win32} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {clothBakeRoot} from '../services/paths.mjs'
 
 const solve=fileURLToPath(new URL('../scripts/cloth-bake/solve.py',import.meta.url))
 const garment=fileURLToPath(new URL('../scripts/cloth-bake/garment.py',import.meta.url))
@@ -38,9 +39,7 @@ function cachedProbe(check,reason){
 export function nativeRuntime({platform=process.platform,arch=process.arch,env=process.env,home=homedir(),probe=runProbe}={}){
   const windows=platform==='win32'
   const path=windows?win32:posix
-  const root=path.resolve(env.FORMA_NEDO_HOME||(windows&&env.LOCALAPPDATA
-    ?path.join(env.LOCALAPPDATA,'Humanoit','cloth-bake')
-    :path.join(home,'.local/share/ultrahuman/cloth-bake')))
+  const root=clothBakeRoot(env,platform)
   const python=windows?'Scripts/python.exe':'bin/python'
   const source=path.join(root,'source')
   const base={HOME:home,PYTHONNOUSERSITE:'1',PYTHONUTF8:'1'}
@@ -61,7 +60,7 @@ export function nativeRuntime({platform=process.platform,arch=process.arch,env=p
       options:{windowsHide:true,env:{...base,NEDO_PATH:source,PYTHONPATH:metal?'':imports.join(path.delimiter)}}}
   }
 
-  const assets=path.join(home,'Humanoit','PrivateAssets','Speech')
+  const assets=path.join(home,'Anime Atelier','PrivateAssets','Speech')
   const voiceCommand={program:path.join(assets,'.venv',python),args:['-B',speech,'--pcm'],
     options:{windowsHide:true,env:base}}
   const voiceFiles=[voiceCommand.program,path.join(assets,'face.bin'),

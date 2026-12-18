@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const root=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const out='output/qa/toe-plates'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})

@@ -12,7 +12,7 @@ const researchNotice=[
   'https://huggingface.co/jonathandinu/face-parsing#license-and-citation'
 ].join('\n')
 
-const confirmResearch=createExportNotice('humanoit.export.safe-hair.v1','Portrait hair terms',`
+const confirmResearch=createExportNotice('atelier.export.safe-hair.v1','Portrait hair terms',`
   <p>This hairstyle uses SAFE-Hair. Its <a href="./licenses/SAFE-Hair.txt" target="_blank" rel="noopener">model and reference data terms</a>
   limit use to internal, noncommercial research.</p>
   <p>Fitted strands can retain source data. Do not redistribute USC-HairSalon data or the reference template.</p>
@@ -39,7 +39,7 @@ const original=new Map(libraryItems.filter(item=>item.kind==='hairstyle'&&item.s
 function sourceTerms(groom,asset,assetId){
   if(!groom)return
   if(groom.cut==='custom'&&original.has(assetId))
-    return {confirm:()=>true,notice:original.get(assetId)+' · Humanoit Content Library\nhttps://humanoit.dev/licenses/index.html#library'}
+    return {confirm:()=>true,notice:original.get(assetId)+' · Anime Atelier Content Library\nhttps://atelier.chibifire.com/licenses/index.html#library'}
   if(researchHair(groom,asset,assetId))
     return {confirm:confirmResearch,notice:researchNotice}
 }

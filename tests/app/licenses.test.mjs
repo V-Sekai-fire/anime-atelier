@@ -27,7 +27,7 @@ test('Editor notices link to local credits and distinguish separately installed 
     assert.doesNotMatch(read(file),/license-strip|startup-credit/)
   }
   for(const file of ['src/app/dialogs.js','src/app/nixie/project-dialogs.js']){
-    assert.match(read(file),/About Humanoit.*showAbout/)
+    assert.match(read(file),/About Anime Atelier.*showAbout/)
   }
   assert.match(read('src/app/about.js'),/licenses\/index\.html/)
   const credits=read('public/licenses/index.html')
@@ -52,7 +52,7 @@ test('Editor notices link to local credits and distinguish separately installed 
 
 test('covered downloads require agreement, reuse it for one revision and fail closed on dismissal',async t=>{
   // Simulate dialog results with a private fake DOM. Never accept any actual terms.
-  const store=new Map([['humanoit.export.unreal.older','accepted']])
+  const store=new Map([['atelier.export.unreal.older','accepted']])
   const dialogs=[],downloads=[]
   const document={
     body:{append(){}},

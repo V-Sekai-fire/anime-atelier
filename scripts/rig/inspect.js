@@ -93,7 +93,7 @@ async function load(input){
     enableFullSkin(parsed.scene)
     scene.add(parsed.scene)
     body=parsed.scene.getObjectByName('Fitted_body')||parsed.scene.getObjectByName('Fitted body')
-    if(!body)throw Error('Choose a Humanoit animation rig.')
+    if(!body)throw Error('Choose an Anime Atelier animation rig.')
     mixer=new T.AnimationMixer(parsed.scene)
     $('clip').replaceChildren(new Option('Bind pose',''),...parsed.animations.map(c=>new Option(c.name,c.name)))
     $('readout').textContent=body.skeleton.bones.length.toLocaleString('en-US')+' joints   ·   '+(body.morphTargetInfluences?.length||0)+' shapes   ·   '+parsed.animations.length+' clips'

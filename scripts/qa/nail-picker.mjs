@@ -17,7 +17,7 @@ const close=()=>picker.locator('[title=Close]').click()
 const state=()=>page.evaluate(()=>{const {s:{look},undo,pending}=ultrahuman;return {source:look.skinSource,color:look.nailColor,tint:look.nailTint,toe:look.creatorSkin?.Skin.ToenailTintIntensity,undo:undo.length,pending:!!pending}})
 try{
   await mkdir('output/qa',{recursive:true})
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian',{timeout:120000})
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian',{timeout:120000})
   await ready()
   await mode('Feet')
   await page.getByText('Raised nail plates',{exact:true}).click()

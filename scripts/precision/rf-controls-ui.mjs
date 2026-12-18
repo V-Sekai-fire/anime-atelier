@@ -19,7 +19,7 @@ try{
  }
  const mask=()=>page.locator('.rf-mask').getAttribute('transform')
  const dots=()=>page.locator('.balance-live').innerHTML()
- const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+ const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
  for(const studio of [false,true]){
   const name=studio?'lab':'editor'
   const path=studio?'face-lab.html?tab=Shape':'editor.html?preset=asian&tab=Face&tool=Shape&focus=head'

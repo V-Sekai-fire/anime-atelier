@@ -5,7 +5,7 @@ import {MeshStandardMaterial} from 'three'
 // The exported standard material uses the destination scene's reflections.
 export function createMetal(finish){
   const material=new MeshStandardMaterial({name:'whole'})
-  material.customProgramCacheKey=()=>'humanoit-polished-metal'
+  material.customProgramCacheKey=()=>'atelier-polished-metal'
   material.onBeforeCompile=shader=>installMetal(shader,!!material.defines.BAND_OCCLUSION)
   return updateMetal(material,finish)
 }

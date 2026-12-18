@@ -767,8 +767,8 @@ bindRuntime(ctx)
 function refreshAccessories(){
   if(ctx.tab==='Clothing'&&ctx.sub==='Library')ctx.panel(true)
 }
-window.addEventListener('humanoit-accessories-changed',refreshAccessories)
-window.addEventListener('humanoit-library-installed',()=>{
+window.addEventListener('atelier-accessories-changed',refreshAccessories)
+window.addEventListener('atelier-library-installed',()=>{
   if(ctx.tab==='Face'||ctx.tab==='Hair')ctx.panel(true)
   else refreshAccessories()
 })
@@ -935,7 +935,7 @@ export async function start(choice){
     ctx.events()
     if(warning&&(choice||requestedFile)&&!custom)ctx.files.show(true)
     if(warning)ctx.notify(warning,true)
-    if(import.meta.env.MODE!=='web'&&(import.meta.env.DEV||params.has('qa')))window.humanoit=window.ultrahuman=window.forma=ctx
+    if(import.meta.env.MODE!=='web'&&(import.meta.env.DEV||params.has('qa')))window.atelier=window.ultrahuman=window.forma=ctx
     ctx.dom.root.inert=false
     loading.remove()
     document.documentElement.dataset.ready='true'

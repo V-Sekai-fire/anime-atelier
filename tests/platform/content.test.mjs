@@ -38,7 +38,7 @@ test('previous Companion keeps its existing routes without probing unsupported l
   }
 })
 
-test('starter IDs and the independently versioned Humanoit library stay consistent',()=>{
+test('starter IDs and the independently versioned Anime Atelier library stay consistent',()=>{
   assert.equal(names.asian,'Petite')
   assert.equal(presets.neutral.label,'Neutral')
   assert.deepEqual(starter.feet.map(f=>f.id),['defined-instep','soft-porcelain','forefoot-contact'])
@@ -68,10 +68,10 @@ test('starter IDs and the independently versioned Humanoit library stay consiste
 })
 
 test('a later site release can install verified data, recover corruption and reuse the local cache',async t=>{
-  const root=await mkdtemp(join(tmpdir(),'humanoit-library-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-library-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const file=Buffer.from('synthetic map')
-  const manifest=Buffer.from(JSON.stringify({format:'humanoit-content-1',id:'fixture',version:2,files:[pin(file)]}))
+  const manifest=Buffer.from(JSON.stringify({format:'atelier-content-1',id:'fixture',version:2,files:[pin(file)]}))
   const revision=manifest.length+'-'+pin(manifest).sha256
   const calls=[]
   let broken=true
@@ -82,7 +82,7 @@ test('a later site release can install verified data, recover corruption and reu
     progress(bytes.length)
   }
   const origin=await listen(t,createServer(packageHandler({root,pack:root,download})))
-  const request=(route,key=revision,method='GET')=>fetch(origin+route,{method,headers:{origin,'X-Humanoit':key}})
+  const request=(route,key=revision,method='GET')=>fetch(origin+route,{method,headers:{origin,'X-Atelier':key}})
   const check=async()=> (await request(libraryStatusRoute)).json()
   const install=async()=> (await (await request(libraryRoute,revision,'POST')).text()).trim().split('\n').map(JSON.parse).at(-1)
   assert.deepEqual(await check(),{installed:false})
@@ -104,7 +104,7 @@ test('a later site release can install verified data, recover corruption and reu
 test('the web host only streams allowed objects and rejects truncated upstream files',async t=>{
   const config={endpoint:'https://t3.storageapi.dev',bucketName:'fixture',region:'auto',
     urlStyle:'path',accessKeyId:'test',secretAccessKey:'test'}
-  const hosted=hostedObjects(config,'humanoit-companion-cli-0123456789abcdef.zip')
+  const hosted=hostedObjects(config,'atelier-companion-cli-0123456789abcdef.zip')
   assert.equal(hosted.library('library/'+'0'.repeat(64),'GET'),undefined)
   assert.equal(hosted.library('library/../private','GET'),undefined)
   const file=Buffer.from('synthetic content')
@@ -122,10 +122,10 @@ test('the web host only streams allowed objects and rejects truncated upstream f
 })
 
 test('cancelling a package preserves finished maps and a retry downloads just the rest',async t=>{
-  const root=await mkdtemp(join(tmpdir(),'humanoit-cancel-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-cancel-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const maps=[Buffer.from('synthetic color'),Buffer.from('synthetic roughness')]
-  const manifest=Buffer.from(JSON.stringify({format:'humanoit-content-1',id:'cancel',version:1,files:maps.map(pin)}))
+  const manifest=Buffer.from(JSON.stringify({format:'atelier-content-1',id:'cancel',version:1,files:maps.map(pin)}))
   const revision=manifest.length+'-'+pin(manifest).sha256
   const inputs=[manifest,...maps]
   const calls=[]
@@ -144,12 +144,12 @@ test('cancelling a package preserves finished maps and a retry downloads just th
 })
 
 test('invalid library manifests never trigger file requests',async t=>{
-  const root=await mkdtemp(join(tmpdir(),'humanoit-bad-manifest-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-bad-manifest-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const file=pin(Buffer.from('synthetic map'))
   for(const bad of [{id:'../invalid'},{version:0},{files:[]},{files:[null]},{files:[{...file,sha256:'bad'}]},
     {files:[{...file,bytes:0}]},{files:Array(65).fill(file)},{files:Array(5).fill({...file,bytes:64*1024*1024})}]){
-    const doc=Buffer.from(JSON.stringify({format:'humanoit-content-1',id:'fixture',version:1,files:[file],...bad}))
+    const doc=Buffer.from(JSON.stringify({format:'atelier-content-1',id:'fixture',version:1,files:[file],...bad}))
     const revision=doc.length+'-'+pin(doc).sha256
     const calls=[]
     const store=libraryStore({root,pack:root,download:async(path,record)=>{
@@ -171,7 +171,7 @@ test('first setup offers the official face and hairstyle as separate verified pa
   assert.match(hair.strandSha256,/^[0-9a-f]{64}$/)
   assert.deepEqual(hair.keys.map(key=>key.split('.').pop()),['jpg','hair'])
   for(const key of [...face.keys,...hair.keys])await assert.rejects(verifiedFile(key,new Uint8Array(1)),/verification/)
-  const data={format:'humanoit-face-1',id:face.id,version:face.version,head:{preset:'neutral'},look:{},lighting:{}}
+  const data={format:'atelier-face-1',id:face.id,version:face.version,head:{preset:'neutral'},look:{},lighting:{}}
   const bytes=Buffer.from(JSON.stringify(data))
   assert.deepEqual(faceRecipe(face,bytes).head,data.head)
   assert.throws(()=>faceRecipe(hair,bytes),/does not match/)

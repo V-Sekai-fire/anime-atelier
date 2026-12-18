@@ -10,15 +10,16 @@ import {conversionEnv,verifiedPython} from '../character-tools/python.mjs'
 import {pythonFailure,verifiedOutput} from '../character-tools/results.mjs'
 import pins from '../character-pins.json' with {type:'json'}
 import recipe from './recipe.json' with {type:'json'}
+import {dataHome} from '../paths.mjs'
 
 const script=fileURLToPath(new URL('./convert.py',import.meta.url))
 
 function runDna(args,{cwd,signal,input}){
   signal?.throwIfAborted()
-  const configured=verifiedPython()||process.env.HUMANOIT_CHARACTER_PYTHON
-  if(configured&&!isAbsolute(configured))throw Error('HUMANOIT_CHARACTER_PYTHON requires an absolute path.')
+  const configured=verifiedPython()||process.env.ANIME_ATELIER_CHARACTER_PYTHON
+  if(configured&&!isAbsolute(configured))throw Error('ANIME_ATELIER_CHARACTER_PYTHON requires an absolute path.')
   const win=process.platform==='win32'
-  const venv=join(homedir(),'Humanoit','PrivateAssets','Models','Momentum','venv',win?'Scripts/python.exe':'bin/python')
+  const venv=join(dataHome(),'PrivateAssets','Models','Momentum','venv',win?'Scripts/python.exe':'bin/python')
   const python=configured||(existsSync(venv)?venv:win?'python.exe':'python3')
   const env={PATH:process.env.PATH,HOME:cwd,TMPDIR:cwd,LANG:'en_US.UTF-8'}
   if(win)Object.assign(env,{SystemRoot:process.env.SystemRoot,USERPROFILE:cwd,TEMP:cwd,TMP:cwd})
@@ -29,7 +30,7 @@ function runDna(args,{cwd,signal,input}){
       if(signal?.aborted)return reject(signal.reason)
       if(!err)return resolve(stdout)
       if(err.code==='ENOENT'||stderr?.includes('ModuleNotFoundError'))
-        return reject(Error('Set HUMANOIT_CHARACTER_PYTHON to an absolute Python 3.10+ path with NumPy and restart the local service.'))
+        return reject(Error('Set ANIME_ATELIER_CHARACTER_PYTHON to an absolute Python 3.10+ path with NumPy and restart the local service.'))
       reject(pythonFailure('DNA and posing',{...err,stderr}))
     })
     // Wait for the child to exit before the caller removes its staging files.
@@ -43,7 +44,7 @@ function runDna(args,{cwd,signal,input}){
 
 async function sandbox(signal,run){
   signal?.throwIfAborted()
-  const cwd=await mkdtemp(join(tmpdir(),'humanoit-dna-'))
+  const cwd=await mkdtemp(join(tmpdir(),'atelier-dna-'))
   try{
     return await run(cwd)
   }finally{
@@ -57,7 +58,7 @@ export async function checkDna({signal}={}){
     return {available:true}
   }catch{
     signal?.throwIfAborted()
-    const reason='Set HUMANOIT_CHARACTER_PYTHON to an absolute Python 3.10+ path with NumPy and restart the local service.'
+    const reason='Set ANIME_ATELIER_CHARACTER_PYTHON to an absolute Python 3.10+ path with NumPy and restart the local service.'
     return {available:false,reason}
   }
 }

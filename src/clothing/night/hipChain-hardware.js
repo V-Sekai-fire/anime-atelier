@@ -61,7 +61,7 @@ export function finish(material,region){
   if(region==='whole'||region==='tails'){
     // Fine scuffing on the grain and longer compression marks from the
     // rolling direction. Keep user-provided maps authoritative.
-    material.customProgramCacheKey=()=>'humanoit-belt-leather-'+region
+    material.customProgramCacheKey=()=>'atelier-belt-leather-'+region
     material.onBeforeCompile=shader=>{
       compile(shader)
       shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_fragment>',`
@@ -82,7 +82,7 @@ export function finish(material,region){
     }
     return
   }
-  material.customProgramCacheKey=()=>'humanoit-belt-nickel'
+  material.customProgramCacheKey=()=>'atelier-belt-nickel'
   material.onBeforeCompile=shader=>{
     compile(shader)
     installMetal(shader)

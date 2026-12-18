@@ -42,7 +42,7 @@ try {
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url())
     if(url.origin!=='http://127.0.0.1'||route.request().method()!=='GET')return route.abort()
-    if(url.pathname==='/api/humanoit/epic-tables')return route.fulfill({json:loadTables()})
+    if(url.pathname==='/api/atelier/epic-tables')return route.fulfill({json:loadTables()})
     if(url.pathname==='/head.bin')return route.fulfill({body:head,contentType:'application/octet-stream'})
     if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><style>*{margin:0}canvas{display:block}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>'})
     const key=url.pathname.slice(1)

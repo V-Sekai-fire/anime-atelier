@@ -22,7 +22,7 @@ const probe=[
   'from scipy.interpolate import RBFInterpolator',
   'sys.version_info>=(3,10) or sys.exit(1)'
 ].join('; ')
-const overrideHelp='Set HUMANOIT_CHARACTER_PYTHON to an absolute Python path with NumPy and SciPy, or clear it to use automatic setup.'
+const overrideHelp='Set ANIME_ATELIER_CHARACTER_PYTHON to an absolute Python path with NumPy and SciPy, or clear it to use automatic setup.'
 
 async function verify(python,signal){
   signal?.throwIfAborted()
@@ -70,7 +70,7 @@ async function current(root,folder){
 }
 
 async function pythonFor({install,progress,signal}){
-  const override=process.env.HUMANOIT_CHARACTER_PYTHON
+  const override=process.env.ANIME_ATELIER_CHARACTER_PYTHON
   if(override){
     if(await verify(override,signal))return override
     throw new SetupError(overrideHelp)

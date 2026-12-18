@@ -123,7 +123,7 @@ if(process.env.COMPANION_BROWSER==='1')test('web cloth misses resume after pairi
         if(!approve)return false
         connected.add(key)
         if(key==='garment')backend='cuda'
-        window.dispatchEvent(new Event('humanoit-companion-changed'))
+        window.dispatchEvent(new Event('atelier-companion-changed'))
         return true
       },
       request(key,url,options){

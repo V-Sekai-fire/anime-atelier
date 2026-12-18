@@ -10,7 +10,7 @@ import pins from '../../services/character-pins.json' with {type:'json'}
 import files from '../../services/pack-files.json' with {type:'json'}
 
 async function sandbox(t){
-  const dir=await mkdtemp(join(tmpdir(),'humanoit-test-rig-'))
+  const dir=await mkdtemp(join(tmpdir(),'atelier-test-rig-'))
   t.after(()=>rm(dir,{force:true,recursive:true}))
   const outputs=Object.fromEntries(recipe.outputs.map(key=>[key,join(dir,key)]))
   const run=(sources,opts={})=>convertRig({sources,outputs,...opts})
@@ -59,7 +59,7 @@ test('rig conversion preserves existing files and rejects duplicate paths or can
 
 // Supply the private, licensed source cache to exercise the real conversion.
 // The sample files, request and outputs stay outside the checkout.
-const cache=process.env.HUMANOIT_RIG_TEST_INPUTS
+const cache=process.env.ANIME_ATELIER_RIG_TEST_INPUTS
 test('the full rig reproduces the pinned binary archives and literal tables from local inputs',
   {skip:!cache},async t=>{
     const {outputs,run,dir}=await sandbox(t)

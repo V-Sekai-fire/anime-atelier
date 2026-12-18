@@ -42,7 +42,7 @@ function lipTexture(bytes,format,name){
 let relief
 export function lipTextures(){
   relief??=makeLipRelief()
-  const base=lipTexture(relief,T.RedFormat,'Vermilion · Humanoit relief')
+  const base=lipTexture(relief,T.RedFormat,'Vermilion · Anime Atelier relief')
   const uniform={value:base}
   let stamp
   function update(value){

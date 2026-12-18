@@ -78,7 +78,7 @@ test('library choice and detail survive finishes, skin files and projects withou
   assert.equal(reopened.look.skinLibrary,'porcelain')
   assert.equal(reopened.look.skinTileTint,42)
   assert.deepEqual(reopened.attachments,{})
-  const file={format:'humanoit-skin-1',skin:skinValues(reopened.look)}
+  const file={format:'atelier-skin-1',skin:skinValues(reopened.look)}
   assert.deepEqual(readSkinFile(file),file.skin)
   file.skin.skinLibrary='../unknown'
   assert.throws(()=>readSkinFile(file),/library/)

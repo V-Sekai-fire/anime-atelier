@@ -44,7 +44,7 @@ export function checkedSides(sides){
   }))
 }
 
-const proceduralFormat='humanoit.procedural-eyes/1'
+const proceduralFormat='atelier.procedural-eyes/1'
 export function materialPreset(look,name){
   const creator=creatorEyesOn(look)
   const keys=creator?opticalKeys:Object.keys(eyeFields)

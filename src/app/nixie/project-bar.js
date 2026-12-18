@@ -1,4 +1,4 @@
-// Adapted from NixieFX ProjectTopBar. In Humanoit, open documents can
+// Adapted from NixieFX ProjectTopBar. In Anime Atelier, open documents can
 // include unnamed drafts, so the switcher also exposes individual tabs.
 import {h,div,span,icon,attr,button,tool} from '../ui.js'
 import {catalog,projectStore} from '../project-catalog.js'
@@ -42,10 +42,10 @@ function projectList(ctx,anchor){
 }
 
 export function projectBar(ctx){
-  const logo=attr(h('img'),{alt:'',src:'./humanoit.png'})
+  const logo=attr(h('img'),{alt:'',src:'./atelier.png'})
   const openMenu=e=>ctx.menu(e.currentTarget)
-  const brand=attr(button('',openMenu,'','brand','File menu'),{'aria-haspopup':'menu','aria-label':'Humanoit menu'})
-  brand.append(logo,h('strong','pg-brand-name','Humanoit',span('',' Editor')))
+  const brand=attr(button('',openMenu,'','brand','File menu'),{'aria-haspopup':'menu','aria-label':'Anime Atelier menu'})
+  brand.append(logo,h('strong','pg-brand-name','Anime Atelier',span('',' Editor')))
   const menu=attr(tool('Menu','Project menu',openMenu,'file-menu'),{'aria-haspopup':'menu',title:'File menu'})
   const name=attr(h('input','project-name'),{'aria-label':'Project name',maxlength:80,spellcheck:false})
   const tabs=attr(div('pg-project-tabs'),{'aria-label':'Open projects',role:'group'})
@@ -85,12 +85,12 @@ export function projectBar(ctx){
     {href:'https://nixiefx.com/editor/',target:'_blank',rel:'noopener noreferrer',
       title:'Open NixieFX particle editor in a new tab','aria-label':'NixieFX particle editor (opens in a new tab)'})
   const news=attr(button('New content',()=>ctx.preferences('packages'),'Download','pg-app-btn pg-new-content'),
-    {'aria-label':'New content',title:'Review new Humanoit content in Packages'})
+    {'aria-label':'New content',title:'Review new Anime Atelier content in Packages'})
   news.hidden=true
   const actions=div('pg-app-actions',nixie,stop,news,settings,open)
   let reviewed=false
   const hideNews=()=>{reviewed=true;news.hidden=true}
-  window.addEventListener('humanoit-library-seen',hideNews,{once:true})
+  window.addEventListener('atelier-library-seen',hideNews,{once:true})
   // A slow or disconnected Companion must not hold up the project bar.
   hasNewContent().then(available=>{news.hidden=reviewed||!available}).catch(()=>{})
   const root=div('pg-app-tabs pg-project-topbar',menu,brand,switcher,actions)
@@ -123,7 +123,7 @@ export function projectBar(ctx){
       el.classList.toggle('active',p.current)
       if(label.ariaCurrent!==String(p.current))label.ariaCurrent=String(p.current)
       if(p.current){
-        const title=p.name+' · Humanoit Editor'
+        const title=p.name+' · Anime Atelier Editor'
         if(document.title!==title)document.title=title
         if(selected!==p.session){
           selected=p.session

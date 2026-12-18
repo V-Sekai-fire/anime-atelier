@@ -98,7 +98,7 @@ export function finish(material){
       `)
       .replace('vec2 yarnUV=clothUV*',tartan+'\nvec2 yarnUV=clothUV*')
   }
-  material.customProgramCacheKey=()=> 'humanoit-mini-tartan-v3'
+  material.customProgramCacheKey=()=> 'atelier-mini-tartan-v3'
 }
 
 const {sin,cos,PI}=Math

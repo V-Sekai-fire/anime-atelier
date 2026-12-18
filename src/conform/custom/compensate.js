@@ -1,4 +1,4 @@
-// Humanoit extension. The reference writer cancels linearized joint groups
+// Anime Atelier extension. The reference writer cancels linearized joint groups
 // against the *original* activation vector. OpenRigLogic projects shifted
 // targets again and multiplies normalized quaternion interpolants at run
 // time. Evaluate the shifted basis first, then minimize this actual product.

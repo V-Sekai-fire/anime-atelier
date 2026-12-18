@@ -26,13 +26,13 @@ export function packClientId(){
       reject(Error('Close other editor tabs and reload to update the workspace service.'))
     },5000)
     port1.onmessage=event=>{clearTimeout(timer);port1.close();resolve(event.data)}
-    navigator.serviceWorker.controller.postMessage('humanoit-pack-client',[port2])
+    navigator.serviceWorker.controller.postMessage('atelier-pack-client',[port2])
   })
 }
 export function servePack(sw){
   const queue=[],tables=new Map()
   const clear=()=>tables.clear()
-  window.addEventListener('humanoit-companion-disconnected',clear)
+  window.addEventListener('atelier-companion-disconnected',clear)
   const lifetime=new AbortController()
   const {signal}=lifetime
   companion.monitor(signal)
@@ -67,7 +67,7 @@ export function servePack(sw){
     })
   }
   function onRequest(event){
-    if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='humanoit-pack-file')return
+    if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='atelier-pack-file')return
     const [port]=event.ports,key=event.data.key
     if(!port||!Object.hasOwn(files,key))return
     read(key).then(bytes=>port.postMessage(bytes,[bytes]),()=>port.postMessage(null)).finally(()=>port.close())
@@ -76,7 +76,7 @@ export function servePack(sw){
   return {read,release(){
     lifetime.abort()
     clear()
-    window.removeEventListener('humanoit-companion-disconnected',clear)
+    window.removeEventListener('atelier-companion-disconnected',clear)
     sw?.removeEventListener('message',onRequest)
   }}
 }

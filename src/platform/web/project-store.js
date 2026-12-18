@@ -8,18 +8,18 @@ const permission={mode:'readwrite'}
 const changed=()=>problem(409,'The Projects folder changed. Choose a folder and save a new copy.')
 const selectFolder=()=>{
   if(!window.showDirectoryPicker)throw Error('Open this editor in a browser that supports folder access.')
-  return window.showDirectoryPicker({id:'humanoit-projects',...permission})
+  return window.showDirectoryPicker({id:'atelier-projects',...permission})
 }
 
 // Serialize changes to the remembered folder and writes from other tabs.
 // Do not hold a lock while the user is interacting with a permission prompt.
 function exclusive(run){
-  return navigator.locks?navigator.locks.request('humanoit.project-files',run):run()
+  return navigator.locks?navigator.locks.request('atelier.project-files',run):run()
 }
 
 export async function createProjectStore({
   storage=handles,pick=selectFolder,lock=exclusive,
-  notify=()=>window.dispatchEvent(new CustomEvent('humanoit-projects-changed'))
+  notify=()=>window.dispatchEvent(new CustomEvent('atelier-projects-changed'))
 }={}){
   const load=()=>storage(store=>store.get('workspace'))
   let current,connected=false

@@ -18,8 +18,8 @@ function showFrame(entry){
   if(entry==='editor'){
     const {root,header,nav,editor,presetPane,stage,layout}=editorFrame()
     root.classList.add('opening')
-    const brand=div('brand',attr(h('img'),{src:'./humanoit.png',alt:'',width:24,height:24}),
-      h('strong','pg-brand-name','Humanoit',span('',' Editor')))
+    const brand=div('brand',attr(h('img'),{src:'./atelier.png',alt:'',width:24,height:24}),
+      h('strong','pg-brand-name','Anime Atelier',span('',' Editor')))
     const open=button('Open',()=>location.assign('./'),'FolderOpen','pg-app-btn','Open project')
     header.append(div('pg-app-tabs',brand,div('pg-app-actions',open)))
     sections(nav,'epic')
@@ -84,7 +84,7 @@ async function mount(present,sw){
       direct=pagePack(present,bridge.read)
       usePageReader(direct)
     }
-    const check=await packFetch('/api/humanoit/epic-tables',{cache:'no-store'})
+    const check=await packFetch('/api/atelier/epic-tables',{cache:'no-store'})
     if(!check.ok||!check.headers.get('content-type')?.includes('application/json'))
       throw Error('Cannot read the character tables. Check Companion and try again.')
     const bytes=await check.arrayBuffer()
@@ -104,7 +104,7 @@ async function mount(present,sw){
 function activate(view){
   return new Promise((resolve,reject)=>{
     navigator.locks.request(workspaceLock,{ifAvailable:true},async lock=>{
-      if(!lock)throw Error('Another Humanoit tab is using the editor. Close it and try again.')
+      if(!lock)throw Error('Another Anime Atelier tab is using the editor. Close it and try again.')
       const sw=await controlPack()
       const present=await characterFiles()
       if(!present)return resolve(false)

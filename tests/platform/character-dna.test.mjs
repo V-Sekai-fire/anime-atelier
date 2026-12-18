@@ -10,13 +10,13 @@ import pins from '../../services/character-pins.json' with {type:'json'}
 import files from '../../services/pack-files.json' with {type:'json'}
 
 async function stage(t,recipe){
-  const dir=await mkdtemp(join(tmpdir(),'humanoit-dna-test-'))
+  const dir=await mkdtemp(join(tmpdir(),'atelier-dna-test-'))
   t.after(()=>rm(dir,{recursive:true,force:true}))
   const outputs=Object.fromEntries(recipe.outputs.map((key,i)=>[key,join(dir,String(i))]))
   return {dir,outputs}
 }
 
-const inputs=process.env.HUMANOIT_DNA_TEST_INPUTS
+const inputs=process.env.ANIME_ATELIER_DNA_TEST_INPUTS
 const names=dna.inputs.map(path=>basename(path))
 
 test('DNA converts only the declared publisher inputs to the matching pack keys',()=>{

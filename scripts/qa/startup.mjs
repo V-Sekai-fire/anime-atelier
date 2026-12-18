@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 
-const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const root=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const browser=await chromium.launch({channel:'chrome'})
 try{
   const page=await browser.newPage({javaScriptEnabled:false})

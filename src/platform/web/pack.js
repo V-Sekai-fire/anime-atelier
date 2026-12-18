@@ -9,8 +9,8 @@ import {digest} from './projects.js'
 
 const allowed=new Set(runtime)
 const mime={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}
-const detail=new Map(sources.textures.map((_,i)=>['api/humanoit/body-detail/'+i,i]))
-detail.set('api/humanoit/body-detail',2)
+const detail=new Map(sources.textures.map((_,i)=>['api/atelier/body-detail/'+i,i]))
+detail.set('api/atelier/body-detail',2)
 const headers={'Cache-Control':'private, no-store','Cross-Origin-Resource-Policy':'same-origin','X-Content-Type-Options':'nosniff'}
 const binary=(bytes,type='application/octet-stream')=>new Response(bytes,{headers:{...headers,'Content-Type':type}})
 export const privateRoute=path=>allowed.has(path)||addonPaths.has(path)||/^(api|epic|dna|head|motion|posing|presets)\//.test(path)
@@ -41,7 +41,7 @@ export async function packResponse(root,path){
     const bytes=await checked(root,addonPaths.get(path)??'Runtime/'+path)
     return binary(bytes,mime[path.split('.').pop()])
   }
-  if(path==='api/humanoit/epic-tables'){
+  if(path==='api/atelier/epic-tables'){
     const text=async key=>new TextDecoder().decode(await checked(root,key))
     const data=Object.fromEntries(await Promise.all(tables.map(async key=>[key,parseTable(key,await text('Tables/'+key))])))
     for(const key of [atlasKey,contactKey]){
@@ -51,7 +51,7 @@ export async function packResponse(root,path){
     if(present.length)data.textiles=present
     return Response.json(data,{headers})
   }
-  if(path==='api/humanoit/athletic-body')
+  if(path==='api/atelier/athletic-body')
     return binary(await checked(root,'BodySources/Athletic.body'))
   if(detail.has(path)){
     const i=detail.get(path)

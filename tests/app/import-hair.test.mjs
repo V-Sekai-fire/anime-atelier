@@ -122,7 +122,7 @@ test('the same picker still dispatches projects, meshes and garments and support
   const pending=ctx.importAny()
   inputs[0].oncancel()
   await pending
-  for(const [name,size] of [['Test.humanoit',42],['Wig.OBJ',32],['Dress.glb',40],['Body.GLB',129e6]])
+  for(const [name,size] of [['Test.atelier',42],['Wig.OBJ',32],['Dress.glb',40],['Body.GLB',129e6]])
     await ctx.importAny({name,size})
-  assert.deepEqual(routes,[['importDocument','Test.humanoit'],['conformMesh','Wig.OBJ'],['chooseGarment','Dress.glb'],['customMesh','Body.GLB']])
+  assert.deepEqual(routes,[['importDocument','Test.atelier'],['conformMesh','Wig.OBJ'],['chooseGarment','Dress.glb'],['customMesh','Body.GLB']])
 })

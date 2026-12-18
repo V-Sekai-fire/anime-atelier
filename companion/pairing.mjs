@@ -90,7 +90,7 @@ function page(res,body,script=''){
   res.end(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Humanoit Companion</title>
+<title>Anime Atelier Companion</title>
 <style nonce="${nonce}">
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1917;color:#f9f4ef;font:14px/1.5 system-ui,sans-serif}
@@ -107,14 +107,14 @@ button:hover{filter:brightness(1.1)}
 button:focus-visible{outline:2px solid white;outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
 </style></head>
-<body><main><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4M7 10l3 3 6-6"/></svg>Humanoit Companion</header>
+<body><main><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4M7 10l3 3 6-6"/></svg>Anime Atelier Companion</header>
 ${body}</main>${script?`<script nonce="${nonce}">${script}</script>`:''}</body></html>`)
 }
 
 export function readyPage(res){
   page(res,`<h1>Ready to connect</h1>
-<p>Return to Humanoit in your browser. If it doesn’t reconnect automatically, choose Connect. Allow local network access if prompted, then check the editor address before approving.</p>
-<p>Keep Humanoit Companion running while using native features. You can close this tab.</p>`)
+<p>Return to Anime Atelier in your browser. If it doesn’t reconnect automatically, choose Connect. Allow local network access if prompted, then check the editor address before approving.</p>
+<p>Keep Anime Atelier Companion running while using native features. You can close this tab.</p>`)
 }
 
 export function connectPage(res,query,origins,grants){
@@ -128,7 +128,7 @@ export function connectPage(res,query,origins,grants){
   page(res,`<h1>Allow this editor to connect?</h1>
 <code>${origin}</code>
 <p>This site can bake cloth and voice, process hair locally and change your provider settings. It can read verified character packages and install models or hair software. AI tools can send images to Google or Tripo and incur charges.</p>
-<p role="status">Only allow a site you trust. ${remember?'This browser can reconnect after Companion restarts until you choose Disconnect in Humanoit.':'Access ends when you disconnect, quit Companion or the temporary session expires.'}</p>
+<p role="status">Only allow a site you trust. ${remember?'This browser can reconnect after Companion restarts until you choose Disconnect in Anime Atelier.':'Access ends when you disconnect, quit Companion or the temporary session expires.'}</p>
 <footer><button id="cancel">Cancel</button><button id="allow">Allow connection</button></footer>`,`
 const allow=document.querySelector('#allow')
 const statusText=document.querySelector('[role=status]')
@@ -145,10 +145,10 @@ allow.onclick=async event=>{
   try{
     if(editor.closed)return retry()
     const response=await fetch('/v1/approve',{method:'POST',credentials:'omit',redirect:'error',
-      headers:{'X-Humanoit-Approval':'${challenge}'}})
+      headers:{'X-Atelier-Approval':'${challenge}'}})
     if(!response.ok)return retry()
     const {token}=await response.json()
-    editor.postMessage({type:'humanoit-connected',nonce:'${nonce}',token},'${origin}')
+    editor.postMessage({type:'atelier-connected',nonce:'${nonce}',token},'${origin}')
     window.close()
   }catch{retry()}
 }`)

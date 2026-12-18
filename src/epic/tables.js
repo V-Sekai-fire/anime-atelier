@@ -3,7 +3,7 @@ import {inheritedTables} from './worker-tables.js'
 
 // Workers and the editor share the same data contract. Never import a local
 // asset directly into a browser bundle.
-const url='/api/humanoit/epic-tables'
+const url='/api/atelier/epic-tables'
 async function readTables(){
   if(typeof window==='undefined'&&globalThis.process?.versions?.node){
     const loader='../../services/epic-data.mjs'

@@ -15,11 +15,11 @@ hair-solver/mesh_to_groom.wasm
 hair-solver/mesh_to_groom_64.js
 hair-solver/mesh_to_groom_64.wasm
 hair-solver/solver-worker.js
-humanoit-favicon.png
-humanoit.png
+atelier-favicon.png
+atelier.png
 licenses/BodyParts3D.txt
 licenses/Dependencies.txt
-licenses/Humanoit.txt
+licenses/Anime-Atelier.txt
 licenses/MediaPipe.txt
 licenses/Native-Web.txt
 licenses/NixieFX.txt

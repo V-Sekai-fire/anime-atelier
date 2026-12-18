@@ -39,7 +39,7 @@ async function scrubRotation(label,dx,expected,fine=false){
  for(const name of ['Rotation value','Photo rotation'])
    assert.equal(Number(await p.getByLabel(name,{exact:true}).inputValue()),expected)
 }
-const base=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const base=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 try{
  await p.goto(base+'editor.html?tab=Face&tool=Precision&precision=Reference&focus=head&preset=asian&motion=off&qa=1')
  await ready()

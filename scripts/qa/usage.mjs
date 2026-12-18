@@ -7,7 +7,7 @@ import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {webServer} from '../../deploy/web.mjs'
 
-const site='https://humanoit.dev'
+const site='https://atelier.chibifire.com'
 const password=randomBytes(32).toString('hex')
 const server=webServer(undefined,undefined,{file:':memory:',password})
 server.listen(0,'127.0.0.1')
@@ -58,7 +58,7 @@ const received=(page,event)=>page.waitForResponse(response=>response.url()===sit
 try{
   const page=await context()
   await Promise.all([received(page,'visit'),page.goto(site+'/')])
-  const about=page.getByRole('button',{name:'About Humanoit'})
+  const about=page.getByRole('button',{name:'About Anime Atelier'})
   await about.waitFor({timeout:5000})
   await Promise.all([received(page,'visit'),page.reload()])
   await Promise.all([received(page,'ready'),page.goto(site+'/fixture')])
@@ -70,7 +70,7 @@ try{
   await about.click()
   const preference=page.getByText('Include this browser in usage counts')
   await preference.click()
-  assert.equal(await page.evaluate(()=>localStorage.getItem('humanoit.usage')),'off')
+  assert.equal(await page.evaluate(()=>localStorage.getItem('atelier.usage')),'off')
   const before=requests.length
   await page.reload()
   await about.waitFor({timeout:5000})
@@ -78,7 +78,7 @@ try{
     const isolated=await context(origin,origin===site)
     await isolated.goto(origin+'/fixture')
     await isolated.getByRole('button').click()
-    assert.equal(await isolated.evaluate(()=>localStorage.getItem('humanoit.usage')),null)
+    assert.equal(await isolated.evaluate(()=>localStorage.getItem('atelier.usage')),null)
   }
   assert.equal(requests.length,before)
   assert.deepEqual(reports.map(e=>e.event),['visit','visit','ready','active','visit'])

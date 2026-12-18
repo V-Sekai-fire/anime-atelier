@@ -21,11 +21,11 @@ const routes=new Map([
   ['/api/forma-hair/safe-poll',['POST']],
   ['/api/forma-lips/status',['GET']],
   ['/api/forma-lips/height',['POST']],
-  ['/api/humanoit/keys',['GET','POST']]
+  ['/api/atelier/keys',['GET','POST']]
 ])
-const forwarded=['accept','content-type','cache-control','x-forma','x-humanoit']
+const forwarded=['accept','content-type','cache-control','x-forma','x-atelier']
 const allowedHeaders=[...forwarded,'authorization','pragma']
-const identity={protocol:1,service:'humanoit-companion'}
+const identity={protocol:1,service:'atelier-companion'}
 const selectedStatus=/^\/v1\/status\?feature=(cloth|garment|voice|keys|hair|lips|mcp|connection|packages)$/
 
 export function editorOrigin(value){
@@ -96,7 +96,7 @@ export function createCompanion({origins,capabilities,services,port=5868,grantFi
     // This route never receives CORS headers or accepts a requested origin.
     if(method==='POST'&&url==='/v1/approve'){
       if(origin!=='http://'+host||headers['sec-fetch-site']&&headers['sec-fetch-site']!=='same-origin')return denied()
-      const token=grants.approve(headers['x-humanoit-approval'])
+      const token=grants.approve(headers['x-atelier-approval'])
       return token?json(res,200,{token}):denied()
     }
     const feature=selectedStatus.exec(url)?.[1]
@@ -110,7 +110,7 @@ export function createCompanion({origins,capabilities,services,port=5868,grantFi
     if(!methods.includes(method))return json(res,405,{error:'Unsupported method.'})
     const token=grants.authenticate(origin,headers.authorization)
     if(!token&&status)return json(res,200,{...description,paired:false})
-    if(!token)return json(res,401,{error:'Connect Humanoit Companion first.'})
+    if(!token)return json(res,401,{error:'Connect Anime Atelier Companion first.'})
     // Reject payloads before dispatch strips the original transport headers.
     if(packageRoutes.has(url)&&(headers['transfer-encoding']||Number(headers['content-length']||0)!==0))
       return json(res,400,{error:'Package requests must have an empty body.'})

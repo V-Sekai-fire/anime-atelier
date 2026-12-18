@@ -40,14 +40,14 @@ export async function buildWindows({stage, out, arch}) {
   }
   checkRuntime(files['bin/node.exe'], arch)
   add('companion/windows/setup.mjs', await readFile(new URL('setup.mjs', import.meta.url)))
-  for (const name of ['Start Humanoit Companion.cmd', 'Set Up Cloth Baking.cmd', 'README.txt']) {
+  for (const name of ['Start Anime Atelier Companion.cmd', 'Set Up Cloth Baking.cmd', 'README.txt']) {
     const text = await readFile(new URL(name, import.meta.url), 'utf8')
     add(name, Buffer.from(text.replace(/\r?\n/g, '\r\n')))
   }
-  const zip = `humanoit-companion-windows-${arch}.zip`
+  const zip = `atelier-companion-windows-${arch}.zip`
   const work = await mkdtemp(join(out, '.windows-'))
   try {
-    await writeFile(join(work, zip), zipSync({'Humanoit Companion': files}, {level: 6}))
+    await writeFile(join(work, zip), zipSync({'Anime Atelier Companion': files}, {level: 6}))
     await rename(join(work, zip), join(out, zip))
     return join(out, zip)
   } finally {

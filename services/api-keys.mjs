@@ -3,11 +3,10 @@ import {randomUUID} from 'node:crypto'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
+import {dataHome} from './paths.mjs'
 
 function dataDir(){
-  if(process.platform==='darwin')return join(homedir(),'Library','Application Support','Humanoit')
-  if(process.platform==='win32')return join(process.env.LOCALAPPDATA||join(homedir(),'AppData','Local'),'Humanoit')
-  return join(process.env.XDG_CONFIG_HOME||join(homedir(),'.config'),'humanoit')
+  return dataHome()
 }
 // Missing switches preserve the behavior of existing installations.
 const switches=['geminiEnabled','geminiHair','geminiLips','tripoEnabled','tripoSingle','tripoMulti']
@@ -25,7 +24,7 @@ export function keyStore(dir=dataDir()){
       return keys
     }catch(e){
       if(e.code==='ENOENT')return {}
-      throw Error('Could not read Humanoit API keys.')
+      throw Error('Could not read Anime Atelier API keys.')
     }
   }
   function status(){
@@ -52,7 +51,7 @@ export function keyStore(dir=dataDir()){
 
 export function providerConfig(server,store=keyStore()){
   // Keep the separate Vertex project and model overrides. API keys are
-  // sourced exclusively from the user's local Humanoit settings.
+  // sourced exclusively from the user's local Anime Atelier settings.
   // The standalone companion has neither a Vite dependency nor a project .env.
   const env=server.config?createRequire(import.meta.url)('vite').loadEnv(server.config.mode,server.config.root,'FORMA_'):process.env
   return {
@@ -74,7 +73,7 @@ export function keysMiddleware(store=keyStore()){
     const local=/^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(host)&&
       ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
     const sameOrigin=origin===(req.socket.encrypted?'https://':'http://')+host
-    if(!local||req.headers['x-humanoit']!=='settings'||(!sameOrigin&&(origin||req.method!=='GET')))
+    if(!local||req.headers['x-atelier']!=='settings'||(!sameOrigin&&(origin||req.method!=='GET')))
       return fail(403,'Local editor access only.')
     try{
       if(req.url!=='/')return fail(404,'Unknown settings request.')
@@ -92,11 +91,11 @@ export function keysMiddleware(store=keyStore()){
       if(!valid(changes)||!Object.keys(changes).length)return fail(400,'Check the integration settings and API keys.')
       res.end(JSON.stringify(store.save(changes)))
     }catch{
-      fail(500,'Cannot access your local Humanoit settings. Check file permissions.')
+      fail(500,'Cannot access your local Anime Atelier settings. Check file permissions.')
     }
   }
 }
 function setup(server){
-  server.middlewares.use('/api/humanoit/keys',keysMiddleware())
+  server.middlewares.use('/api/atelier/keys',keysMiddleware())
 }
-export const apiKeys={name:'humanoit-api-keys',configureServer:setup,configurePreviewServer:setup}
+export const apiKeys={name:'atelier-api-keys',configureServer:setup,configurePreviewServer:setup}

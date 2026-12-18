@@ -51,7 +51,7 @@ test('body definition survives face and finish changes, including an explicit ze
   applyFinish(s.look,'Dewy')
   useFace(s,captureFace(project('neutral')))
   assert.equal(s.look.skinBodyDefinition,0)
-  const file={format:'humanoit-skin-1',skin:skinValues(s.look)}
+  const file={format:'atelier-skin-1',skin:skinValues(s.look)}
   assert.equal(readSkinFile(file).skinBodyDefinition,0)
   delete file.skin.skinBodyDefinition
   assert.equal(readSkinFile(file).skinBodyDefinition,100)
@@ -88,7 +88,7 @@ test('body textures are independent of faces and older skin files use the origin
   useFace(s,captureFace(project('neutral')))
   applyFinish(s.look,'Natural')
   assert.equal(s.look.skinBodyTexture,6)
-  const file={format:'humanoit-skin-1',skin:skinValues(s.look)}
+  const file={format:'atelier-skin-1',skin:skinValues(s.look)}
   assert.equal(readSkinFile(file).skinBodyTexture,6)
   delete file.skin.skinBodyTexture
   assert.equal(readSkinFile(file).skinBodyTexture,2)

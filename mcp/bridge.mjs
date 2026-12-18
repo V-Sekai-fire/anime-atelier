@@ -77,7 +77,7 @@ export function createBridge(origin,defaultPort=port){
     })
   }
   function call(name,args,signal,onProgress){
-    if(!peer)throw Error('Enable MCP in Humanoit and call humanoit_pair first.')
+    if(!peer)throw Error('Enable MCP in Anime Atelier and call atelier_pair first.')
     if(pending)throw Error('Wait for the previous editor command.')
     if(!Object.hasOwn(commands,name))throw Error('Unknown editor command.')
     const tool=commands[name],id=crypto.randomUUID()

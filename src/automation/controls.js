@@ -53,12 +53,12 @@ function capture(ctx,args){
 export function run(ctx,name,args,{signal,progress}){
   signal.throwIfAborted()
   switch(name){
-    case 'humanoit_list_controls':return listControls(controlCatalog(ctx),args)
-    case 'humanoit_set_controls':
+    case 'atelier_list_controls':return listControls(controlCatalog(ctx),args)
+    case 'atelier_set_controls':
       progress('Updating character…')
       return setControls(ctx,controlCatalog(ctx),args.changes)
-    case 'humanoit_measurements':return measurementReport(ctx)
-    case 'humanoit_capture':
+    case 'atelier_measurements':return measurementReport(ctx)
+    case 'atelier_capture':
       progress('Rendering viewport…')
       return capture(ctx,args)
     default:throw new CommandError('Unknown control operation.')

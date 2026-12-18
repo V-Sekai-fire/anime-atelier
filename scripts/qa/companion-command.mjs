@@ -16,10 +16,10 @@ const origin=railway?'http://localhost:5872':'http://localhost:5848'
 const out='output/playwright/companion/'
 await mkdir(out,{recursive:true})
 let manifest
-await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?'https://humanoit.dev':undefined)
+await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?'https://atelier.chibifire.com':undefined)
 const expected=companionCommand(manifest,origin,'macos').command
 const version=manifest.downloads[0].sha256.slice(0,16)
-const home=await realpath(await mkdtemp(join(tmpdir(),'humanoit command test-')))
+const home=await realpath(await mkdtemp(join(tmpdir(),'atelier command test-')))
 const browser=await chromium.launch({channel:'chrome'})
 let child
 async function stop(){
@@ -31,7 +31,7 @@ async function stop(){
 async function start(command){
   assert.equal(command,expected)
   child=spawn('/bin/zsh',['-f','-c',command],{cwd:home,detached:true,stdio:['ignore','pipe','pipe'],
-    env:{HOME:home,TMPDIR:home,PATH:process.env.PATH,HUMANOIT_IMPORT_ROOT:join(homedir(),'Humanoit/PrivateAssets/Epic')}})
+    env:{HOME:home,TMPDIR:home,PATH:process.env.PATH,ANIME_ATELIER_IMPORT_ROOT:join(homedir(),'Anime Atelier/PrivateAssets/Epic')}})
   let log=''
   await new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(Error('Timed out installing Companion. '+log)),300000)
@@ -40,14 +40,14 @@ async function start(command){
     child.stderr.on('data',chunk=>{log+=chunk})
     child.stdout.on('data',chunk=>{
       log+=chunk
-      if(log.includes('Humanoit Companion ready at http://127.0.0.1:5868')){
+      if(log.includes('Anime Atelier Companion ready at http://127.0.0.1:5868')){
         clearTimeout(timer)
         resolve()
       }
     })
   })
-  assert(log.includes(join(home,'Humanoit','Companion',version)))
-  assert.deepEqual(await readdir(join(home,'Humanoit','Companion')),[version])
+  assert(log.includes(join(home,'Anime Atelier','Companion',version)))
+  assert.deepEqual(await readdir(join(home,'Anime Atelier','Companion')),[version])
   return log
 }
 try{
@@ -58,7 +58,7 @@ try{
   await page.context().grantPermissions(['clipboard-write','clipboard-read'],{origin})
   await page.goto(origin+'/editor')
   const click=(name,scope=page)=>scope.getByRole('button',{name,exact:true}).click()
-  const dialog=page.getByRole('dialog',{name:'Humanoit Companion'})
+  const dialog=page.getByRole('dialog',{name:'Anime Atelier Companion'})
   await dialog.getByRole('button',{name:'Copy Terminal command'}).waitFor()
   assert(!await page.getByRole('dialog',{name:'Project launcher'}).isVisible())
   await dialog.screenshot({path:out+'install.png'})
@@ -101,7 +101,7 @@ try{
   await click('Copy Terminal command',dialog)
   await dialog.getByText('Copied',{exact:true}).waitFor()
   const log=await start(await page.evaluate(()=>navigator.clipboard.readText()))
-  assert.match(log,/Starting Humanoit Companion from/)
+  assert.match(log,/Starting Anime Atelier Companion from/)
   assert.doesNotMatch(log,/companion\.zip|Preparing local tools/)
   await download.waitFor()
   await page.reload()

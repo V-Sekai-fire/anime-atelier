@@ -87,7 +87,7 @@ test('typed instance edits preserve raw graph defaults and the source colors',()
     assert.deepEqual(item.source,raw)
     const copy=readMaterialDocument(JSON.parse(JSON.stringify(materialDocument(item))))
     assert.deepEqual(copy,item)
-    assert.equal(materialDocument(item).format,'Humanoit material')
+    assert.equal(materialDocument(item).format,'Anime Atelier material')
     assert.deepEqual(readMaterialDocument({...materialDocument(item),format:'Ultrahuman material'}),item)
     s.creatorMaterials.items[key]=copy
   }

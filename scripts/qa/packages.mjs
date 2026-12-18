@@ -14,13 +14,13 @@ preview.on('request',req=>requests.push(req.url))
 preview.listen(0,'127.0.0.1')
 await once(preview,'listening')
 const origin='http://127.0.0.1:'+preview.address().port
-const models=await mkdtemp(join(tmpdir(),'humanoit-test-models-'))
-const cache=process.env.HUMANOIT_QA_CHARACTER_CACHE
+const models=await mkdtemp(join(tmpdir(),'atelier-test-models-'))
+const cache=process.env.ANIME_ATELIER_QA_CHARACTER_CACHE
 if(cache)await cp(join(cache,'character-5.9'),join(models,'character-5.9'),{
   recursive:true,filter:path=>!path.endsWith('/sources')
 })
-process.env.HUMANOIT_EPIC_ROOT??=join(homedir(),'Humanoit','PrivateAssets','Epic')
-process.env.HUMANOIT_PACKAGES_ROOT=models
+process.env.ANIME_ATELIER_EPIC_ROOT??=join(homedir(),'Anime Atelier','PrivateAssets','Epic')
+process.env.ANIME_ATELIER_PACKAGES_ROOT=models
 const {companionServer}=await import('../../companion/main.mjs')
 const companion=companionServer({origins:[origin]})
 const local='http://127.0.0.1:5868',traffic=[],errors=[]
@@ -46,7 +46,7 @@ try{
     }
   })
   await page.goto(origin)
-  const dialog=page.getByRole('dialog',{name:'Humanoit Companion'})
+  const dialog=page.getByRole('dialog',{name:'Anime Atelier Companion'})
   const launcher=page.getByRole('dialog',{name:'Project launcher'})
   await launcher.waitFor()
   assert(!await dialog.isVisible())

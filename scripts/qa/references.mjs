@@ -33,7 +33,7 @@ async function resize(width,height){
   return overflow
 }
 try{
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
   await ready()
   await click('.ref-toggle')
   if(process.env.REF_PROJECT){

@@ -37,39 +37,39 @@ test('a hosted CLI build is reproducible and independent of the publisher enviro
   const archive=assets.get('companion/'+item.file)
   assert.equal(item.size,archive.length)
   assert.equal(item.sha256,createHash('sha256').update(archive).digest('hex'))
-  assert.equal(item.file,'humanoit-companion-cli-'+item.sha256.slice(0,16)+'.zip')
+  assert.equal(item.file,'atelier-companion-cli-'+item.sha256.slice(0,16)+'.zip')
   const files=unzipSync(archive)
-  assert.equal(item.installerSha256,createHash('sha256').update(files['Humanoit Companion/install.mjs']).digest('hex'))
+  assert.equal(item.installerSha256,createHash('sha256').update(files['Anime Atelier Companion/install.mjs']).digest('hex'))
   const paths=Object.keys(files)
   const root=fileURLToPath(new URL('../../',import.meta.url))
   assert.deepEqual(paths,[...paths].sort())
   for(const path of paths){
-    assert(path.startsWith('Humanoit Companion/'))
+    assert(path.startsWith('Anime Atelier Companion/'))
     assert.doesNotMatch(path,/\\|\/\.|credentials|api-keys\.json|\.pem$|\.key$|\/node_modules\/|\/PrivateAssets\//i)
     assert(!Buffer.from(files[path]).includes(root),path)
   }
-  assert.deepEqual(JSON.parse(Buffer.from(files['Humanoit Companion/companion/origin.json'])),{origin})
+  assert.deepEqual(JSON.parse(Buffer.from(files['Anime Atelier Companion/companion/origin.json'])),{origin})
   // The same digest in a second process proves the ZIP contains no build
   // environment, temporary staging path, or local timestamp.
   const other=execFileSync(process.execPath,['--input-type=module','--eval',`
     import {buildCli} from './companion/cli-build.mjs'
     await buildCli(({fileName,source})=>{
       if(fileName.endsWith('.json'))process.stdout.write(source)
-    },process.env.HUMANOIT_EDITOR_ORIGIN)
+    },process.env.ANIME_ATELIER_EDITOR_ORIGIN)
   `],{cwd:root,encoding:'utf8',timeout:30000,
-    env:{PATH:process.env.PATH,SYSTEMROOT:process.env.SYSTEMROOT,TZ:'Pacific/Honolulu',HUMANOIT_EDITOR_ORIGIN:origin,
+    env:{PATH:process.env.PATH,SYSTEMROOT:process.env.SYSTEMROOT,TZ:'Pacific/Honolulu',ANIME_ATELIER_EDITOR_ORIGIN:origin,
       RAILWAY_TOKEN:'synthetic-publisher-test',AWS_ACCESS_KEY_ID:'synthetic-user',AWS_SECRET_ACCESS_KEY:'synthetic-secret'}})
   assert.equal(other,manifest)
 })
 
 test('a staged companion and MCP run outside the checkout without npm, private data or provider credentials',async t=>{
-  const dir=await realpath(await mkdtemp(join(tmpdir(),'humanoit-companion-')))
+  const dir=await realpath(await mkdtemp(join(tmpdir(),'atelier-companion-')))
   t.after(()=>rm(dir,{recursive:true,force:true}))
-  const stage=join(dir,'Humanoit Companion')
+  const stage=join(dir,'Anime Atelier Companion')
   const origin='https://app.example'
   await stageShared(stage,origin)
   const files=await readdir(stage,{recursive:true})
-  assert.equal(files.some(path=>/node_modules|\.env|PrivateAssets|api-keys\.json|\.venv|\.uasset|\.bin$|\.humanoit$/.test(path)),false)
+  assert.equal(files.some(path=>/node_modules|\.env|PrivateAssets|api-keys\.json|\.venv|\.uasset|\.bin$|\.atelier$/.test(path)),false)
   assert.equal(files.some(path=>/(^|[\\/])(tmp|models)([\\/]|$)|\.(pt|pth|safetensors|onnx|ckpt|npz|task)$/i.test(path)),false)
   assert.ok(files.includes(join('services','safe-hair.mjs')))
   assert.ok(files.includes(join('scripts','hair-studio','safe-hair.py')))
@@ -101,12 +101,12 @@ test('a staged companion and MCP run outside the checkout without npm, private d
   assert.equal(ready,false)
   assert.ok(['idle','unsupported'].includes(setup.state))
   if(setup.state==='idle')assert.ok(setup.downloadBytes>0&&setup.pythonDownloadBytes>0)
-  assert.equal(status.service,'humanoit-companion')
+  assert.equal(status.service,'atelier-companion')
   assert.equal(status.paired,false)
   const request={jsonrpc:'2.0',id:1,method:'initialize',
     params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'staging-test',version:'1'}}}
   const answer=execFileSync(mcp.command,[...mcp.args,origin],{...options,input:JSON.stringify(request)+'\n'})
   const {result}=JSON.parse(answer)
-  assert.equal(result.serverInfo.name,'humanoit')
+  assert.equal(result.serverInfo.name,'atelier')
   assert.equal(result.instructions,await read('mcp/SKILL.md'))
 })

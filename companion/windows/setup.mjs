@@ -66,7 +66,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     if (process.platform !== 'win32') throw new Error('Use this setup on Windows.')
     installCloth()
-    console.log('Cloth baking is ready. Restart Humanoit Companion and connect in the editor.')
+    console.log('Cloth baking is ready. Restart Anime Atelier Companion and connect in the editor.')
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

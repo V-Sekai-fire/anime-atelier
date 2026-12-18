@@ -102,7 +102,7 @@ export function mcpPage(session){
     }
   }
   refresh()
-  window.addEventListener('humanoit-projects-changed',()=>{files.input.checked=false},{signal:lifetime.signal})
+  window.addEventListener('atelier-projects-changed',()=>{files.input.checked=false},{signal:lifetime.signal})
   session.changes.addEventListener('change',refresh)
   return {id:'mcp',title:'AI assistant (MCP)',scope:'This session',fields:[],content,
     aliases:'llm agent automation bridge model context protocol',

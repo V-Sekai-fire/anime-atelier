@@ -9,7 +9,7 @@ import {createService} from '../../services/hair-studio.mjs'
 import {createLipService} from '../../services/lips.mjs'
 
 async function fixture(t){
-  const root=await mkdtemp(join(tmpdir(),'humanoit-keys-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-keys-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const dir=join(root,'settings')
   return {root,dir,store:keyStore(dir),file:join(dir,'api-keys.json')}
@@ -41,7 +41,7 @@ test('settings route requires local same-origin writes and returns only booleans
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   t.after(()=>server.close())
   const url='http://127.0.0.1:'+server.address().port
-  const headers={'X-Humanoit':'settings','Content-Type':'application/json',Origin:url}
+  const headers={'X-Atelier':'settings','Content-Type':'application/json',Origin:url}
   const post=(changes,overrides={})=>fetch(url,{method:'POST',headers:{...headers,...overrides},body:JSON.stringify(changes)})
   const valid={gemini:'gemini-fixture',tripo:'tripo-fixture'}
   assert.equal((await fetch(url)).status,403)
@@ -55,7 +55,7 @@ test('settings route requires local same-origin writes and returns only booleans
   assert.deepEqual(store.read(),{})
   const status={gemini:true,tripo:true}
   assert.deepEqual(await (await post(valid)).json(),status)
-  const read=await fetch(url,{headers:{'X-Humanoit':'settings'}})
+  const read=await fetch(url,{headers:{'X-Atelier':'settings'}})
   assert.equal(read.headers.get('cache-control'),'no-store')
   assert.deepEqual(await read.json(),status)
   assert.deepEqual(await (await post({gemini:null})).json(),{gemini:false,tripo:true})

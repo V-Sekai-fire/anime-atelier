@@ -1,10 +1,10 @@
-# Humanoit Editor Guide
+# Anime Atelier Editor Guide
 
 Start with [Run locally](../README.md#run-locally). This walkthrough uses the Petite template, the standard character packages and a desktop mouse or trackpad.
 
 ## First Launch
 
-Humanoit opens in a browser tab. A second program, Companion, prepares the files the editor needs on your computer. The tab waits for Companion before displaying the character.
+Anime Atelier opens in a browser tab. A second program, Companion, prepares the files the editor needs on your computer. The tab waits for Companion before displaying the character.
 
 If you see **Allow access to Companion**, click **Request access** and choose **Allow** in the browser prompt. This lets the site find Companion on your computer. You’ll approve the connection separately.
 
@@ -17,7 +17,7 @@ If you see **Allow access to Companion**, click **Request access** and choose **
 | If you see… | Try this |
 | --- | --- |
 | The startup window again | Check the Companion terminal. Restart it with the original command if it stopped. Use **Show install options** to see the command when Companion is already running. |
-| A missed prompt or **Access to Companion is blocked** | In Chrome, click the sliders icon beside the site address. Turn on **Apps on device** or open **Site settings** and set **Apps on device** to **Allow**. Return to Humanoit and choose **Check again** if the warning remains. |
+| A missed prompt or **Access to Companion is blocked** | In Chrome, click the sliders icon beside the site address. Turn on **Apps on device** or open **Site settings** and set **Apps on device** to **Allow**. Return to Anime Atelier and choose **Check again** if the warning remains. |
 | **Allow JavaScript and site data for this address** | The browser’s saved settings for this address block the editor’s local file service, even with Brave Shields down. In Brave, open `brave://settings/content/javascript` and remove `localhost` from **Not allowed to use JavaScript**. Also check that **Cookies and site data** allows this address. Reload the tab. |
 | No approval window after clicking **Connect** | Allow pop-ups for the trusted editor address and retry **Connect**. |
 | An incomplete download | Open **Settings → Integrations → Packages → Set up editor files**. From the checkout, `npm run packages:check` verifies the installed files. |
@@ -72,14 +72,14 @@ To match a photo, work on the fringe separately or keep a style in your projects
 2. To settle the cloth, install the [optional cloth tools](companion.md#optional-models-and-solvers) first. On a supported Mac, run `npm run setup:cloth` from the checkout. With the garment selected, choose **Bake drape**. After a fit change, choose **Rebake**.
 3. Open **Animation → Library**, play **Idle**, then pause. Choose **Keep this frame** to save the pose with the character. During a preview, <kbd>Space</kbd> toggles playback and <kbd>Esc</kbd> restores the previous pose.
 
-**Dynamic** plays a five-second standing loop. Humanoit caches the preview in this browser. Click again to resume it or <kbd>Shift</kbd>-click to compute a fresh loop. Changing the dye can reuse a bake. A change to the fit or baked shading can require a new one.
+**Dynamic** plays a five-second standing loop. Anime Atelier caches the preview in this browser. Click again to resume it or <kbd>Shift</kbd>-click to compute a fresh loop. Changing the dye can reuse a bake. A change to the fit or baked shading can require a new one.
 
 <details>
 <summary>How the cloth preview cache works</summary>
 
 The loop interpolates between 50 poses. The sweater runs on the CPU. Pattern garments share a Metal simulation so layers can touch. Changing skirt stiffness can reuse the body motion, sweater and waistband attachments. Body edits reuse a garment simulation only when the solver inputs still match.
 
-Humanoit keeps up to 512 MiB of assembled standing previews and 160 MiB of native cloth results in IndexedDB. Use the same browser profile, host and port to reuse the cache. Clearing site data or changing solver versions can require another bake.
+Anime Atelier keeps up to 512 MiB of assembled standing previews and 160 MiB of native cloth results in IndexedDB. Use the same browser profile, host and port to reuse the cache. Clearing site data or changing solver versions can require another bake.
 
 </details>
 

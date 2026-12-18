@@ -2,7 +2,7 @@
 export function usageLogin(message=''){
   return `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Humanoit · Sign in</title>
+<title>Anime Atelier · Sign in</title>
 <style>
 *{box-sizing:border-box}
 body{display:grid;place-items:center;min-height:100svh;margin:0;padding:24px;background:#191816;color:#f8f5ee;font:15px/1.5 system-ui,sans-serif}
@@ -16,7 +16,7 @@ p{color:#c3bdb5;font-size:14px}
 button{cursor:pointer;background:#ffb47c;color:#211913;font-weight:650;border:0;margin-top:20px}
 </style>
 <form action="/usage/login" method="post">
-<h1>Humanoit / Usage</h1>
+<h1>Anime Atelier / Usage</h1>
 <label>Dashboard password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
 ${message?'<p role="alert">'+message+'</p>':''}
 <p>Stay signed in on this browser for 30 days.</p>
@@ -31,7 +31,7 @@ export function usagePage({daily,week,month,all}){
   const cells=values=>values.map(n=>'<td>'+number(n)+'</td>').join('')
   return `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Humanoit · Usage</title>
+<title>Anime Atelier · Usage</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;padding:36px 22px;max-width:1060px;background:#191816;color:#f8f5ee;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -54,7 +54,7 @@ tbody tr:hover{background:#292624}tbody tr:first-child>*{color:#ffc494}
 .daily tr>*:nth-child(6){font-weight:700}
 footer{margin-top:22px}footer p{margin:6px 0}
 </style>
-<header><h1>Humanoit / Usage</h1><div class="legend"><a href="/usage/daily.csv">Download daily CSV</a>
+<header><h1>Anime Atelier / Usage</h1><div class="legend"><a href="/usage/daily.csv">Download daily CSV</a>
 <form method="post" action="/usage/logout"><button>Sign out</button></form></div></header>
 <h2>Active today · ${today.day} UTC</h2>
 <strong>${number(today.active)}</strong>

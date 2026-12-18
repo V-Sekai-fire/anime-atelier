@@ -37,7 +37,7 @@ https://huggingface.co/jonathandinu/face-parsing#license-and-citation
 
 Software and supporting components
 
-The Humanoit adapters set up local imports, compute device selection, offline
+The Anime Atelier adapters set up local imports, compute device selection, offline
 image processing, template preparation, strand fitting and binary export
 for SAFE-Hair. The upstream project and its attribution are available at
 https://safe-hair.github.io/

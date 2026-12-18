@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import onnxruntime as ort
 
-ASSETS = Path.home() / "Humanoit/PrivateAssets/Speech"
+ASSETS = Path.home() / "Anime Atelier/PrivateAssets/Speech"
 EPIC = ASSETS / "epic"
 
 

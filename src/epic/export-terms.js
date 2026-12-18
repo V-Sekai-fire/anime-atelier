@@ -1,5 +1,5 @@
 // End-user downloads only. Local saves and checkpoints never pass through here.
-const agreementKey='humanoit.export.character.2026-12-10'
+const agreementKey='atelier.export.character.2026-12-10'
 // Only fixed local text can enter the consent dialog. File names and project
 // metadata never become markup.
 const contents=new Map([

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
-const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const root=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const out='output/playwright/settings/'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -13,7 +13,7 @@ page.on('pageerror',error=>{errors.push(error.message);console.error(error)})
 page.setDefaultTimeout(7000)
 let fail=false,reads=0
 const status={gemini:false,tripo:true}
-await page.route('**/api/humanoit/keys',route=>{
+await page.route('**/api/atelier/keys',route=>{
   const request=route.request()
   if(request.method()==='POST'){
     writes.push(request.postDataJSON())
@@ -22,7 +22,7 @@ await page.route('**/api/humanoit/keys',route=>{
   }else reads++
   return route.fulfill({json:status})
 })
-const ready=()=>page.waitForFunction(()=>window.humanoit&&!humanoit.loading&&document.documentElement.dataset.ready==='true',null,{timeout:60000})
+const ready=()=>page.waitForFunction(()=>window.atelier&&!atelier.loading&&document.documentElement.dataset.ready==='true',null,{timeout:60000})
 const dialog=page.getByRole('dialog',{name:'Settings',exact:true})
 const search=dialog.getByRole('searchbox')
 const button=(name,root=dialog)=>root.getByRole('button',{name,exact:true})
@@ -33,7 +33,7 @@ const toggle=name=>dialog.getByText(name,{exact:true}).click()
 const done=async(name='Save')=>{await click(name);await dialog.waitFor({state:'hidden'})}
 const shot=name=>dialog.screenshot({path:out+name+'.png'})
 const state=()=>page.evaluate(()=>{
-  const c=humanoit
+  const c=atelier
   return {units:c.units,limits:c.showEnds,ruler:c.ruler,joints:c.allBones,texture:c.resolution,
     routine:c.motion.template,full:c.motion.fullTake,camera:c.s.camera,ranges:c.s.ranges,undo:c.undo.length,
     tint:c.stage.figure.surface.uniforms.studioFabric.value.getHexString()}
@@ -117,7 +117,7 @@ try{
   fail=false
   await done()
   assert.deepEqual(writes,[{gemini:'fake-secret',geminiLips:false,tripo:null,tripoEnabled:false,tripoMulti:false},{gemini:'fake-secret',geminiLips:false,tripo:null,tripoEnabled:false,tripoMulti:false}])
-  assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,humanoit.s]).includes('fake-secret')),false)
+  assert.equal(await page.evaluate(()=>JSON.stringify([localStorage,atelier.s]).includes('fake-secret')),false)
   const saved={...original,units:'mm',limits:true,ruler:false,joints:true,texture:1024,routine:'quiet',full:false,tint:(await state()).tint}
   assert.deepEqual(await state(),saved)
   await page.reload()
@@ -155,7 +155,7 @@ try{
   await button('Redo (⇧⌘Z)',page).click()
   await ready()
   // Save a browser-only copy to verify project scope without writing a workspace file.
-  await page.evaluate(()=>humanoit.save(true))
+  await page.evaluate(()=>atelier.save(true))
   await page.reload()
   await ready()
   const restored=await state()

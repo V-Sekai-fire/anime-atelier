@@ -124,7 +124,7 @@ async function roundTrip(){
   })
   await select('none')
   assert.equal(await p.evaluate(bytes=>forma.importDocument(
-    new File([new Uint8Array(bytes)],'lashes.humanoit')),project),true)
+    new File([new Uint8Array(bytes)],'lashes.atelier')),project),true)
   await wait()
   assert.deepEqual(await state(),custom)
   assert.equal(await sample(),rendered)

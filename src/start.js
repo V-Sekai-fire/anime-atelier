@@ -66,9 +66,9 @@ async function start(){
   }catch{
     const panel=document.createElement('section')
     panel.className='pack-message'
-    panel.innerHTML=`<img src="./humanoit.png" alt="" width="44" height="44">
+    panel.innerHTML=`<img src="./atelier.png" alt="" width="44" height="44">
       <h1>Local character data required</h1>
-      <p>This edition of Humanoit needs a licensed character pack. The pack is stored separately from the editor.</p>
+      <p>This edition of Anime Atelier needs a licensed character pack. The pack is stored separately from the editor.</p>
       <p>Choose Set up packages to download missing character files.</p>
       <button type="button">Try again</button> <a href="./licenses/index.html">Licenses and credits</a>`
     if(web)panel.querySelectorAll('p')[1].textContent='Reconnect the local character pack and check its Runtime and Tables folders.'

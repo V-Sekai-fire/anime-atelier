@@ -1,4 +1,4 @@
-// Node 24+, launched from Humanoit. Pass the hair archive as the first positional argument.
+// Node 24+, launched from Anime Atelier. Pass the hair archive as the first positional argument.
 import {readFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import {cpus} from 'node:os'

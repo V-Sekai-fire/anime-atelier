@@ -20,11 +20,11 @@ const features={
 }
 const routes={
   cloth:['/api/clothing/bake'],garment:['/api/clothing/nedo/garment'],voice:['/api/voice/bake'],
-  keys:['/api/humanoit/keys'],lips:['/api/forma-lips/status','/api/forma-lips/height'],
+  keys:['/api/atelier/keys'],lips:['/api/forma-lips/status','/api/forma-lips/height'],
   hair:['/api/forma-hair/status','/api/forma-hair/concept','/api/forma-hair/shape','/api/forma-hair/poll',
     '/api/forma-hair/safe-start','/api/forma-hair/safe-poll','/api/forma-hair/safe-setup']
 }
-const storageKey=key=>'humanoit.last-backend.'+key
+const storageKey=key=>'atelier.last-backend.'+key
 function lastBackend(key){
   try{
     const value=localStorage.getItem(storageKey(key))
@@ -49,8 +49,8 @@ function approve(signal,remember,offline){
   const query=new URLSearchParams({origin:location.origin,nonce})
   const popup=window.open('about:blank',nonce,'popup,width=490,height=515')
   if(!popup)throw Error('Allow pop-ups for this editor and choose Connect again.')
-  popup.document.title='Humanoit Companion'
-  popup.document.body.textContent='Looking for Humanoit Companion on this computer…'
+  popup.document.title='Anime Atelier Companion'
+  popup.document.body.textContent='Looking for Anime Atelier Companion on this computer…'
   return new Promise((resolve,reject)=>{
     let done=false
     function finish(grant,reason){
@@ -64,7 +64,7 @@ function approve(signal,remember,offline){
       else reject(Error(reason||'Connection was not approved. Check that Companion is running and try again.'))
     }
     function receive(event){
-      if(event.origin!==base||event.source!==popup||event.data?.type!=='humanoit-connected'||
+      if(event.origin!==base||event.source!==popup||event.data?.type!=='atelier-connected'||
         event.data.nonce!==nonce||!/^[-\w]{43}$/.test(event.data.token))return
       finish(newGrant(event.data.token,query.has('remember')))
     }
@@ -78,7 +78,7 @@ function approve(signal,remember,offline){
     send('/v1/status',null,{signal:AbortSignal.any([signal,AbortSignal.timeout(5000)])})
       .then(response=>response.json()).then(data=>{
         if(done)return
-        if(data.service!=='humanoit-companion'||data.protocol!==1)throw Error()
+        if(data.service!=='atelier-companion'||data.protocol!==1)throw Error()
         if(remember&&data.supportsRemember===true)query.set('remember','1')
         popup.location.replace(base+'/connect?'+query)
       }).catch(()=>finish(null,offline))
@@ -99,7 +99,7 @@ export function createConnection(){
     'Check that Companion is running. In Chrome, open the site controls beside the address and allow Apps on device or Local network access.':
     'Check that Companion is running on this computer.'
   const checked=new Map()
-  const change=()=>window.dispatchEvent(new Event('humanoit-companion-changed'))
+  const change=()=>window.dispatchEvent(new Event('atelier-companion-changed'))
   access.watch(()=>{
     if(access.needed&&services.connection)clear(true)
   })
@@ -109,7 +109,7 @@ export function createConnection(){
     checked.clear()
     session.abort()
     session=new AbortController()
-    window.dispatchEvent(new Event('humanoit-companion-disconnected'))
+    window.dispatchEvent(new Event('atelier-companion-disconnected'))
     change()
   }
   function revoke(previous){
@@ -177,7 +177,7 @@ export function createConnection(){
       const result=await send('/v1/status?feature='+key,previous?.token,{signal:AbortSignal.any([timeout,signal])})
       const data=result.ok?await result.json():null
       if(previous!==grant||signal.aborted||access.needed)return {}
-      if(result.status!==401&&(data?.service!=='humanoit-companion'||data.protocol!==1))throw Error()
+      if(result.status!==401&&(data?.service!=='atelier-companion'||data.protocol!==1))throw Error()
       supportsRemember=data?.supportsRemember===true
       if(previous&&data?.paired===true){
         const feature=data.capabilities?.[key]
@@ -341,7 +341,7 @@ export function createConnection(){
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden&&grant&&!services.connection)schedule(0)
     },{signal})
-    window.addEventListener('humanoit-companion-changed',showBanner,{signal})
+    window.addEventListener('atelier-companion-changed',showBanner,{signal})
     showBanner()
     schedule(12000)
     signal.addEventListener('abort',()=>{clearTimeout(timer);banner?.remove()},{once:true})

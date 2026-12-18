@@ -111,8 +111,8 @@ export function hairSetup(signal,onStatus){
     message.hidden=header.hidden||canInstall&&!details.message
     state.textContent=ready?('Ready'+(device?' · '+device:'')):
       working?'Installing…':error||phase==='error'?'Check setup':canInstall?'Optional':'Unavailable'
-    const upgrade=web?'Update Humanoit Companion to use SAFE-Hair. Quit the old app, disconnect, then choose Connect to get the latest version.':
-      'Set HUMANOIT_SAFE_HAIR_HOME to the local SAFE-Hair folder and restart the hair service.'
+    const upgrade=web?'Update Anime Atelier Companion to use SAFE-Hair. Quit the old app, disconnect, then choose Connect to get the latest version.':
+      'Set ANIME_ATELIER_SAFE_HAIR_HOME to the local SAFE-Hair folder and restart the hair service.'
     const text=error||details?.message||(ready?'SAFE-Hair runs on this computer.':
       !details?upgrade:working?'Setting up SAFE-Hair on this computer…':canInstall?
         'Install SAFE-Hair to turn portraits into editable strands on this computer.':'SAFE-Hair is unavailable on this computer.')
@@ -158,6 +158,6 @@ export function hairSetup(signal,onStatus){
     install.disabled=true
   }
   signal.addEventListener('abort',dispose,{once:true})
-  if(web)window.addEventListener('humanoit-companion-disconnected',dispose,{signal})
+  if(web)window.addEventListener('atelier-companion-disconnected',dispose,{signal})
   return {card,load}
 }

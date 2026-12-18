@@ -1,4 +1,4 @@
-Humanoit • Additional notices for browser WebAssembly components
+Anime Atelier • Additional notices for browser WebAssembly components
 ================================================================
 
 These acknowledgements supplement the AnyHair and MediaPipe notices.

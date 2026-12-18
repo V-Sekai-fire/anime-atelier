@@ -17,6 +17,7 @@ import {hairService} from '../services/hair-studio.mjs'
 import {lipService} from '../services/lips.mjs'
 import {voiceService} from '../services/speech.mjs'
 import {clothService} from '../services/cloth-bake.mjs'
+import {dataHome} from '../services/paths.mjs'
 
 function origins(){
   const allowed=[5850,5848,5872].flatMap(port=>['http://127.0.0.1:'+port,'http://localhost:'+port])
@@ -24,7 +25,7 @@ function origins(){
     const config=JSON.parse(readFileSync(new URL('./origin.json',import.meta.url),'utf8'))
     allowed.push(config.origin)
   }catch(e){if(e.code!=='ENOENT')throw e}
-  if(process.env.HUMANOIT_EDITOR_ORIGIN)allowed.push(process.env.HUMANOIT_EDITOR_ORIGIN)
+  if(process.env.ANIME_ATELIER_EDITOR_ORIGIN)allowed.push(process.env.ANIME_ATELIER_EDITOR_ORIGIN)
   return allowed
 }
 
@@ -57,7 +58,7 @@ export async function capabilities(key){
 
 export function companionServer({origins:allowed=origins(),port=5868}={}){
   const handlers=[]
-  const grantFile=join(homedir(),'Humanoit','PrivateAssets','Companion','connections.json')
+  const grantFile=join(dataHome(),'PrivateAssets','companion','connections.json')
   const server=createCompanion({origins:allowed,port,capabilities,services,grantFile})
   // Adapt only the mount-prefix convention used by our local middleware.
   // The companion validates the exact route and origin before dispatch.
@@ -80,10 +81,10 @@ export function companionServer({origins:allowed=origins(),port=5868}={}){
 export function startCompanion(){
   const server=companionServer()
   server.on('error',error=>{
-    console.error(error.code==='EADDRINUSE'?'Port 5868 is in use. Check whether Humanoit Companion is already running.':'Could not start Humanoit Companion.')
+    console.error(error.code==='EADDRINUSE'?'Port 5868 is in use. Check whether Anime Atelier Companion is already running.':'Could not start Anime Atelier Companion.')
     process.exitCode=1
   })
-  server.listen(5868,'127.0.0.1',()=>console.log('Humanoit Companion ready at http://127.0.0.1:5868'))
+  server.listen(5868,'127.0.0.1',()=>console.log('Anime Atelier Companion ready at http://127.0.0.1:5868'))
   function stop(){
     server.close()
     server.closeAllConnections()

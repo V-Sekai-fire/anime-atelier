@@ -132,7 +132,7 @@ async function openSetup({referenceOnly=false,startup=false}){
         try{
           const state=await libraryStatus(item,lifetime.signal)
           if(state==='missing')missing.push(item)
-          if(state==='upgrade')warning='Update Companion for optional Humanoit downloads.'
+          if(state==='upgrade')warning='Update Companion for optional Anime Atelier downloads.'
           if(state==='offline')warning='Reconnect Companion to check optional downloads.'
         }catch{warning='Could not check optional content. Try again in Packages.'}
       }

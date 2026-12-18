@@ -3,7 +3,7 @@ import test from 'node:test'
 import {zipSync,strToU8} from 'fflate'
 import {createProjectStore} from '../../src/platform/web/project-store.js'
 
-const file='Petite.humanoit'
+const file='Petite.atelier'
 const bundle=name=>zipSync({'project.json':strToU8(JSON.stringify({preset:'asian',name}))})
 function directory(name='Projects',permission='granted'){
   const files=new Map([[file,bundle('first')]])
@@ -150,9 +150,9 @@ test('blocked storage allows explicit folder access in this tab and never replac
   assert.equal(store.sessionOnly,true)
   const original=dir.files.get(file),next=bundle('new')
   await assert.rejects(store.save(file,next,null,store.id),{status:409})
-  await store.save('New.humanoit',next,null,store.id)
+  await store.save('New.atelier',next,null,store.id)
   assert.deepEqual(dir.files.get(file),original)
-  assert.deepEqual(dir.files.get('New.humanoit'),next)
+  assert.deepEqual(dir.files.get('New.atelier'),next)
   assert.equal((await env.open()).projectsName,null)
 })
 

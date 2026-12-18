@@ -8,7 +8,7 @@ test('each export slot has one binding and every face level has exactly one skin
   for(const key of slotKeys){
     const entry=catalog[key]
     assert.ok(slotTitle[key])
-    assert.ok(entry.material.startsWith('Humanoit/'))
+    assert.ok(entry.material.startsWith('Anime Atelier/'))
     assert.ok(entry.levels.length>0&&entry.levels.every(level=>levels.includes(level)))
     assert.ok(!bindings.has(entry.slot))
     bindings.add(entry.slot)

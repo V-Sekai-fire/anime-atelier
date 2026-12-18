@@ -14,7 +14,7 @@ const levels=[
   {name:'crowd',minHeadPixels:0,budget:500,size:0}
 ]
 
-const readme=`Humanoit • Game hair
+const readme=`Anime Atelier • Game hair
 =======================
 
 Each GLB stands alone. Load one level at a time, in metres with Y up and
@@ -158,7 +158,7 @@ The Near, Mid and Crowd levels below target smaller projected heads.
 closest match to the editor. See Portrait.txt. Use portrait.glb for standard
 glTF playback. Draw only one of the two close-up representations at once.
 
-LICENSE.txt covers Humanoit's playback code and shaders. The exported
+LICENSE.txt covers Anime Atelier's playback code and shaders. The exported
 assets retain their own terms.
 
 `

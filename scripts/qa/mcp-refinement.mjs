@@ -5,18 +5,18 @@ import {chromium} from 'playwright-core'
 import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 
-const url=new URL('?qa=1&preset=asian&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor')
+const url=new URL('?qa=1&preset=asian&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor')
 assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname),'Use a loopback development editor')
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const client=new Client({name:'refinement-qa',version:'1.0.0'})
 const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
-const call=(name,args={})=>client.callTool({name:'humanoit_'+name,arguments:args})
+const call=(name,args={})=>client.callTool({name:'atelier_'+name,arguments:args})
 async function run(name,args){
   const reply=await call(name,args)
   assert(!reply.isError,reply.content[0].text)
   return reply.structuredContent
 }
-const camera=()=>page.evaluate(()=>humanoit.view.save())
+const camera=()=>page.evaluate(()=>atelier.view.save())
 const ids=['face.jawWidth','expression.smile']
 const values=async()=> (await run('list_controls',{ids})).controls.map(c=>c.value)
 const options={angle:'triptych',focus:'head',width:961,height:320}
@@ -45,18 +45,18 @@ async function capture(){
 }
 try{
   await page.goto(url.href)
-  await page.waitForFunction(()=>window.humanoit&&!humanoit.loading,null,{timeout:90000})
+  await page.waitForFunction(()=>window.atelier&&!atelier.loading,null,{timeout:90000})
   assert.equal(new URL(page.url()).origin,url.origin)
   const script=fileURLToPath(new URL('../../mcp/server.mjs',import.meta.url))
   await client.connect(new StdioClientTransport({command:process.execPath,args:[script,url.origin]}))
   const code=await page.evaluate(()=>{
-    humanoit.assistant.enable(true)
-    return humanoit.assistant.pairingLine().match(/with code ([a-f0-9-]+)/)[1]
+    atelier.assistant.enable(true)
+    return atelier.assistant.pairingLine().match(/with code ([a-f0-9-]+)/)[1]
   })
   await run('pair',{code})
   assert.equal((await run('inspect')).access,'control')
   assert((await call('capture',options)).isError)
-  await page.evaluate(()=>humanoit.assistant.setPermission('capture',true))
+  await page.evaluate(()=>atelier.assistant.setPermission('capture',true))
   const initial=await values(),view=await camera(),before=await capture()
   const restored=await camera()
   for(const key of ['position','target'])for(const [i,n] of view[key].entries())
@@ -67,9 +67,9 @@ try{
   assert((await call('set_controls',{changes})).isError)
   const after=await capture()
   for(const [i,tile] of before.entries())assert.notEqual(tile,after[i])
-  await page.evaluate(()=>humanoit.travel(-1))
+  await page.evaluate(()=>atelier.travel(-1))
   assert.deepEqual(await values(),initial)
-  await page.evaluate(()=>humanoit.assistant.setPermission('capture',false))
+  await page.evaluate(()=>atelier.assistant.setPermission('capture',false))
   assert((await call('capture',options)).isError)
   console.log('Refinement passed')
 }finally{

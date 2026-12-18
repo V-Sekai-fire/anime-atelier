@@ -14,8 +14,8 @@ export async function companionDownloads(emit,root=resolve('output/companion')){
     for(const {platform,arch,file,label,size,sha256,installerSha256} of manifest.downloads){
       const target=platform+'-'+arch
       const expected=target==='cli-any'&&typeof sha256==='string'&&/^[a-f0-9]{64}$/.test(sha256)
-        ?'humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
-        :['macos-arm64','macos-x64','windows-x64'].includes(target)?'humanoit-companion-'+target+'.zip':null
+        ?'atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
+        :['macos-arm64','macos-x64','windows-x64'].includes(target)?'atelier-companion-'+target+'.zip':null
       if(!expected||file!==expected||typeof label!=='string'||downloads.some(item=>item.file===file))
         throw Error('Unexpected companion download.')
       const path=resolve(root,file)
@@ -24,7 +24,7 @@ export async function companionDownloads(emit,root=resolve('output/companion')){
       if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==sha256)
         throw Error('Invalid companion archive '+file)
       if(installerSha256!==undefined){
-        const name='Humanoit Companion/install.mjs'
+        const name='Anime Atelier Companion/install.mjs'
         if(target!=='cli-any'||typeof installerSha256!=='string'||!/^[a-f0-9]{64}$/.test(installerSha256))
           throw Error('Invalid restart checksum.')
         const entry=unzipSync(bytes,{filter:item=>item.name===name&&item.originalSize<=16*1024*1024})[name]

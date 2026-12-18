@@ -1,4 +1,4 @@
-// Run from Humanoit. JSON is written to stdout only. With --serve, only
+// Run from Anime Atelier. JSON is written to stdout only. With --serve, only
 // immutable, locally bundled lab resources are served, never the project.
 import {createServer} from 'node:http'
 import {resolve} from 'node:path'

@@ -10,7 +10,7 @@ import {build} from 'vite'
 import {companionObject,hostedObjects} from '../deploy/bucket.mjs'
 import {companionDownloads} from '../services/web-downloads.mjs'
 
-const origin='https://humanoit.dev'
+const origin='https://atelier.chibifire.com'
 const target='output/railway'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export function credentials(){
@@ -19,10 +19,10 @@ export function credentials(){
     const railway=(...args)=>JSON.parse(execFileSync('railway',[...args,'--json'],{
       stdio:['ignore','pipe','pipe'],encoding:'utf8',timeout:30000
     }))
-    if(railway('status').name==='Humanoit')
+    if(railway('status').name==='Anime Atelier')
       return railway('bucket','credentials','--environment','production','--bucket','companion')
   }catch{}
-  throw Error('Check Railway CLI login, project link (Humanoit) and the companion bucket in production.')
+  throw Error('Check Railway CLI login, project link (Anime Atelier) and the companion bucket in production.')
 }
 
 export async function publishArchive(object,item,bytes,request=fetch){
@@ -43,7 +43,7 @@ export async function publishArchive(object,item,bytes,request=fetch){
 
 async function stageRelease(stage){
   const web=stage+'/output/web'
-  process.env.HUMANOIT_EDITOR_ORIGIN=origin
+  process.env.ANIME_ATELIER_EDITOR_ORIGIN=origin
   await build({mode:'web',envFile:false,logLevel:'warn',build:{outDir:web,copyPublicDir:false}})
   execFileSync(process.execPath,['scripts/package-audit.mjs','--release-web',web],{stdio:'inherit'})
   let bytes,manifest
@@ -58,7 +58,7 @@ async function stageRelease(stage){
   const license=await readFile('node_modules/aws4fetch/LICENSE','utf8')
   await bundle({entryPoints:['deploy/web.mjs'],outfile:stage+'/deploy/web.mjs',
     platform:'node',target:'node22.12',format:'esm',bundle:true,
-    banner:{js:'/*! aws4fetch\n'+license+' */'},define:{'process.env.HUMANOIT_RAILWAY_DOWNLOADS':'"1"'}})
+    banner:{js:'/*! aws4fetch\n'+license+' */'},define:{'process.env.ANIME_ATELIER_RAILWAY_DOWNLOADS':'"1"'}})
   await copyFile('deploy/Dockerfile.web',stage+'/Dockerfile')
   return {item,bytes}
 }
@@ -73,7 +73,7 @@ async function release(dryRun){
     if(dryRun)return console.log('Dry run complete. No Railway access or changes to the previous release.')
     const object=companionObject(credentials(),item.file)
     await publishArchive(object,item,bytes)
-    console.log('Verified Humanoit / production / companion / '+object.key)
+    console.log('Verified Anime Atelier / production / companion / '+object.key)
     // Preserve the last successful preview if a build or upload fails.
     const old=stage+'-previous'
     let previous=false

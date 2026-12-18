@@ -7,7 +7,7 @@ export function donationPage(res,status=200,error=''){
   res.end(`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Support Humanoit</title><link rel="icon" href="/humanoit-favicon.png">
+<title>Support Anime Atelier</title><link rel="icon" href="/atelier-favicon.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100svh;padding:18px;background:#1c1a18;color:#faf6ef;font:16px/1.5 system-ui,sans-serif}
@@ -23,8 +23,8 @@ small{display:block;color:#c1bcb4;margin-top:14px}
 a{color:#b3d28b}
 [role=alert]{color:#ffbdaa}
 </style></head><body>
-<main><a href="/"><img src="/humanoit.png" width="54" height="54" alt="Humanoit home"></a>
-<h1>Support Humanoit</h1>
+<main><a href="/"><img src="/atelier.png" width="54" height="54" alt="Anime Atelier home"></a>
+<h1>Support Anime Atelier</h1>
 <p>Your one-time donation helps keep the 3D editor free and open source.</p>
 ${error?'<p role="alert">'+error+'</p>':''}
 ${status===503?'':`<form method="post" action="/donate">

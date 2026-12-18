@@ -4,9 +4,10 @@ import {fileURLToPath} from 'node:url'
 import {addonPaths} from './package-catalog.mjs'
 import assets from './epic-runtime.json' with {type:'json'}
 import tables from './epic-tables.json' with {type:'json'}
+import {dataHome} from './paths.mjs'
 
-export const modelRoot=process.env.HUMANOIT_PACKAGES_ROOT||join(homedir(),'Humanoit','PrivateAssets','Packages')
-export const epicRoot=process.env.HUMANOIT_EPIC_ROOT||join(homedir(),'Humanoit','PrivateAssets','Epic')
+export const modelRoot=process.env.ANIME_ATELIER_PACKAGES_ROOT||join(dataHome(),'PrivateAssets','Packages')
+export const epicRoot=process.env.ANIME_ATELIER_EPIC_ROOT||join(dataHome(),'PrivateAssets','Epic')
 const root=dirname(dirname(fileURLToPath(import.meta.url)))
 function resolver(source,folder,entries){
   const base=join(root,source),keys=new Set(entries)

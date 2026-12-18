@@ -702,7 +702,7 @@ export function clothingWorkspace(ctx){
   function attach(){
     if(!toolbar){
       mount()
-      window.addEventListener('humanoit-companion-changed',()=>resting.schedule())
+      window.addEventListener('atelier-companion-changed',()=>resting.schedule())
     }
     if(stage===ctx.stage)return
     stage?.onRender.delete(drawPins)

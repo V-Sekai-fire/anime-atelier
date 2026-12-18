@@ -1,4 +1,4 @@
-// Humanoit uses the NixieFX metadata convention on the shared account.
+// Anime Atelier uses the NixieFX metadata convention on the shared account.
 // Only the web server holds Stripe credentials and creates Checkout Sessions.
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto'
 import {customDonation,donationPage,validCents} from './donate.mjs'
@@ -13,25 +13,25 @@ function checkoutForm(tier,origin){
   // Returning to the launcher keeps the original tab's workspace lock intact.
   const form=new URLSearchParams({
     mode:'payment',submit_type:'donate',
-    'branding_settings[display_name]':'Humanoit',
+    'branding_settings[display_name]':'Anime Atelier',
     'branding_settings[background_color]':'#24221f',
     'branding_settings[button_color]':'#46672f',
     'branding_settings[logo][type]':'url',
-    'branding_settings[logo][url]':'https://humanoit.dev/humanoit.png',
+    'branding_settings[logo][url]':'https://atelier.chibifire.com/atelier.png',
     'branding_settings[icon][type]':'url',
-    'branding_settings[icon][url]':'https://humanoit.dev/humanoit.png',
+    'branding_settings[icon][url]':'https://atelier.chibifire.com/atelier.png',
     'line_items[0][quantity]':'1',
     'line_items[0][price_data][currency]':'usd',
     'line_items[0][price_data][unit_amount]':String(tier.amount),
-    'line_items[0][price_data][product_data][name]':tier.id==='custom'?'Support Humanoit':'Humanoit coffee — '+tier.label,
-    'line_items[0][price_data][product_data][description]':'A voluntary tip supporting Humanoit development.',
-    'payment_intent_data[description]':'Humanoit coffee ('+tier.label+')',
-    'custom_text[submit][message]':'Thank you for keeping Humanoit going.',
+    'line_items[0][price_data][product_data][name]':tier.id==='custom'?'Support Anime Atelier':'Anime Atelier coffee — '+tier.label,
+    'line_items[0][price_data][product_data][description]':'A voluntary tip supporting Anime Atelier development.',
+    'payment_intent_data[description]':'Anime Atelier coffee ('+tier.label+')',
+    'custom_text[submit][message]':'Thank you for keeping Anime Atelier going.',
     success_url:origin+'/?coffee=thanks&tier='+tier.id,
     cancel_url:origin+(tier.id==='custom'?'/donate':'/?coffee=cancelled'),
     expires_at:String(Math.floor(Date.now()/1000)+3600)
   })
-  const metadata={app:'humanoit',kind:'coffee',tier:tier.id,analytics_checkout_id:randomUUID()}
+  const metadata={app:'atelier',kind:'coffee',tier:tier.id,analytics_checkout_id:randomUUID()}
   for(const [name,value] of Object.entries(metadata)){
     form.set('metadata['+name+']',value)
     form.set('payment_intent_data[metadata]['+name+']',value)
@@ -82,13 +82,13 @@ function signed(raw,header,secret){
 }
 
 // Optional NixieFX-style measurement. The return URL is never evidence of
-// payment. Only forward confirmed Humanoit amounts, with no customer details.
+// payment. Only forward confirmed Anime Atelier amounts, with no customer details.
 async function reportPayment(event,token,request){
   const session=event?.data?.object,meta=session?.metadata
   const tier=meta?.tier==='custom'&&validCents(session.amount_total)
     ?{id:'custom',amount:session.amount_total}:tiers.find(t=>t.id===meta?.tier)
   if(!['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event?.type)||
-    session?.payment_status!=='paid'||meta?.app!=='humanoit'||meta.kind!=='coffee'||
+    session?.payment_status!=='paid'||meta?.app!=='atelier'||meta.kind!=='coffee'||
     !tier||session.currency!=='usd'||session.amount_total!==tier.amount||
     !/^[0-9a-f-]{36}$/.test(meta.analytics_checkout_id))return
   const id=meta.analytics_checkout_id
@@ -104,7 +104,7 @@ async function reportPayment(event,token,request){
 // /api/ is reserved for private, worker-only editor files. Keep these public
 // routes separate so existing service workers also pass them to the host.
 export function coffeeRoutes({secretKey=process.env.STRIPE_SECRET_KEY,
-  siteOrigin=process.env.HUMANOIT_SITE_ORIGIN||'https://humanoit.dev',
+  siteOrigin=process.env.ANIME_ATELIER_SITE_ORIGIN||'https://atelier.chibifire.com',
   webhookSecret=process.env.STRIPE_WEBHOOK_SECRET,token=process.env.POSTHOG_PROJECT_TOKEN,request=fetch}={}){
   const take=checkoutLimit()
   return async function coffee(req,res,next){

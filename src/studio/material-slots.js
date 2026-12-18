@@ -75,10 +75,10 @@ export function checkedMaterialSet(src){
   return result
 }
 export const readMaterialDocument=v=>{
-  check(['Humanoit material','Ultrahuman material'].includes(v?.format)&&v.version===1)
+  check(['Anime Atelier material','Ultrahuman material'].includes(v?.format)&&v.version===1)
   return checkedInstance(v.instance)
 }
-export const materialDocument=item=>({format:'Humanoit material',version:1,instance:checkedInstance(item)})
+export const materialDocument=item=>({format:'Anime Atelier material',version:1,instance:checkedInstance(item)})
 const col=new Color()
 const hex=values=>'#'+col.fromArray(values).getHexString()
 export function resolveInstance(key,source){

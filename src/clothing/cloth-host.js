@@ -8,7 +8,7 @@ export const canAutoFit=item=>!web||companionEnabled(item.pattern?'garment':'clo
 // Reading a cached solve must never start a device probe. Web pairing
 // supplies a last-known backend to both realms. The local Vite service
 // reports it on the solve itself, so pass that hint to new workers too.
-const pref='humanoit.dev.garmentBackend'
+const pref='atelier.chibifire.com.garmentBackend'
 let localBackend
 export function garmentBackend(){
   if(web)return companionBackend('garment')
@@ -39,7 +39,7 @@ export function garmentDevice(){
 
 // The pullover optimizer and pattern solver have separate self-tests. A Mac
 // may have a working pattern interpreter and only a CPU tailored runtime.
-const optimizerPref='humanoit.dev.pulloverOptimizer'
+const optimizerPref='atelier.chibifire.com.pulloverOptimizer'
 let optimizer
 export function pulloverOptimizer(){
   if(web)return companionBackend('cloth')

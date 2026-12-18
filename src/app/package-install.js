@@ -18,7 +18,7 @@ export class CompanionUpdateRequired extends Error {}
 
 export async function transferPackage(model,route,signal,report){
   const result=await localFetch('packages',route,{
-    signal,method:'POST',headers:{'X-Humanoit':model.revision}
+    signal,method:'POST',headers:{'X-Atelier':model.revision}
   },{interactive:false})
   const type=result.headers.get('content-type')||''
   // Older Companions reject the new head and rig revisions before starting
@@ -46,7 +46,7 @@ export async function transferPackage(model,route,signal,report){
     }
   }
   if(!verified||buffer)throw Error('Installation interrupted. Check again to verify the files.')
-  if(route===libraryRoute)window.dispatchEvent(new CustomEvent('humanoit-library-installed',{detail:model.id}))
+  if(route===libraryRoute)window.dispatchEvent(new CustomEvent('atelier-library-installed',{detail:model.id}))
 }
 
 const jobs=new Map()

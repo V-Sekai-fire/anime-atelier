@@ -143,5 +143,5 @@ test('only the approved strand digest identifies original library hair',async()=
   includeHairNotice(files,groom,undefined,'0'.repeat(64))
   assert.match(strFromU8(files['TERMS.txt']),/SAFE-Hair/)
   includeHairNotice(files,groom,undefined,strandSha256)
-  assert.match(strFromU8(files['TERMS.txt']),/Humanoit Content Library/)
+  assert.match(strFromU8(files['TERMS.txt']),/Anime Atelier Content Library/)
 })

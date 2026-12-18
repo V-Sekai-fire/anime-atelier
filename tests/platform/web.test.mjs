@@ -11,7 +11,7 @@ test('the static allowlist excludes private data and credential paths',async()=>
   const assets=(await readFile('services/web-assets.txt','utf8')).trim().split(/\r?\n/)
   for(const name of assets){
     assert(!privateRoute(name),name)
-    assert(!/\.humanoit|\.json|^\.|private|credentials/i.test(name),name)
+    assert(!/\.atelier|\.json|^\.|private|credentials/i.test(name),name)
   }
   assert(assets.includes('licenses/index.html'))
   assert(runtime.every(privateRoute))
@@ -23,7 +23,7 @@ test('the worker resolves only listed pack files and never executes table code',
     getDirectoryHandle(dir){paths.push(dir);return root},
     getFileHandle(name){paths.push(name);return {getFile:()=>new Blob(['data'])}}
   }
-  for(const path of ['api/humanoit/keys','api/humanoit/projects','epic/unknown.bin','epic/../secret','Tables/rig/mapping.json','api/humanoit/body-detail/99']){
+  for(const path of ['api/atelier/keys','api/atelier/projects','epic/unknown.bin','epic/../secret','Tables/rig/mapping.json','api/atelier/body-detail/99']){
     assert.equal((await packResponse(root,path)).status,404)
   }
   assert.deepEqual(paths,[])
@@ -60,10 +60,10 @@ function folder(){
 }
 const project=name=>zipSync({'project.json':strToU8(JSON.stringify({name,preset:'asian'}))})
 test('browser store preserves existing files, verifies bundles and detects external edits',async()=>{
-  const dir=folder(),store=browserProjects(dir,'workspace'),file='Design.humanoit'
+  const dir=folder(),store=browserProjects(dir,'workspace'),file='Design.atelier'
   await assert.rejects(store.authorize(),/Allow read/)
   const original=project('first'),next=project('second')
-  for(const name of ['../bad.humanoit','foo.forma','bad/name.humanoit','.hidden.humanoit','x.txt']){
+  for(const name of ['../bad.atelier','foo.forma','bad/name.atelier','.hidden.atelier','x.txt']){
     await assert.rejects(store.save(name,next),{status:400})
   }
   await assert.rejects(store.save(file,zipSync({'project.json':strToU8('{"preset":"asian","wardrobeHash":"broken"}')})),{status:400})

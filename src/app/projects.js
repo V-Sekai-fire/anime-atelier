@@ -4,7 +4,7 @@ import {engineFor,stateFor} from './runtime.js'
 import {resetPoint} from './reset.js'
 import {thumbnail} from './photo.js'
 import {projectStore,recordVisit} from './project-catalog.js'
-const selection='humanoit.workspace'
+const selection='atelier.workspace'
 
 export function previousWorkspace(){
   // Each tab should reopen its own file if another tab selects a different one.
@@ -95,8 +95,8 @@ export function projectWorkspace(ctx){
   async function saveProject(name,signal){
     if(ctx.loading||ctx.hairPreview)throw Error('Finish the current edit before saving.')
     const {file,version,folderId}=ctx.origin
-    if(name)return write(name+'.humanoit',null,name,projectStore.id,signal)
-    if(!file?.endsWith('.humanoit')||!version||folderId!==projectStore.id)
+    if(name)return write(name+'.atelier',null,name,projectStore.id,signal)
+    if(!file?.endsWith('.atelier')||!version||folderId!==projectStore.id)
       throw Error('Choose a new project name to save a copy.')
     return write(file,version,undefined,folderId,signal)
   }
@@ -111,7 +111,7 @@ export function projectWorkspace(ctx){
     let message='',retry=false
     if(!asNew&&file&&folderId!==projectStore.id){
       message='This project belongs to another folder. Save a new copy here.'
-    }else if(!asNew&&file?.endsWith('.humanoit')){
+    }else if(!asNew&&file?.endsWith('.atelier')){
       try{await write(file,version,undefined,folderId);return true}
       catch(e){
         if(e.status!==409&&projectStore.connected!==false){ctx.error(e);return false}
@@ -121,7 +121,7 @@ export function projectWorkspace(ctx){
     }
     const name=asNew&&file?ctx.s.name.slice(0,75)+' copy':ctx.s.name
     return saveAs(name,value=>{
-      const target=value+'.humanoit'
+      const target=value+'.atelier'
       // A permission retry may update the original file only. Save As and
       // folder changes always create a new file, even for an identical name.
       const expected=retry&&target===file&&folderId===projectStore.id?version:null

@@ -18,7 +18,7 @@ const jpg=Uint8Array.from([255,216,255,217])
 const invalid=['../out.hair','A\\b.hair','A/b.hair','CON.hair','.private.hair','stray.jpg','a.hair\0','x'.repeat(251)+'.hair']
 
 async function local(t,projectsOnly=false){
-  const root=await mkdtemp(join(tmpdir(),'humanoit-library-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-library-'))
   const projects=join(root,'Projects'),dir=join(projects,'Hairstyles')
   const server=createServer(projectMiddleware(projects))
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
@@ -29,20 +29,20 @@ async function local(t,projectsOnly=false){
     assert.equal(options.cache,'no-store')
     assert.equal(options.mode,'same-origin')
     assert.equal(options.redirect,'error')
-    assert.equal(options.headers['X-Humanoit'],'projects')
-    if(projectsOnly)assert.equal(path.split('?')[0],'/api/humanoit/projects')
+    assert.equal(options.headers['X-Atelier'],'projects')
+    if(projectsOnly)assert.equal(path.split('?')[0],'/api/atelier/projects')
     else{
       assert.equal(options.method,'GET')
-      assert.ok(path.startsWith('/api/humanoit/projects/hairstyles'))
+      assert.ok(path.startsWith('/api/atelier/projects/hairstyles'))
     }
-    return request(origin+path.slice('/api/humanoit/projects'.length),{...options,headers:{...options.headers,Origin:origin}})
+    return request(origin+path.slice('/api/atelier/projects'.length),{...options,headers:{...options.headers,Origin:origin}})
   })
   return {projects,root,dir,origin,get:(suffix='',init)=>request(origin+'/hairstyles'+suffix,init)}
 }
 
 test('the shared HTTP client preserves project saves, reads and expected versions',async t=>{
   await local(t,true)
-  const path='Sample.humanoit'
+  const path='Sample.atelier'
   const body=zipSync({'project.json':strToU8(JSON.stringify({preset:'asian',name:'Sample'}))})
   const saved=await projectStore.save(path,body)
   const [listed]=await projectStore.list()
@@ -88,7 +88,7 @@ test('local collection lists only metadata, loads a versioned style and leaves t
 test('local access is read-only, same-origin and confined to safe leaf names',async t=>{
   const {dir,origin,get}=await local(t)
   await mkdir(dir,{recursive:true})
-  const headers={'X-Humanoit':'projects',Origin:origin}
+  const headers={'X-Atelier':'projects',Origin:origin}
   assert.equal((await get()).status,403)
   assert.equal((await get('',{headers:{...headers,Origin:'https://example.com'}})).status,403)
   assert.equal((await get('?thumbnail=1',{headers:{'Sec-Fetch-Site':'same-origin','Sec-Fetch-Dest':'image'}})).status,403)

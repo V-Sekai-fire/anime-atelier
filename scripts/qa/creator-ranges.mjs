@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {bodyGroups} from '../../src/epic/ranges.js'
 
-const root=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const root=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const out='output/qa/ranges/'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -132,11 +132,11 @@ try{
   assert.deepEqual((await state()).targets,{})
   await edit(0,'154')
   const withSculpt=await snapshot()
-  await toggle('Apply Humanoit sculpt')
+  await toggle('Apply Anime Atelier sculpt')
   const plain=await snapshot()
   assert.deepEqual(plain.raw,withSculpt.raw);assert.deepEqual(plain.targets,withSculpt.targets)
   assert.notDeepEqual(plain.visible,withSculpt.visible)
-  await toggle('Apply Humanoit sculpt')
+  await toggle('Apply Anime Atelier sculpt')
   assert.deepEqual(await snapshot(),withSculpt)
   if(!await page.getByLabel('Show clothing',{exact:true}).isChecked())await toggle('Show clothing')
   const before=await state()

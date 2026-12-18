@@ -23,7 +23,7 @@ function editor(){
     }
   }
   function call(tool,input={},signal=new AbortController().signal){
-    const name='humanoit_'+tool,spec=commands[name]
+    const name='atelier_'+tool,spec=commands[name]
     return spec.outputSchema.parse(run(ctx,name,spec.inputSchema.parse(input),{signal,progress(){}}))
   }
   return {ctx,call}

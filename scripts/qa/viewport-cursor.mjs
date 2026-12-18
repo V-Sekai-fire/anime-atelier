@@ -9,16 +9,16 @@ const errors=[]
 page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
 const {mouse,keyboard}=page
 const cursor=canvas=>canvas.evaluate(el=>getComputedStyle(el).cursor)
-const rotation=()=>page.evaluate(()=>humanoit.stage.camera.quaternion.toArray())
+const rotation=()=>page.evaluate(()=>atelier.stage.camera.quaternion.toArray())
 async function hover(canvas){
   const {x,y,width,height}=await canvas.boundingBox()
   await mouse.move(x+width*.12,y+height*.45)
   return ()=>mouse.move(x+width*.26,y+height*.5,{steps:3})
 }
 try{
-  const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor.html'
+  const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor.html'
   await page.goto(url+'?qa=1&preset=asian&tab=Face&tool=Sculpt&focus=head&motion=off')
-  await page.waitForFunction(()=>window.humanoit?.model&&!humanoit.loading&&document.documentElement.dataset.ready==='true')
+  await page.waitForFunction(()=>window.atelier?.model&&!atelier.loading&&document.documentElement.dataset.ready==='true')
   const canvas=page.locator('.canvas-host canvas').first()
   const move=await hover(canvas)
   await keyboard.down('Control')
@@ -50,7 +50,7 @@ try{
   assert.equal(await cursor(canvas),'grabbing')
   await mouse.up({button:'right'})
 
-  await page.evaluate(()=>humanoit.customMesh(null,'head'))
+  await page.evaluate(()=>atelier.customMesh(null,'head'))
   const scan=page.locator('.scan-canvas canvas')
   await scan.waitFor()
   const turn=await hover(scan)
