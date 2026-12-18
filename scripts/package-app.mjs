@@ -11,7 +11,7 @@
 import {createWriteStream} from 'node:fs'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
-import {chmodSync,mkdirSync,renameSync,rmSync,readFileSync,readdirSync,symlinkSync,statSync,writeFileSync} from 'node:fs'
+import {chmodSync,existsSync,mkdirSync,renameSync,rmSync,readFileSync,readdirSync,symlinkSync,statSync,writeFileSync} from 'node:fs'
 import {cpSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -224,7 +224,10 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
   // the shortcut and the uninstall entry pointing at a name nobody recognises.
   if(platform==='win32'){
     renameSync(join(tree,'electron.exe'),join(tree,slug+'.exe'))
-    renameSync(join(tree,'electron.exe.config'),join(tree,slug+'.exe.config'))
+    // Electron shipped the .config sidecar in older releases and no longer
+    // does, so it is renamed when it is there and skipped when it is not.
+    const config=join(tree,'electron.exe.config')
+    if(existsSync(config))renameSync(config,join(tree,slug+'.exe.config'))
   }
   return {tree,work,target,version,arch,electron}
 }
