@@ -55,3 +55,40 @@ jobs:
           nix develop --command npm run test:public
           nix develop --command npm run build:web
           nix develop --command npm run packages:audit
+
+  # The release workflow only runs on a tag, so the Linux package it publishes
+  # would first be built by whoever cuts the release. Building it here means the
+  # AppImage is proven on every pull request.
+  desktop-app:
+    name: Linux desktop application
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build:web
+      - name: Package the application
+        run: node scripts/package-app.mjs --platform linux --arch x64
+      # A directory or an error page packed as .appimage would pass the build
+      # above, so ask the file what it is.
+      - name: The result is an AppImage
+        run: |
+          ls -l out/*.appimage
+          file out/*.appimage | tee /dev/stderr
+          # file calls a type-2 AppImage a static-pie ELF and never prints the
+          # word, so ask the file instead: bytes 8..11 carry the type-2 marker
+          # ("AI" and the tool version), and unpacking it proves a payload is
+          # really packed behind the runtime. A bare runtime, a truncated build
+          # or an error page fails one of the two.
+          marker=$(od -An -tx1 -j8 -N3 out/*.appimage | tr -d ' \n')
+          echo "AppImage marker: $marker"
+          [ "$marker" = "414902" ]
+          rm -rf squashfs-root
+          ./out/*.appimage --appimage-extract > /dev/null
+          test -x squashfs-root/AppRun
+          ls squashfs-root
