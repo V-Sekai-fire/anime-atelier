@@ -139,9 +139,14 @@ function main(){
       copyFileSync(join(root,source),join(licenses,target))
     }
   }
-  console.log((init?'added headers to ':'files needing a header: ')+
-              (init?added:files.filter(path=>!licenseFor(path).prefix&&!hasHeader(path)&&!sidecar(path)&&textable.has(extname(path))).length)+
-              ', skipped '+skipped)
+  const missing=files.filter(path=>!licenseFor(path).prefix&&!hasHeader(path)&&!sidecar(path)&&textable.has(extname(path)))
+  console.log((init?'added headers to ':'files needing a header: ')+(init?added:missing.length)+', skipped '+skipped)
+  // A count alone cannot be acted on, and a check that never fails is not a
+  // check: name the files and leave with a nonzero status when any remain.
+  if(!init){
+    for(const path of missing)console.log('  '+path)
+    if(missing.length)process.exitCode=1
+  }
 }
 
 main()
