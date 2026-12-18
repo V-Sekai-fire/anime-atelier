@@ -209,3 +209,6 @@ leg-widths.json
 *.uasset
 *.fmr
 *.fmo
+
+# Desktop release archives built by scripts/package-app.mjs.
+out/
