@@ -12,14 +12,14 @@ import {createWriteStream} from 'node:fs'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
 import {chmodSync,mkdirSync,renameSync,rmSync,readFileSync,readdirSync,symlinkSync,statSync,writeFileSync} from 'node:fs'
-import {cpSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {basename,dirname,join,resolve} from 'node:path'
+import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {stageShared} from '../companion/build.mjs'
-import {appId,appVersion,feed,metadata,product,slug,root} from './identifiers.mjs'
+
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 // Pinned: a new Electron is a change someone reviews, not a surprise in a release.
 const electron='45.8.2'
 
@@ -45,14 +45,14 @@ function arg(name,fallback){
   return fallback
 }
 
-export async function download(url,to){
+async function download(url,to){
   const response=await fetch(url,{redirect:'follow'})
   if(!response.ok)throw Error('Download failed '+response.status+' '+url)
   // fetch hands back a web stream; Node's pipeline is what writes it to disk.
   await pipeline(Readable.fromWeb(response.body),createWriteStream(to))
 }
 
-export async function sha256(file){
+async function sha256(file){
   const {readFile}=await import('node:fs/promises')
   return createHash('sha256').update(await readFile(file)).digest('hex')
 }
@@ -87,17 +87,17 @@ async function makeAppImage({work,runtime,artifact,arch}){
     'HERE="$(dirname "$(readlink -f \"$0\")")"\n'+
     'exec "$HERE/usr/lib/atelier/atelier" "$@"\n')
   chmodSync(appRun,0o755)
-  writeFileSync(join(app,slug+'.desktop'),
+  writeFileSync(join(app,'atelier.desktop'),
     '[Desktop Entry]\n'+
     'Type=Application\n'+
-    'Name='+product+'\n'+
-    'Comment='+metadata.description+'\n'+
-    'Exec='+slug+'\n'+
-    'Icon='+slug+'\n'+
+    'Name=Anime Atelier\n'+
+    'Comment=Anime Atelier editor and Companion\n'+
+    'Exec=atelier\n'+
+    'Icon=atelier\n'+
     'Categories=Graphics;\n'+
     'Terminal=false\n')
-  const icon=join(root,'public',slug+'.png')
-  cpSync(icon,join(app,slug+'.png'))
+  const icon=join(root,'public','atelier.png')
+  execFileSync('cp',[icon,join(app,'atelier.png')])
 
   const tool=appimageTool[arch]
   if(!tool)throw Error('No appimagetool for '+arch)
@@ -113,16 +113,14 @@ async function makeAppImage({work,runtime,artifact,arch}){
   if(!statSync(artifact).size)throw Error('The AppImage is empty: '+artifact)
 }
 
-// Everything the three installers share: a verified Electron runtime with the
-// editor, the Companion and the staged application inside it, named for the
-// product. The callers decide what to wrap it in.
-export async function stageApp({platform='win32',arch='x64',out=join(root,'out'),version=appVersion()}={}){
+export async function packageApp({platform='linux',arch='x64',out=join(root,'out')}={}){
   const target=targets[platform]
   if(!target)throw Error('Unknown platform '+platform)
   if(!target.arch[arch])throw Error('Unknown arch '+arch+' for '+platform)
-  const name='electron-v'+electron+'-'+platform+'-'+target.arch[arch]
-  const url='https://github.com/electron/electron/releases/download/v'+electron+'/'+name+'.zip'
-  const sums='https://github.com/electron/electron/releases/download/v'+electron+'/SHASUMS256.txt'
+  const version=target.arch[arch]==='x64'?electron:electron
+  const name='electron-v'+version+'-'+platform+'-'+target.arch[arch]
+  const url='https://github.com/electron/electron/releases/download/v'+version+'/'+name+'.zip'
+  const sums='https://github.com/electron/electron/releases/download/v'+version+'/SHASUMS256.txt'
 
   mkdirSync(out,{recursive:true})
   const work=join(out,'.work-'+name)
@@ -152,30 +150,20 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
   let bundle=extracted
   let resources
   if(platform==='darwin'){
-    bundle=join(work,product+'.app')
+    bundle=join(work,'Anime Atelier.app')
     renameSync(join(extracted,' Electron.app'.trim()),bundle)
     renameSync(join(bundle,'Contents','MacOS',' Electron'.trim()),join(bundle,'Contents','MacOS','Anime Atelier'))
     resources=join(bundle,'Contents','Resources')
     const plist=join(bundle,'Contents','Info.plist')
-    // Electron's plist carries no bundle identifier. Without one macOS treats
-    // every build as a different application, the Keychain and the TCC
-    // permissions reset between updates, and Squirrel cannot replace the app.
-    let text=readFileSync(plist,'utf8')
+    const text=readFileSync(plist,'utf8')
       .replace(/<key>CFBundleExecutable<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleExecutable</key>\n\t<string>'+slug+'</string>')
+               '<key>CFBundleExecutable</key>\n\t<string>atelier</string>')
       .replace(/<key>CFBundleName<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleName</key>\n\t<string>'+product+'</string>')
+               '<key>CFBundleName</key>\n\t<string>Anime Atelier</string>')
       .replace(/<key>CFBundleDisplayName<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleDisplayName</key>\n\t<string>'+product+'</string>')
-    if(text.includes('<key>CFBundleIdentifier</key>')){
-      text=text.replace(/<key>CFBundleIdentifier<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-                        '<key>CFBundleIdentifier</key>\n\t<string>'+appId+'</string>')
-    }else{
-      text=text.replace(/<\/dict>\s*$/,'\t<key>CFBundleIdentifier</key>\n\t<string>'+appId+'</string>\n</dict>\n')
-    }
+               '<key>CFBundleDisplayName</key>\n\t<string>Anime Atelier</string>')
     writeFileSync(plist,text)
-    if(!text.includes('<string>'+product+'</string>'))throw Error('The macOS plist did not take the new name')
-    if(!text.includes('<string>'+appId+'</string>'))throw Error('The macOS plist did not take the bundle identifier')
+    if(!text.includes('<string>Anime Atelier</string>'))throw Error('The macOS plist did not take the new name')
   }else{
     resources=join(extracted,'resources')
   }
@@ -183,7 +171,7 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
   rmSync(join(resources,'default_app'),{recursive:true,force:true})
   mkdirSync(join(resources,'app'),{recursive:true})
   for(const entry of carried){
-    cpSync(join(root,entry),join(resources,'app',basename(entry)),{recursive:true})
+    execFileSync('cp',['-a',join(root,entry),join(resources,'app')])
   }
 
   // The Companion's own build stages an allowlisted tree — no dev dependencies,
@@ -195,53 +183,33 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
   rmSync(join(resources,'app','services'),{recursive:true,force:true})
   // The trailing /. copies the stage's contents into the app, not the stage
   // directory itself as a subdirectory.
-  cpSync(staged,join(resources,'app'),{recursive:true})
+  execFileSync('cp',['-a',staged+'/.',join(resources,'app')])
   // The web server resolves ../output/web beside deploy/, so the built editor
-  // keeps that name inside the application rather than being flattened into
-  // output/.
+  // keeps that name inside the application rather than being renamed.
   mkdirSync(join(resources,'app','output'),{recursive:true})
-  cpSync(join(root,'output','web'),join(resources,'app','output','web'),{recursive:true})
+  execFileSync('cp',['-a',join(root,'output','web'),join(resources,'app','output')])
 
   // Electron reads resources/app/package.json for the entry point; the
   // repository's own manifest names the editor package, not the app.
-  // What the installed application is, written beside the entry point. The
-  // running application reads it to know that it was installed and where its
-  // update feed is; a checkout has no such file and does not update itself.
-  writeFileSync(join(resources,'app','build.json'),JSON.stringify({
-    product,name:slug,version,appId,electron,feed
-  },null,2)+'\n')
-
   writeFileSync(join(resources,'app','package.json'),JSON.stringify({
-    name:slug,version,private:true,type:'module',
-    main:'electron/'+slug+'.mjs'
+    name:'atelier',version:'0.1.0',private:true,type:'module',
+    main:'electron/atelier.mjs'
   },null,2)+'\n')
 
+  const artifact=join(out,'atelier-'+version+'-'+platform+'-'+target.arch[arch]+
+    (platform==='linux'?'.appimage':'.zip'))
   // Linux keeps its flat runtime inside the AppImage; Windows keeps it under
   // app/; macOS keeps its .app.
   if(platform!=='darwin')renameSync(join(work,'extracted'),join(work,'app'))
-  const tree=platform==='darwin'?bundle:join(work,'app')
-  // Windows ships electron.exe until it is renamed, which leaves the taskbar,
-  // the shortcut and the uninstall entry pointing at a name nobody recognises.
-  if(platform==='win32'){
-    renameSync(join(tree,' electron.exe'.trim()),join(tree,slug+'.exe'))
-    renameSync(join(tree,' electron.exe.config'.trim()),join(tree,slug+'.exe.config'))
-  }
-  return {tree,work,target,version,arch,electron}
-}
-
-export async function packageApp({platform='linux',arch='x64',out=join(root,'out'),version=appVersion()}={}){
-  const {tree,work,target}=await stageApp({platform,arch,out,version})
-  const artifact=join(out,slug+'-'+version+'-'+platform+'-'+target.arch[arch]+
-    (platform==='linux'?'.appimage':'.zip'))
 
   if(platform==='darwin'){
-    execFileSync('zip',['-q','-r',artifact,product+'.app'],{cwd:work})
+    execFileSync('zip',['-q','-r',artifact,'Anime Atelier.app'.replace(/^ /,'')],{cwd:work})
   }else if(platform==='win32'){
     // The Windows runtime unpacks flat: the executables and DLLs are the root
     // of the archive, with resources/app inside them.
-    execFileSync('zip',['-q','-r',artifact,'.','-x','*.zip','SHASUMS256.txt'],{cwd:tree})
+    execFileSync('zip',['-q','-r',artifact,'.','-x','*.zip','SHASUMS256.txt'],{cwd:join(work,'app')})
   }else{
-    await makeAppImage({work,runtime:tree,artifact,arch,target,version})
+    await makeAppImage({work,runtime:join(work,'app'),artifact,arch,target,version})
   }
   rmSync(work,{recursive:true,force:true})
   const bytes=statSync(artifact).size

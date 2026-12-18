@@ -1,4 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // Where the application keeps everything a user owns: connection grants,
 // downloaded character files, projects, the solver runtimes and the API keys.

@@ -41,7 +41,7 @@ const original=new Map(libraryItems.filter(item=>item.kind==='hairstyle'&&item.s
 function sourceTerms(groom,asset,assetId){
   if(!groom)return
   if(groom.cut==='custom'&&original.has(assetId))
-    return {confirm:()=>true,notice:original.get(assetId)+' · Anime Atelier Content Library\nhttps://atelier.chibifire.com/licenses/index.html#library'}
+    return {confirm:()=>true,notice:original.get(assetId)+' · Anime Atelier Content Library\nhttps://anime-atelier.chibifire.com/licenses/index.html#library'}
   if(researchHair(groom,asset,assetId))
     return {confirm:confirmResearch,notice:researchNotice}
 }

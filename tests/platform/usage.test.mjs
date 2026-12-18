@@ -10,7 +10,7 @@ import {mkdtemp,rm} from 'node:fs/promises'
 import {webServer} from '../../deploy/web.mjs'
 import {usageRoutes,usageStore} from '../../deploy/usage.mjs'
 
-const site='https://atelier.chibifire.com'
+const site='https://anime-atelier.chibifire.com'
 const password=randomBytes(32).toString('hex')
 const day=86400000
 const start=Date.parse('2026-12-15T23:59:59.000Z')
