@@ -21,11 +21,10 @@ export const slug='atelier'
 // The reverse-domain name. Windows taskbar grouping and notifications, the
 // macOS bundle identifier and the Linux application id all use it.
 export const appId=`com.${brand}.${slug}`
-// Where the update feeds live. The editor, the companion ZIPs and the content
-// catalog are already served from this origin.
-// The feed runs on Fly until atelier.chibifire.com has a record in the
-// Cloudflare zone; ATELIER_FEED overrides it for a test channel.
-export const feed='https://atelier-updates.fly.dev'
+// Where the self-update feed lives, with its windows/, mac/ and linux/ paths
+// beneath it. ATELIER_FEED overrides the origin for a test channel; see
+// electron/squirrel.mjs.
+export const feed='https://atelier.chibifire.com/updates'
 // The product's own site. A package names it as its home page, and the contact
 // address lives on it, so both are written down here rather than derived from
 // the update feed, which is a host for files and not a home for the product.

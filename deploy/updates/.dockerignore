@@ -1,5 +1,0 @@
-*
-!deploy
-!deploy/updates
-!deploy/updates/server.mjs
-!out

@@ -45,22 +45,19 @@ The application checks the feed once shortly after the window opens and then hou
 
 | Platform | Feed | Client reads |
 | --- | --- | --- |
-| Windows | `https://atelier-updates.fly.dev/windows/` | `RELEASES`, then the release `.nupkg` |
-| macOS | `https://atelier-updates.fly.dev/mac/` | the JSON beside the update `.zip` |
-| Linux | `https://atelier-updates.fly.dev/linux/` | the `.deb` or the AppImage |
+| Windows | `https://atelier.chibifire.com/updates/windows/` | `RELEASES`, then the release `.nupkg` |
+| macOS | `https://atelier.chibifire.com/updates/mac/` | the JSON beside the update `.zip` |
+| Linux | `https://atelier.chibifire.com/updates/linux/` | the `.deb` or the AppImage |
 
 `atelier-<version>- updates.json` lists every release file with its URL, SHA-256 and size. Upload that set to the origin above; the Windows and macOS clients read from the same place.
 
 ## Hosting the Feed
 
-The feed is a small Fly app in ` deploy/updates/`. The smallest instance Fly runs — one shared vCPU with 256 MB — serves it, and the machine stops when idle.
-
 ```sh
 node scripts/package-squirrel.mjs --platform all
-flyctl deploy --config fly.updates.toml
 ```
 
-The server answers range requests, which Squirrel. Mac needs to resume an interrupted download, and it names `RELEASES` and the package types the clients expect. The feed moves to `atelier.chibifire.com/updates` when that name has a record; `ATELIER_FEED` overrides the origin for a test channel.
+This writes the release files and `atelier-<version>-updates.json` to `out/`. Serve that set from `atelier.chibifire.com/updates`, under the `windows/`, `mac/` and `linux/` paths above. The host answers range requests, which Squirrel.Mac needs to resume an interrupted download, and it keeps the `RELEASES` file and the package types the clients expect. `ATELIER_FEED` overrides the origin for a test channel.
 
 ## Signing
 
