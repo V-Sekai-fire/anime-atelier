@@ -1,3 +1,4 @@
+import {buildIcon} from '../../scripts/make-icon.mjs'
 // SPDX-License-Identifier: MIT
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -55,6 +56,8 @@ test('the NuGet package carries the runtime and the executable Squirrel launches
 })
 
 test('the Windows icon holds one entry per size and every entry fits the file',()=>{
+  // The icon is generated, not committed, so the test builds it.
+  buildIcon()
   const icon=readFileSync(join(root,'public','atelier.ico'))
   assert.equal(icon.readUInt16LE(0),0)
   assert.equal(icon.readUInt16LE(2),1)

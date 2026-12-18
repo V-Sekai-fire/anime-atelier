@@ -16,7 +16,7 @@
 // Linux has no maintained Squirrel updater. The AppImage stays the single file
 // and a .deb is built beside it, installed under /usr/lib/atelier.
 import {execFileSync} from 'node:child_process'
-import {chmodSync,cpSync,lstatSync,mkdirSync,readdirSync,renameSync,rmSync,statSync,writeFileSync,readFileSync,symlinkSync} from 'node:fs'
+import {chmodSync,cpSync,existsSync,lstatSync,mkdirSync,readdirSync,renameSync,rmSync,statSync,writeFileSync,readFileSync,symlinkSync} from 'node:fs'
 import {basename,dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {strToU8,zipSync} from 'fflate'
@@ -109,7 +109,10 @@ export function nupkgBuffer({tree,version}){
 // the bootstrapper, the release packages and the RELEASES file.
 async function windows({tree,version,work,out,arch}){
   const vendor=await toolchain(work)
+  // The icon is a build input rather than a committed file, like the images
+  // the web build emits. Generating it keeps the source audit honest.
   const icon=join(root,'public',slug+'.ico')
+  if(!existsSync(icon))buildIcon()
   const exe=join(tree,slug+'.exe')
   // Squirrel launches the executable by name, so the runtime has to be named
   // for the product before the package is built.

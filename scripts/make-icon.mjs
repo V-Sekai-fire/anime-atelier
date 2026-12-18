@@ -16,6 +16,7 @@ const sizes=[16,24,32,48,64,128,256]
 const source=join(root,'public','atelier.png')
 const target=join(root,'public','atelier.ico')
 
+export function buildIcon(){
 const work=join(root,'tmp','icon')
 rmSync(work,{recursive:true,force:true})
 mkdirSync(work,{recursive:true})
@@ -52,4 +53,9 @@ entries.forEach((image,index)=>{
 })
 writeFileSync(target,Buffer.concat([header,...entries]))
 rmSync(work,{recursive:true,force:true})
-console.log(target+' ('+readFileSync(target).length+' bytes)')
+return target
+}
+
+if(process.argv[1]&&process.argv[1].endsWith(' make-icon.mjs'.replace(' ',''))){
+  console.log(buildIcon()+' ('+readFileSync(join(root,'public',slug+'.ico')).length+' bytes)')
+}
