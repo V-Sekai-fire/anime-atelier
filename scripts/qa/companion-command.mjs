@@ -16,7 +16,7 @@ const origin=railway?'http://localhost:5872':'http://localhost:5848'
 const out='output/playwright/companion/'
 await mkdir(out,{recursive:true})
 let manifest
-await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?'https://anime-atelier.chibifire.com':undefined)
+await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?'https://atelier.chibifire.com':undefined)
 const expected=companionCommand(manifest,origin,'macos').command
 const version=manifest.downloads[0].sha256.slice(0,16)
 const home=await realpath(await mkdtemp(join(tmpdir(),'atelier command test-')))

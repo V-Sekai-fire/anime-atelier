@@ -125,7 +125,7 @@ export function usageRoutes({file,password,now}={}){
     if(req.url==='/activity'){
       if(req.method==='HEAD')return done(204)
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
+      if(req.headers.origin!=='https://atelier.chibifire.com')return done(403)
       if(req.headers.dnt==='1'||req.headers['sec-gpc']==='1')return done(204)
       if(req.headers['content-type']!=='application/json')return done(415)
       if(!take(req))return done(429)
@@ -143,7 +143,7 @@ export function usageRoutes({file,password,now}={}){
     const login=(status,message)=>res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'}).end(usageLogin(message))
     if(req.url==='/usage/login'||req.url==='/usage/logout'){
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
+      if(req.headers.origin!=='https://atelier.chibifire.com')return done(403)
       if(req.url==='/usage/logout'){
         if(key)store.forget(key)
         res.setHeader('Set-Cookie',cookie(''))

@@ -10,7 +10,7 @@ import {build} from 'vite'
 import {companionObject,hostedObjects} from '../deploy/bucket.mjs'
 import {companionDownloads} from '../services/web-downloads.mjs'
 
-const origin='https://anime-atelier.chibifire.com'
+const origin='https://atelier.chibifire.com'
 const target='output/railway'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export function credentials(){

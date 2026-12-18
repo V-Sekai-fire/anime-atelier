@@ -6,7 +6,7 @@ import accessories from './accessory-catalog.json' with {type:'json'}
 export const libraryProtocol=1
 export const libraryRoute='/api/atelier/packages/library'
 export const libraryStatusRoute=libraryRoute+'/status'
-export const contentOrigin='https://anime-atelier.chibifire.com/library/'
+export const contentOrigin='https://atelier.chibifire.com/library/'
 export const contentItems=[{
   id:'porcelain',version:1,kind:'skin',title:'Soft Porcelain',publisher:'Anime Atelier',
   revision:'351-64f10baa24f84da7ebecc361b415ed1eb6e457d47dd8a05bdbd38b7100541b77',

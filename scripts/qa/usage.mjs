@@ -7,7 +7,7 @@ import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {webServer} from '../../deploy/web.mjs'
 
-const site='https://anime-atelier.chibifire.com'
+const site='https://atelier.chibifire.com'
 const password=randomBytes(32).toString('hex')
 const server=webServer(undefined,undefined,{file:':memory:',password})
 server.listen(0,'127.0.0.1')
