@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Anime Atelier uses the NixieFX metadata convention on the shared account.
 // Only the web server holds Stripe credentials and creates Checkout Sessions.
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto'
@@ -19,9 +17,9 @@ function checkoutForm(tier,origin){
     'branding_settings[background_color]':'#24221f',
     'branding_settings[button_color]':'#46672f',
     'branding_settings[logo][type]':'url',
-    'branding_settings[logo][url]':'https://atelier.chibifire.com/atelier.png',
+    'branding_settings[logo][url]':'https://anime-atelier.chibifire.com/atelier.png',
     'branding_settings[icon][type]':'url',
-    'branding_settings[icon][url]':'https://atelier.chibifire.com/atelier.png',
+    'branding_settings[icon][url]':'https://anime-atelier.chibifire.com/atelier.png',
     'line_items[0][quantity]':'1',
     'line_items[0][price_data][currency]':'usd',
     'line_items[0][price_data][unit_amount]':String(tier.amount),
@@ -106,7 +104,7 @@ async function reportPayment(event,token,request){
 // /api/ is reserved for private, worker-only editor files. Keep these public
 // routes separate so existing service workers also pass them to the host.
 export function coffeeRoutes({secretKey=process.env.STRIPE_SECRET_KEY,
-  siteOrigin=process.env.ANIME_ATELIER_SITE_ORIGIN||'https://atelier.chibifire.com',
+  siteOrigin=process.env.ANIME_ATELIER_SITE_ORIGIN||'https://anime-atelier.chibifire.com',
   webhookSecret=process.env.STRIPE_WEBHOOK_SECRET,token=process.env.POSTHOG_PROJECT_TOKEN,request=fetch}={}){
   const take=checkoutLimit()
   return async function coffee(req,res,next){

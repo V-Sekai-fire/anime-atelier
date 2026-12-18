@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 """Build Anime Atelier's FACE v1 from a fixed set of locally verified data files.
 
 The two DNA layer directories and geometry are network byte order. PCA and

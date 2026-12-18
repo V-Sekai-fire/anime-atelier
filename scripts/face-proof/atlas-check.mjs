@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Run from Anime Atelier with node scripts/face-proof/atlas-check.mjs <PNG path> [original OBJ directory].
 // The second row, when supplied, compares our embedded mesh to the matching original files.
 import {readFile} from 'node:fs/promises'

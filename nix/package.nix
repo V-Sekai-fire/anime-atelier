@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 # SPDX-License-Identifier: MIT
 # One tree, four entry points: the static editor, the web server, the
 # Companion and the Electron desktop shell. The editor's assets are built once
@@ -73,7 +71,7 @@ buildNpmPackage rec {
 
   meta = with lib; {
     description = "Shape, dress and animate 3D characters in the browser or on the desktop";
-    homepage = "https://atelier.chibifire.com/";
+    homepage = "https://anime-atelier.chibifire.com/";
     license = licenses.mit;
     mainProgram = "atelier";
     platforms = platforms.linux ++ platforms.darwin;

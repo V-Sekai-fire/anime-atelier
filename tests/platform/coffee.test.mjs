@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 import assert from 'node:assert/strict'
 import {createHmac,randomUUID} from 'node:crypto'
 import {once} from 'node:events'
@@ -7,7 +5,7 @@ import test from 'node:test'
 import {webServer} from '../../deploy/web.mjs'
 
 const checkoutURL='https://checkout.stripe.com/c/pay/synthetic'
-const site='https://atelier.chibifire.com'
+const site='https://anime-atelier.chibifire.com'
 async function fixture(t,options={}){
   const calls=[]
   const server=webServer(undefined,{
@@ -81,7 +79,7 @@ test('Anime Atelier tiers, fixed USD prices and metadata on both Stripe objects'
 test('reject forged origins, non-JSON, unknown sizes and oversized input before Stripe',async t=>{
   const {checkout,calls}=await fixture(t)
   const order={tier:'thanks'}
-  for(const Origin of ['null','https://atelier.chibifire.com.other.invalid','http://localhost:1','https://nixiefx.com'])
+  for(const Origin of ['null','https://anime-atelier.chibifire.com.other.invalid','http://localhost:1','https://nixiefx.com'])
     assert.equal((await checkout(order,{Origin})).status,403)
   assert.equal((await checkout(order,{'Content-Type':'text/plain'})).status,415)
   for(const data of [{tier:'other'},'broken','x'.repeat(4097),{tier:['latte']}])

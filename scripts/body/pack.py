@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 """Build a browser-native Anime Atelier asset from Meta's official Momentum Human Rig.
 Only used during development. No Python or neural framework is needed at runtime.
 """

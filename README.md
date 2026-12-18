@@ -1,5 +1,3 @@
-<!-- SPDX-FileCopyrightText: 2026 chibifire -->
-<!-- SPDX-License-Identifier: MIT -->
 <h1 align="center">Anime Atelier</h1>
 
 <p align="center">Shape, dress and animate 3D characters in your browser.</p>
@@ -8,7 +6,7 @@
 
 <div align="center">
 
-**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://atelier.chibifire.com/)
+**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://anime-atelier.chibifire.com/)
 
 [![Code license MIT](https://img.shields.io/badge/code-MIT-388160?style=flat-square)](LICENSE)
 [![Editor built with Three.js](https://img.shields.io/badge/editor-Three.js-c47352?style=flat-square)](#your-first-character)
@@ -16,9 +14,9 @@
 [![Node.js 22.12 or newer](https://img.shields.io/badge/Node.js-22.12%2B-567846?style=flat-square)](#run-locally)
 [![GLB and OBJ export](https://img.shields.io/badge/export-GLB_%C2%B7_OBJ-82609d?style=flat-square)](#save-and-export)
 
-[![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://atelier.chibifire.com/donate)
+[![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://anime-atelier.chibifire.com/donate)
 
-[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Installers](docs/installers.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
 
 </div>
 

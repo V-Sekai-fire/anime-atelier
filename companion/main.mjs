@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // The CLI installer and optional native launchers start the same service.
 // No Vite server, static file mount, project routes or unrestricted file paths are exposed.
 import {createServer} from 'node:net'
@@ -19,7 +17,6 @@ import {hairService} from '../services/hair-studio.mjs'
 import {lipService} from '../services/lips.mjs'
 import {voiceService} from '../services/speech.mjs'
 import {clothService} from '../services/cloth-bake.mjs'
-import {dataHome} from '../services/paths.mjs'
 
 function origins(){
   const allowed=[5850,5848,5872].flatMap(port=>['http://127.0.0.1:'+port,'http://localhost:'+port])
@@ -60,7 +57,7 @@ export async function capabilities(key){
 
 export function companionServer({origins:allowed=origins(),port=5868}={}){
   const handlers=[]
-  const grantFile=join(dataHome(),'PrivateAssets','companion','connections.json')
+  const grantFile=join(homedir(),'Anime Atelier','PrivateAssets','Companion','connections.json')
   const server=createCompanion({origins:allowed,port,capabilities,services,grantFile})
   // Adapt only the mount-prefix convention used by our local middleware.
   // The companion validates the exact route and origin before dispatch.

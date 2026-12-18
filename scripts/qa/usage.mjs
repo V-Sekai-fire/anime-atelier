@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Run after build:web. Intercept every request in a fresh browser context.
 // Neither the production hostname nor a real project or Companion is contacted.
 import assert from 'node:assert/strict'
@@ -9,7 +7,7 @@ import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
 import {webServer} from '../../deploy/web.mjs'
 
-const site='https://atelier.chibifire.com'
+const site='https://anime-atelier.chibifire.com'
 const password=randomBytes(32).toString('hex')
 const server=webServer(undefined,undefined,{file:':memory:',password})
 server.listen(0,'127.0.0.1')

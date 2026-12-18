@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 """Settle one Anime Atelier tailored mesh against its posed body. JSON on stdin/stdout.
 
 Uses the NeDO learned optimizer. Simulation geometry is in metres, Y up.

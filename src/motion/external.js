@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Adapt local, self-contained skeletal clips to Anime Atelier's fitted joint frames.
 import {Matrix4,LoadingManager,AnimationMixer,LoopOnce,Quaternion,Vector3,Euler} from 'three'
 import {createPoser} from '../posing/index.js'

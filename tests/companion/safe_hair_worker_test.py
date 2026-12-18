@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 """Run with Companion's hair venv. Set ANIME_ATELIER_SAFE_HAIR_HOME for a real probe."""
 
 import importlib.util

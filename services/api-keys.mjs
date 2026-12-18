@@ -1,14 +1,13 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 import {chmodSync,mkdirSync,readFileSync,renameSync,rmSync,writeFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
-import {dataHome} from './paths.mjs'
 
 function dataDir(){
-  return dataHome()
+  if(process.platform==='darwin')return join(homedir(),'Library','Application Support','Anime Atelier')
+  if(process.platform==='win32')return join(process.env.LOCALAPPDATA||join(homedir(),'AppData','Local'),'Anime Atelier')
+  return join(process.env.XDG_CONFIG_HOME||join(homedir(),'.config'),'atelier')
 }
 // Missing switches preserve the behavior of existing installations.
 const switches=['geminiEnabled','geminiHair','geminiLips','tripoEnabled','tripoSingle','tripoMulti']

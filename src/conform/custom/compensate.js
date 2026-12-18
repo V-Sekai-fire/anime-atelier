@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Anime Atelier extension. The reference writer cancels linearized joint groups
 // against the *original* activation vector. OpenRigLogic projects shifted
 // targets again and multiplies normalized quaternion interpolants at run

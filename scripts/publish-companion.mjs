@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // Maintainer command. Build and audit in isolation before asking the locally
 // authenticated Railway CLI for credentials. Never source a project .env.
 import {execFileSync} from 'node:child_process'
@@ -12,7 +10,7 @@ import {build} from 'vite'
 import {companionObject,hostedObjects} from '../deploy/bucket.mjs'
 import {companionDownloads} from '../services/web-downloads.mjs'
 
-const origin='https://atelier.chibifire.com'
+const origin='https://anime-atelier.chibifire.com'
 const target='output/railway'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export function credentials(){

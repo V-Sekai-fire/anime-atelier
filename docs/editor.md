@@ -1,5 +1,3 @@
-<!-- SPDX-FileCopyrightText: 2026 chibifire -->
-<!-- SPDX-License-Identifier: MIT -->
 # Anime Atelier Editor Guide
 
 Start with [Run locally](../README.md#run-locally). This walkthrough uses the Petite template, the standard character packages and a desktop mouse or trackpad.

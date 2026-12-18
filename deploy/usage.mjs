@@ -1,5 +1,3 @@
-// SPDX-FileCopyrightText: 2026 chibifire
-// SPDX-License-Identifier: MIT
 // One record per browser with just the most recent day for each milestone.
 // Daily totals survive independently. No event log or individual timeline.
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto'
@@ -127,7 +125,7 @@ export function usageRoutes({file,password,now}={}){
     if(req.url==='/activity'){
       if(req.method==='HEAD')return done(204)
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://atelier.chibifire.com')return done(403)
+      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
       if(req.headers.dnt==='1'||req.headers['sec-gpc']==='1')return done(204)
       if(req.headers['content-type']!=='application/json')return done(415)
       if(!take(req))return done(429)
@@ -145,7 +143,7 @@ export function usageRoutes({file,password,now}={}){
     const login=(status,message)=>res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'}).end(usageLogin(message))
     if(req.url==='/usage/login'||req.url==='/usage/logout'){
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://atelier.chibifire.com')return done(403)
+      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
       if(req.url==='/usage/logout'){
         if(key)store.forget(key)
         res.setHeader('Set-Cookie',cookie(''))

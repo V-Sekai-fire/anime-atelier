@@ -1,5 +1,3 @@
-<!-- SPDX-FileCopyrightText: 2026 chibifire -->
-<!-- SPDX-License-Identifier: MIT -->
 # Browser Hosting and Local MCP
 
 This is a working architecture preview. The browser can load a separately installed character pack, open and save projects, and pair with a local assistant. A [shared Mac and Windows companion](companion.md) provides optional native services and a bundled MCP server. Procedural grooming and garment construction through MCP remain future work. Publication is still pending the review described in [LICENSES.md](../LICENSES.md).
@@ -57,7 +55,7 @@ NixieFX uses a web build, a browser project gateway, stored handles, and a servi
 
 | Capability | Explicit developer backend | Localhost and hosted editor |
 | --- | --- | --- |
-| Project files | Loopback middleware for ~/anime atelier/Projects | User-selected read/write folder |
+| Project files | Loopback middleware for ~/atelier/Projects | User-selected read/write folder |
 | Character data | Private pack middleware | Paired Companion through the service worker |
 | Browser library, project format, undo | Existing editor | Same editor |
 | Native cloth and voice bakes | Local services | [Companion](companion.md) and separate dependencies |
@@ -120,11 +118,11 @@ Run `node scripts/qa/mcp-refinement.mjs` with Chrome and a development server ru
 
 **Buy us coffee** sits at the right end of the editor toolbar. Opening it reads `GET /coffee/config`. Only **Continue to Stripe** posts a tier ID to `/coffee/checkout`. The [web server](../deploy/coffee.mjs) sets the USD amount and tags the session and payment with `app=atelier`, `kind=coffee` and the tier. Stripe opens in a separate tab. The return page shows the launcher so the original project keeps its workspace lock. A donation unlocks nothing.
 
-The **Donate a custom amount** link and GitHub button open [a standalone form](https://atelier.chibifire.com/donate). It accepts one-time USD amounts from $0.50 to $999,999.99 with up to two decimal places. The server validates the amount, creates an Anime Atelier-branded Stripe Checkout Session and redirects to Stripe. The shared account’s business name can still appear on receipts.
+The **Donate a custom amount** link and GitHub button open [a standalone form](https://anime-atelier.chibifire.com/donate). It accepts one-time USD amounts from $0.50 to $999,999.99 with up to two decimal places. The server validates the amount, creates an Anime Atelier-branded Stripe Checkout Session and redirects to Stripe. The shared account’s business name can still appear on receipts.
 
 Set `STRIPE_SECRET_KEY` only on the web server at runtime. Use a [restricted Stripe key](https://docs.stripe.com/keys) with Checkout Sessions write access. No separate product catalog is needed. For a local sandbox, supply a test key to the server process. Keep the key out of Vite client variables, builds and Companion. Without a key, checkout stays disabled. A static file host needs the same server routes to accept donations.
 
-The default return origin is `https://atelier.chibifire.com`. For another host, set `ANIME_ATELIER_SITE_ORIGIN` to the exact HTTPS origin without a trailing slash. Loopback previews also accept their own local origin.
+The default return origin is `https://anime-atelier.chibifire.com`. For another host, set `ANIME_ATELIER_SITE_ORIGIN` to the exact HTTPS origin without a trailing slash. Loopback previews also accept their own local origin.
 
 Payment reporting is optional and off by default. To enable it after hosting, configure a [Stripe webhook](https://docs.stripe.com/webhooks) at `/coffee/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set its `STRIPE_WEBHOOK_SECRET` and an Anime Atelier `POSTHOG_PROJECT_TOKEN` on the web server. Only signed, paid Anime Atelier sessions with a matching tier and amount send a `coffee_payment_completed` event to US PostHog. It contains the tier, amount in cents, currency and a random checkout ID. The browser return marker never counts as payment.
 

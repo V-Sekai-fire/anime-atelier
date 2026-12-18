@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 # SPDX-License-Identifier: MIT
 # Anime Atelier as a NixOS service: the static editor over HTTP and the Companion
 # that fetches character packages onto this machine. The desktop shell is a
