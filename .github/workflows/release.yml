@@ -51,6 +51,10 @@ jobs:
         run: nix develop --command node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
       - name: Package the installer
         run: nix develop --command node scripts/package-squirrel.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
+      # A packaged download can carry a file the source tree does not, so the
+      # archives are audited before they are published rather than after.
+      - name: Audit the packaged artifacts
+        run: nix develop --command npm run packages:audit
       # The archives and the SHA-256 files the packer writes beside them both
       # ship, so a download can be checked. An empty dist/ fails here rather
       # than publishing a release with no files.

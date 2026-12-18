@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/dep5.html
 Upstream-Name: anime-atelier
-Upstream-Contact: chibifire <https://atelier.chibifire.com/>
+Upstream-Contact: chibifire <https://anime-atelier.chibifire.com/>
 Source: https://atelier.chibifire.com/
 
 Files: public/thumbs/**

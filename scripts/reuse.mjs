@@ -25,7 +25,7 @@ const textable=new Set(['.js','.mjs','.cjs','.ts','.tsx','.css','.scss','.py','.
 // The trees that belong to someone else. Their licenses are in LICENSES/ and
 // the DEP-5 entry names the path, so no header is added over their text.
 // A pinned download list is data: the setup script parses its first line as a URL.
-const dataFiles=['services/character-tools/','services/hair-python/','services/web-assets.txt']
+const dataFiles=['services/character-tools/','services/hair-python/']
 
 const foreign={
   'public/licenses/':'LicenseRef-proprietary-notice',
@@ -122,7 +122,7 @@ function main(){
     added++
   }
   // LICENSES/ holds one text per license the tree uses.
-  const licenses=join(root,' LICENSES'.replace(' ',''))
+  const licenses=join(root,'LICENSES')
   if(init){
     mkdirSync(licenses,{recursive:true})
     const texts={'MIT.txt':'LICENSE',
@@ -131,7 +131,7 @@ function main(){
                  'NixieFX.txt':'public/licenses/NixieFX.txt',
                  'MediaPipe.txt':'public/licenses/MediaPipe.txt',
                  'SeparableSSS.txt':'public/licenses/SeparableSSS.txt',
-                 'SAFE-Hair.txt':'public/licenses/ SAFE-Hair.txt'.replace(' ',''),
+                 'SAFE-Hair.txt':'public/licenses/SAFE-Hair.txt',
                  'OpenRigLogic.txt':'public/licenses/OpenRigLogic.txt',
                  'Dependencies.txt':'public/licenses/Dependencies.txt'}
     for(const [target,source] of Object.entries(texts)){

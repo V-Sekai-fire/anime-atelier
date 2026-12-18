@@ -27,7 +27,17 @@ macOS refuses to replace an application it cannot verify. Sign the bundle before
 
 ## Linux
 
-`atelier-<version>-linux-amd64.deb` installs the runtime under `/usr/lib/atelier`, with `atelier` on `PATH`. A post-install step makes `chrome-sandbox` root-owned and setuid, which Chromium requires before it will start the renderer. The AppImage remains the option that installs nothing.
+Three artifacts, for three different expectations.
+
+| Artifact | What it is | Installs where |
+| --- | --- | --- |
+| atelier-&lt;version&gt;-linux-x64.appimage | One file that runs from anywhere | Nowhere; it mounts and runs |
+| atelier-&lt;version&gt;-linux-amd64.deb | The Debian package, for apt and dpkg | /usr/lib/atelier |
+| atelier-&lt;version&gt;-1.x86_64.rpm | The RPM package, for dnf and rpm | /usr/lib/atelier |
+
+The .deb and the .rpm are the same tree in two container formats. The .deb is an ar archive of a control tarball and a data tarball. The .rpm is a lead, a signature header, a main header and a cpio payload, written without rpmbuild. Both carry the same post-install step, which makes chrome-sandbox root-owned and setuid, because Chromium will not start the renderer otherwise.
+
+The AppImage stays the option that installs nothing. The .deb and the .rpm register with the package system, so a package manager knows about the installed version.
 
 ## Updating
 

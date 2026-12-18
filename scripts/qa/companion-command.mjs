@@ -11,6 +11,7 @@ import {join} from 'node:path'
 import {chromium} from 'playwright-core'
 import {buildCli} from '../../companion/cli-build.mjs'
 import {companionCommand} from '../../src/platform/web/install-command.js'
+import {site} from '../identifiers.mjs'
 
 assert.equal(process.platform,'darwin','Run this check in macOS with npm run dev on port 5848.')
 const railway=process.argv.includes('--railway')
@@ -18,7 +19,7 @@ const origin=railway?'http://localhost:5872':'http://localhost:5848'
 const out='output/playwright/companion/'
 await mkdir(out,{recursive:true})
 let manifest
-await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?'https://anime-atelier.chibifire.com':undefined)
+await buildCli(({fileName,source})=>{if(fileName.endsWith('manifest.json'))manifest=JSON.parse(source)},railway?site:undefined)
 const expected=companionCommand(manifest,origin,'macos').command
 const version=manifest.downloads[0].sha256.slice(0,16)
 const home=await realpath(await mkdtemp(join(tmpdir(),'atelier command test-')))

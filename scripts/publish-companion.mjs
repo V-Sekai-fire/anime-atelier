@@ -11,8 +11,9 @@ import {build as bundle} from 'esbuild'
 import {build} from 'vite'
 import {companionObject,hostedObjects} from '../deploy/bucket.mjs'
 import {companionDownloads} from '../services/web-downloads.mjs'
+import {site} from './identifiers.mjs'
 
-const origin='https://anime-atelier.chibifire.com'
+const origin=site
 const target='output/railway'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 export function credentials(){
