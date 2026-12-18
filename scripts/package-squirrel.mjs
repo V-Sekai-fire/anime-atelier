@@ -312,15 +312,19 @@ async function linux({tree,version,work,out,arch}){
   rmSync(deb,{force:true})
   const data=join(work,'data.tar.xz')
   const controlTar=join(work,'control.tar.xz')
-  execFileSync('tar',['-cJf',data,'-C',stage,'.'])
+  // The control tarball is made while the control directory is still in the
+  // tree, and the directory leaves it before the data tarball is written.
+  // Left in, dpkg unpacks it at the root of the file system: a directory that
+  // belongs to no package and is removed by none.
   execFileSync('tar',['-cJf',controlTar,'-C',stage,'DEBIAN'])
+  rmSync(join(stage,'DEBIAN'),{recursive:true,force:true})
+  execFileSync('tar',['-cJf',data,'-C',stage,'.'])
   writeFileSync(join(work,'debian-binary'),'2.0\n')
   execFileSync('ar',['qc',deb,join(work,'debian-binary'),controlTar,data],{cwd:work})
 
   // The .rpm is the same tree in the Fedora container: a lead, a signature
-  // header, a main header and a cpio payload. The DEBIAN control directory is
-  // not part of an RPM, so the staged tree loses it first.
-  rmSync(join(stage,'DEBIAN'),{recursive:true,force:true})
+  // header, a main header and a cpio payload. It carries no control directory,
+  // and the staged tree no longer holds one.
   const built=buildRpm({stage,version,arch:rpmArch(arch),
     product:metadata.id,
     summary:metadata.title,description:metadata.description,
