@@ -52,6 +52,31 @@ flyctl deploy --config fly.updates.toml
 
 The server answers range requests, which Squirrel. Mac needs to resume an interrupted download, and it names `RELEASES` and the package types the clients expect. The feed moves to `atelier.chibifire.com/updates` when that name has a record; `ATELIER_FEED` overrides the origin for a test channel.
 
+## Signing
+
+Windows and macOS sign with the project's own certificates. Without them the
+packages still install and update; Windows prompts on first run and macOS
+quarantines the first launch.
+
+| Variable | Meaning |
+| --- | --- |
+| ` ATELIER_WINDOWS_PFX` | The .pfx or .p12 Squirrel hands to ` signtool` |
+| `ATELIER_WINDOWS_PASSWORD` | Its password |
+| ` ATELIER_WINDOWS_TIMESTAMP` | The RFC 3161 authority; DigiCert by default |
+| `ATELIER_WINDOWS_ALGORITHM` | `sha256` by default |
+| ` ATELIER_MACOS_IDENTITY` | The ` codesign` identity, for example ` Developer ID Application: …` |
+| `ATELIER_MACOS_KEYCHAIN_PROFILE` | The `notarytool` profile |
+| `ATELIER_MACOS_TEAM_ID` | Optional, for the submission |
+
+The Windows signature carries a timestamp, so it stays valid after the
+certificate expires. The macOS bundle is signed with the hardened runtime and a
+secure timestamp, notarised, and stapled, so an updated application can be
+verified without contacting Apple. The feed's ` sha256` and ` size` describe
+the notarised ZIP, because the packer hashes it after stapling.
+
+macOS signing and notarisation run on macOS; a build elsewhere leaves the
+bundle unsigned and says so when the identity is set.
+
 ## Building
 
 ```sh
