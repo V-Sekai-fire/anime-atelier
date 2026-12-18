@@ -10,28 +10,17 @@ on:
 permissions:
   contents: write
 
+# One release per tag. A single run builds every platform and publishes once,
+# so parallel jobs never race to create the same release (which fails the loser
+# with "already_exists").
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  app:
-    name: ${{ matrix.platform }}-${{ matrix.arch }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: linux
-            arch: x64
-            runner: ubuntu-latest
-          # Every platform builds under Nix on Linux. Each archive is the
-          # downloaded runtime for that platform repacked: the Windows archive
-          # needs no Windows, and the macOS archive is the Darwin runtime with
-          # its plist patched and zipped.
-          - platform: win32
-            arch: x64
-            runner: ubuntu-latest
-          - platform: darwin
-            arch: arm64
-            runner: ubuntu-latest
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,8 +35,20 @@ jobs:
         run: nix develop --command npm run build:web
       - name: Run the tests
         run: nix develop --command npm run test:public
-      - name: Package the desktop application
-        run: nix develop --command node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
+      # Every platform builds under Nix on Linux. Each archive is the downloaded
+      # runtime for that platform repacked: the Windows archive needs no Windows,
+      # and the macOS archive is the Darwin runtime with its plist patched and
+      # zipped. Building them in one job means one run publishes one release.
+      - name: Package every platform
+        run: |
+          nix develop --command bash -c '
+            set -e
+            for spec in "linux x64" "win32 x64" "darwin arm64"; do
+              set -- $spec
+              echo "::group::package $1 $2"
+              node scripts/package-app.mjs --platform "$1" --arch "$2"
+              echo "::endgroup::"
+            done'
       # A packaged download can carry a file the source tree does not, so the
       # archives are audited before they are published rather than after.
       - name: Audit the packaged artifacts
