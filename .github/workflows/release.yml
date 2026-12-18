@@ -22,23 +22,35 @@ jobs:
           - platform: linux
             arch: x64
             runner: ubuntu-latest
+          # Every platform builds under Nix on Linux. The Windows package needs
+          # no Windows: the icon and the version are a JavaScript edit of the
+          # executable, and Squirrel's release CLI has a Mono build. The macOS
+          # package is the Darwin runtime with its plist patched and zipped.
           - platform: win32
             arch: x64
             runner: ubuntu-latest
           - platform: darwin
             arch: arm64
-            runner: macos-latest
+            runner: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build:web
+      # Nix supplies everything the build uses: Node, npm, zip, unzip, xz,
+      # binutils, ffmpeg and, on Linux, the Mono that runs Squirrel's release
+      # CLI. Nothing comes from the runner image, so a build here and a build in
+      # `nix develop` on a workstation use the same tools.
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      - name: Install the dependencies
+        run: nix develop --command npm ci
+      - name: Build the editor
+        run: nix develop --command npm run build:web
+      - name: Run the tests
+        run: nix develop --command npm run test:public
       - name: Package the desktop application
-        run: node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
+        run: nix develop --command node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
+      - name: Package the installer
+        run: nix develop --command node scripts/package-squirrel.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
       # The archives and the SHA-256 files the packer writes beside them both
       # ship, so a download can be checked. An empty dist/ fails here rather
       # than publishing a release with no files.

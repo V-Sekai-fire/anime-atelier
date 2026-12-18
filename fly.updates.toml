@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# The update feed, as its own Fly app.
+#
+#   flyctl deploy --config fly.updates.toml
+#
+# The config lives at the root so the build context is the repository, which is
+# where the release directory the packer writes is.
+app = 'atelier-updates'
+primary_region = 'iad'
+
+[build]
+  dockerfile = 'deploy/ updates/Dockerfile'
+
+[env]
+  PORT = '8080'
+  HOST = '0.0.0.0'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = 'connections'
+    hard_limit = 250
+    soft_limit = 200
+
+[[vm]]
+  # One shared vCPU with 256 MB is the smallest machine Fly runs. The feed
+  # serves a few files and most requests are cache hits, so it needs no more.
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256

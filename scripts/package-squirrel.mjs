@@ -106,6 +106,26 @@ export function nupkgBuffer({tree,version}){
   return zipSync(entries,{level:6,memoize:true})
 }
 
+// The Authenticode parameters for Squirrel's signtool. A build with no
+// certificate produces an unsigned package, which installs and updates the
+// same way; Windows only prompts on first run.
+//
+//   ATELIER_WINDOWS_PFX      path to the .pfx or .p12
+//   ATELIER_WINDOWS_PASSWORD its password
+//   ATELIER_WINDOWS_TIMESTAMP  the RFC 3161 authority, default DigiCert
+//   ATELIER_WINDOWS_ALGORITHM  default sha256
+export function signingParameters(env=process.env){
+  if(!env.ATELIER_WINDOWS_PFX)return null
+  const pfx=resolve(env.ATELIER_WINDOWS_PFX)
+  if(!existsSync(pfx))throw Error('The signing certificate is not at '+pfx)
+  const algorithm=env. ATELIER_WINDOWS_ALGORITHM||'sha256'
+  const stamp=env. ATELIER_WINDOWS_TIMESTAMP||'http://timestamp.digicert.com'
+  const password=env. ATELIER_WINDOWS_PASSWORD||''
+  // /a takes the strongest algorithm the certificate supports; /tr and /td add
+  // the timestamp so the signature outlives the certificate.
+  return ['/a',`/fd ${algorithm}`,`/tr ${stamp}`,`/td ${algorithm}`,`/f ${pfx}`,`/p ${password}`].join(' ')
+}
+
 // Windows: the runtime becomes a NuGet package, and Squirrel turns that into
 // the bootstrapper, the release packages and the RELEASES file.
 async function windows({tree,version,work,out,arch}){
@@ -143,6 +163,12 @@ async function windows({tree,version,work,out,arch}){
   const cli=process.platform==='win32'?join(vendor,'Squirrel.exe'):join(vendor,'Squirrel-Mono.exe')
   const args=['--releasify',nupkg,'--releaseDir',release,'--setupIcon',icon,'--no-msi',
               '--baseUrl',feed+'/windows']
+  // Squirrel hands these to signtool unchanged and signs the bootstrapper and
+  // the executables in the package. Without a certificate the update still
+  // works; Windows only warns on first run. The timestamp is what keeps the
+  // signature valid after the certificate expires.
+  const signing=signingParameters()
+  if(signing)args.push('--signWithParams',signing)
   // The CLI is a .NET program: it runs as itself on Windows and under Mono
   // everywhere else, which is how the same script builds on any runner.
   execFileSync(process.platform==='win32'?cli:'mono',[...(process.platform==='win32'?[]:[cli]),...args],
@@ -168,12 +194,54 @@ async function windows({tree,version,work,out,arch}){
 // macOS: Squirrel.Mac installs a ZIP holding the .app and reads a feed that
 // says where the ZIP is. Electron carries the framework, so the app only has
 // to be zipped with its executable bits intact and described.
-async function macos({tree,version,work,out,arch}){
+// The macOS signing and notarisation. Apple's tools run on macOS, so a build
+// elsewhere leaves the bundle unsigned and says so rather than failing.
+//
+//   ATELIER_MACOS_IDENTITY      the codesign identity, e.g. "Developer ID Application: …"
+//   ATELIER_MACOS_KEYCHAIN_PROFILE  the notarytool profile name
+//   ATELIER_MACOS_TEAM_ID       optional, for the notarytool submission
+function macosSigning(env=process.env){
+  return {
+    identity:env. ATELIER_MACOS_IDENTITY||null,
+    profile:env.ATELIER_MACOS_KEYCHAIN_PROFILE||null,
+    team:env. ATELIER_MACOS_TEAM_ID||null
+  }
+}
+
+async function macos({ tree,version,work,out,arch}){
   const zip=join(out,slug+'-'+version+'-mac-'+arch+'.zip')
   // zip adds to an archive that already exists, so a rebuild would carry the
   // previous bundle as well.
+  const signing=macosSigning()
+  const bundle=join(work,'signed', basename(tree))
+  if(signing.identity){
+    if(process.platform!=='darwin')
+      throw Error('macOS signing needs a Mac; ATELIER_MACOS_IDENTITY is set')
+    mkdirSync(dirname(bundle),{recursive:true})
+    cpSync(tree,bundle,{recursive:true})
+    // --options runtime is what a notarised app needs, and --timestamp keeps
+    // the signature valid after the certificate expires.
+    execFileSync('codesign',['--deep','--force','--options','runtime','--timestamp',
+      '--sign',signing.identity,bundle],{stdio:'inherit'})
+  }
+  const source=signing.identity?bundle:tree
   rmSync(zip,{force:true})
-  execFileSync('zip',['-q','-r',zip,basename(tree)],{cwd:dirname(tree)})
+  execFileSync('zip',['-q','-r','--symlinks','--times',zip,basename(source)],{cwd:dirname(source)})
+
+  // Notarise the ZIP Squirrel.Mac will download, then staple the ticket onto
+  // the bundle so an updated app can be verified offline.
+  if(signing.profile&&process.platform==='darwin'){
+    const submit=['notarytool','submit',zip,'--keychain-profile',signing.profile,'--wait']
+    if(signing.team)submit.push('--team-id', signing.team)
+    execFileSync('xcrun',submit,{stdio:'inherit'})
+    const staple=join(work,'stapled')
+    mkdirSync(staple,{recursive:true})
+    execFileSync('unzip',['-q',zip,'-d',staple])
+    execFileSync('xcrun',['stapler','staple',join(staple,basename(source))],{stdio:'inherit'})
+    execFileSync('xcrun',['stapler','validate',join(staple,basename(source))],{stdio:'inherit'})
+    rmSync(zip,{force:true})
+    execFileSync('zip',['-q','-r','--symlinks','--times',zip,basename(source)],{cwd:staple})
+  }
   const rows=[await publish(out,basename(zip),'mac')]
   const entry={
     url:feed+'/mac/'+basename(zip),
