@@ -3,6 +3,7 @@
 The caller owns acquisition, input validation, staging and publication. These
 readers handle binary and JSON data only. Never execute a file from the pack.
 """
+
 import gzip
 import hashlib
 import json
@@ -15,7 +16,9 @@ from runpy import run_path
 import numpy as np
 
 # Isolated Python excludes local modules. Load only the bundled helper.
-projection_product = run_path(str(Path(__file__).resolve().parents[1] / "character-tools" / "projection.py"))["projection_product"]
+projection_product = run_path(
+    str(Path(__file__).resolve().parents[1] / "character-tools" / "projection.py")
+)["projection_product"]
 
 
 def require(condition):
@@ -35,7 +38,7 @@ def packed(data, level):
     # The installed archives record the Darwin OS code, even when we produce
     # the same byte stream on another host. Keep the header deterministic.
     data = gzip.compress(data, compresslevel=level, mtime=0)
-    return data[:9] + b'\x13' + data[10:]
+    return data[:9] + b"\x13" + data[10:]
 
 
 class Cursor:
@@ -50,10 +53,12 @@ class Cursor:
         pos = self.offset
         self.offset += n
         require(0 <= n and self.offset <= len(self.data))
-        return self.data[pos:self.offset]
+        return self.data[pos : self.offset]
 
     def number(self, size=4):
-        return int.from_bytes(self.take(size), "little" if self.endian == "<" else "big")
+        return int.from_bytes(
+            self.take(size), "little" if self.endian == "<" else "big"
+        )
 
     def text(self):
         return self.take(self.number()).tobytes().decode("utf8")
@@ -61,7 +66,9 @@ class Cursor:
     def vector(self, dtype, count=None):
         size = self.number() if count is None else count
         kind = np.dtype(self.endian + dtype)
-        return np.frombuffer(self.take(kind.itemsize * size), kind).astype(dtype, copy=False)
+        return np.frombuffer(self.take(kind.itemsize * size), kind).astype(
+            dtype, copy=False
+        )
 
     def end(self):
         require(self.offset == len(self.data))
@@ -74,7 +81,10 @@ def skin_map(data):
     require((joint_count, vertex_count) == (342, 54412))
     vertices, joints = src.vector("u4"), src.vector("u4")
     rest = src.vector("f4")
-    require(vertices.size == joints.size == rest.size and np.all(vertices[1:] >= vertices[:-1]))
+    require(
+        vertices.size == joints.size == rest.size
+        and np.all(vertices[1:] >= vertices[:-1])
+    )
 
     def matrix():
         cols, rows = src.number(8), src.number(8)
@@ -101,7 +111,13 @@ def skin_map(data):
     start = np.zeros(vertex_count + 1, dtype="<u4")
     np.cumsum(np.bincount(vertices, minlength=vertex_count), out=start[1:])
     header = b"SKN1" + u32(vertex_count, joint_count, len(rest))
-    return packed(header + start.tobytes() + joints.astype("<u2").tobytes() + coefficients.tobytes(), 6)
+    return packed(
+        header
+        + start.tobytes()
+        + joints.astype("<u2").tobytes()
+        + coefficients.tobytes(),
+        6,
+    )
 
 
 def expression(data):
@@ -157,7 +173,7 @@ def dna(data):
         name, revision, start, size = struct.unpack(">4sIII", cursor.take(16))
         if name in (b"geom", b"desc", b"defn", b"bhvr"):
             require(revision == 0x10001 and start + size <= len(data))
-            layers[name] = Cursor(cursor.data[start:start + size], ">")
+            layers[name] = Cursor(cursor.data[start : start + size], ">")
     return layers
 
 
@@ -190,7 +206,7 @@ def body_info(data):
     inputs, outputs = behavior.vector("u2"), behavior.vector("u2")
     values = behavior.vector("f4").reshape(len(outputs), len(inputs))
     for i, channel in enumerate(inputs):
-        rows = np.flatnonzero(np.abs(values[:lengths[0], i]) > 1e-20)
+        rows = np.flatnonzero(np.abs(values[: lengths[0], i]) > 1e-20)
         influences[channel].update(int(axis) // 9 for axis in outputs[rows])
     return model, controls, influences
 
@@ -205,14 +221,24 @@ def region_map(body, landmarks):
         valid = {"local_joint_" + s for s in (part, joint)}
         skel_ids = [i for i, key in enumerate(names) if key in valid]
         joint_ids = sorted(set().union(*(influences[i] for i in skel_ids)))
-        table[part] = {"offset": len(vertices), "count": len(entries), "shape": shape_ids,
-                       "skeleton": skel_ids, "joints": joint_ids, "landmark": landmarks.get(part, {}).get("vID", -1)}
+        table[part] = {
+            "offset": len(vertices),
+            "count": len(entries),
+            "shape": shape_ids,
+            "skeleton": skel_ids,
+            "joints": joint_ids,
+            "landmark": landmarks.get(part, {}).get("vID", -1),
+        }
         for vertex, weight in entries:
             vertices.append(vertex)
             weights.append(weight)
     header = json_line(table).encode()
-    result = b"MIX1" + u32(len(header), len(vertices)) + header + bytes(-len(header) % 4)
-    result += np.asarray(weights, "<f4").tobytes() + np.asarray(vertices, "<u2").tobytes()
+    result = (
+        b"MIX1" + u32(len(header), len(vertices)) + header + bytes(-len(header) % 4)
+    )
+    result += (
+        np.asarray(weights, "<f4").tobytes() + np.asarray(vertices, "<u2").tobytes()
+    )
     return packed(result, 6)
 
 
@@ -240,7 +266,10 @@ def frozen_rows(name, rows):
 
 def face_points(items, kind):
     for key, item in items.items():
-        if item["type"] == kind and item.get("mesh", "head_lod0_mesh") == "head_lod0_mesh":
+        if (
+            item["type"] == kind
+            and item.get("mesh", "head_lod0_mesh") == "head_lod0_mesh"
+        ):
             yield key, item
 
 
@@ -251,16 +280,33 @@ def presets(model, masks, landmarks, config, planes):
     body_points, tracking = [], []
     for i, point in enumerate(model["keypoints"], 1):
         label = point["name"]
-        body_points.append({"name": f"P{i}", "label": label, "index": point["index"],
-                            "region": "head" if label.startswith("head") else "body"})
+        body_points.append(
+            {
+                "name": f"P{i}",
+                "label": label,
+                "index": point["index"],
+                "region": "head" if label.startswith("head") else "body",
+            }
+        )
     for name, record in face_points(landmarks, "landmark"):
         words = name.removeprefix("pt_").replace("browmiddle", "brow_middle").split("_")
         words[-1] = {"l": "left", "r": "right"}.get(words[-1], words[-1])
-        tracking.append({"name": name, "label": " ".join(words).capitalize(), "index": record["vID"]})
+        tracking.append(
+            {
+                "name": name,
+                "label": " ".join(words).capitalize(),
+                "index": record["vID"],
+            }
+        )
 
     group_map, sequences = {}, {}
     pipelines = config["pipelines"]["pipelines"]["pipelines"]
-    variants = {"combined": "combined", "body": "body_only", "head_body": "head_body", "head": "head_only"}
+    variants = {
+        "combined": "combined",
+        "body": "body_only",
+        "head_body": "head_body",
+        "head": "head_only",
+    }
     for name, source_id in variants.items():
         active = []
         for task in pipelines[source_id]:
@@ -269,28 +315,42 @@ def presets(model, masks, landmarks, config, planes):
             masks = task.get("maskNames", [])
             kind = task["kind"]
             require(len(masks) <= 1 and not task.get("initialControls"))
-            entry = {"name": task["name"], "kind": kind, "slot": task["targetSlot"],
-                     "mask": planes.index(masks[0]) if masks else -1}
+            entry = {
+                "name": task["name"],
+                "kind": kind,
+                "slot": task["targetSlot"],
+                "mask": planes.index(masks[0]) if masks else -1,
+            }
             if kind == 0:
                 control_sets = task["controlGroups"]
                 group = "+".join(control_sets) if control_sets else None
                 if group and group not in group_map:
-                    values = (i for s in control_sets for i in config["controlGroups"][s])
+                    values = (
+                        i for s in control_sets for i in config["controlGroups"][s]
+                    )
                     group_map[group] = sorted({n for n in values if 0 <= n < 580})
                 entry["active"] = group
                 entry["lockScale"] = bool(task.get("lockScale"))
             if kind in (0, 1, 4):
                 entry["settings"] = task["config"]
             elif kind == 3:
-                for field in ("seamLaplacian", "seamIterations", "seamRings", "seamLockSide"):
+                for field in (
+                    "seamLaplacian",
+                    "seamIterations",
+                    "seamRings",
+                    "seamLockSide",
+                ):
                     entry[field] = task[field]
             active.append(entry)
         sequences[name] = active
-    return (f"export const faceVertexCount={head_size}\n"
-            + frozen_rows("customKeypoints", body_points) + frozen_rows("customFaceLandmarks", tracking)
-            + f"export const maskNames={json_line(planes)}\n"
-            + f"export const controlGroups={json_line(group_map)}\n"
-            + f"export const pipelines={json_line(sequences)}\n").encode()
+    return (
+        f"export const faceVertexCount={head_size}\n"
+        + frozen_rows("customKeypoints", body_points)
+        + frozen_rows("customFaceLandmarks", tracking)
+        + f"export const maskNames={json_line(planes)}\n"
+        + f"export const controlGroups={json_line(group_map)}\n"
+        + f"export const pipelines={json_line(sequences)}\n"
+    ).encode()
 
 
 def neighbors(face):
@@ -348,7 +408,9 @@ def curves(face, landmarks):
     for name, spec in face_points(landmarks, "curve"):
         if name.startswith("crv_"):
             points = order_curve(spec["vIDs"], graph)
-            paths.append({"name": name, "indices": points, "loop": points[0] == points[-1]})
+            paths.append(
+                {"name": name, "indices": points, "loop": points[0] == points[-1]}
+            )
     header = "// Generated by scripts/conform/custom/curves.py from the local licensed face mesh.\n"
     return (header + frozen_rows("customFaceCurves", paths)).encode()
 
@@ -372,7 +434,7 @@ def pose_mapping(asset, face):
     header.text()
     header.number()
     count = header.number()
-    names = Cursor(asset[header.number():])
+    names = Cursor(asset[header.number() :])
     labels = []
     for _ in range(count):
         labels.append(names.text().removesuffix("\0"))
@@ -395,26 +457,35 @@ def pose_mapping(asset, face):
             size, flags = struct.unpack_from("<IB", asset, offset)
             require(flags == 0 and offset + 5 + size <= len(asset))
             offset += 5
-            item = Cursor(asset[offset:offset + size])
+            item = Cursor(asset[offset : offset + size])
             if element:
-                require(item.number() * (8 if element == "NameProperty" else 4) == size - 4)
+                require(
+                    item.number() * (8 if element == "NameProperty" else 4) == size - 4
+                )
             yield item.take(size - item.offset)
             offset += size
 
-    poses, = fields("PoseFNames", "ArrayProperty", "NameProperty")
-    names = [decode(poses[i:i + 8]) for i in range(0, len(poses), 8)]
-    columns = {decode(field).casefold(): i for i, field in enumerate(fields("CurveName", "NameProperty"))}
+    (poses,) = fields("PoseFNames", "ArrayProperty", "NameProperty")
+    names = [decode(poses[i : i + 8]) for i in range(0, len(poses), 8)]
+    columns = {
+        decode(field).casefold(): i
+        for i, field in enumerate(fields("CurveName", "NameProperty"))
+    }
     require(len(names) == 66 and len(columns) == 1172)
     controls = raw_controls(dna(face)[b"defn"])
     keys = [n.rsplit(".", 1)[-1] for n in controls[:251]]
     indices = [columns["ctrl_expressions_" + key.casefold()] for key in keys]
 
     result = []
-    for name, values in zip(names, fields("CurveData", "ArrayProperty", "FloatProperty"), strict=True):
+    for name, values in zip(
+        names, fields("CurveData", "ArrayProperty", "FloatProperty"), strict=True
+    ):
         if name == "Default" or name.startswith("Pose_"):
             continue
         changes = np.frombuffer(values, "<f4")[indices]
-        channels = {key: float(value) for key, value in zip(keys, changes, strict=True) if value}
+        channels = {
+            key: float(value) for key, value in zip(keys, changes, strict=True) if value
+        }
         result.append({"name": name[:1].lower() + name[1:], "channels": channels})
     require(len(result) == 51)
     return (json.dumps(result, indent=2) + "\n").encode()
@@ -445,11 +516,16 @@ def convert(inputs, outputs):
     names, planes = mask_planes(binary("pipeline_presets.masks.bin"))
     save("Runtime/epic/custom-masks.bin", planes)
     tracking = config("face_landmarks")
-    table = presets(body[0], config("bodies_mask"), tracking, config("pipeline_presets"), names)
+    table = presets(
+        body[0], config("bodies_mask"), tracking, config("pipeline_presets"), names
+    )
     save("Tables/conform/custom/presets.js", table)
     face = binary("SKM_Face.dna")
     save("Tables/conform/custom/curves.js", curves(face, tracking))
-    save("Tables/rig/mapping.json", pose_mapping(binary("PA_MetaHuman_ARKit_Mapping.uasset"), face))
+    save(
+        "Tables/rig/mapping.json",
+        pose_mapping(binary("PA_MetaHuman_ARKit_Mapping.uasset"), face),
+    )
 
 
 if __name__ == "__main__":

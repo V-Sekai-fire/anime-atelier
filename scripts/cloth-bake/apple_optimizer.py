@@ -1,4 +1,5 @@
 """Run the learned update on Metal with the tailored solver's native contacts."""
+
 import os
 from pathlib import Path
 import sys
@@ -13,17 +14,20 @@ class AppleOptimizer:
     The next input must use the motion *after* CPU collision projection.
     Passing MLX's unprojected update back as history breaks cuff contacts.
     """
+
     def __init__(self, sim):
         # Append the existing, pinned NeDO-Metal installation. Keep SciPy,
         # NumPy and the native bridge from the ordinary tailored environment.
-        metal = Path(os.environ['NEDO_PATH']).parent / 'metal'
-        abi = f'python{sys.version_info.major}.{sys.version_info.minor}'
-        sys.path.extend([str(metal / 'src'), str(metal / '.venv' / 'lib' / abi / 'site-packages')])
+        metal = Path(os.environ["NEDO_PATH"]).parent / "metal"
+        abi = f"python{sys.version_info.major}.{sys.version_info.minor}"
+        sys.path.extend(
+            [str(metal / "src"), str(metal / ".venv" / "lib" / abi / "site-packages")]
+        )
         import mlx.core as mx
         from nedo_metal.network import graph_neighbors, load_optimizer
 
         if not mx.metal.is_available():
-            raise RuntimeError('Metal is unavailable for the NeDO optimizer')
+            raise RuntimeError("Metal is unavailable for the NeDO optimizer")
         mx.set_default_device(mx.gpu)
         self.mx = mx
         self.native = sim._native
@@ -40,6 +44,7 @@ class AppleOptimizer:
             # Preserve the native optimizer's minimum displacement scale.
             bounded = mx.maximum(scale, MIN_LOG_SCALE)
             return update * mx.exp(bounded - scale), raw, bounded
+
         self.predict = predict
 
     def __getattr__(self, key):
