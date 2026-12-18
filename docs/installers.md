@@ -1,5 +1,3 @@
-<!-- SPDX-FileCopyrightText: 2026 chibifire -->
-<!-- SPDX-License-Identifier: MIT -->
 # Installers
 
 Anime Atelier ships as one file per platform. Each one puts the application under the user's own account, needs no administrator rights and replaces itself in place.
@@ -37,47 +35,11 @@ The application checks the feed once shortly after the window opens and then hou
 
 | Platform | Feed | Client reads |
 | --- | --- | --- |
-| Windows | `https://atelier-updates.fly.dev/windows/` | `RELEASES`, then the release `.nupkg` |
-| macOS | `https://atelier-updates.fly.dev/mac/` | the JSON beside the update `.zip` |
-| Linux | `https://atelier-updates.fly.dev/linux/` | the `.deb` or the AppImage |
+| Windows | `https://atelier.chibifire.com/updates/windows/` | `RELEASES`, then the release `.nupkg` |
+| macOS | `https://atelier.chibifire.com/updates/mac/` | the JSON beside the update `.zip` |
+| Linux | `https://atelier.chibifire.com/updates/linux/` | the `.deb` or the AppImage |
 
-`atelier-<version>- updates.json` lists every release file with its URL, SHA-256 and size. Upload that set to the origin above; the Windows and macOS clients read from the same place.
-
-## Hosting the Feed
-
-The feed is a small Fly app in ` deploy/updates/`. The smallest instance Fly runs — one shared vCPU with 256 MB — serves it, and the machine stops when idle.
-
-```sh
-node scripts/package-squirrel.mjs --platform all
-flyctl deploy --config fly.updates.toml
-```
-
-The server answers range requests, which Squirrel. Mac needs to resume an interrupted download, and it names `RELEASES` and the package types the clients expect. The feed moves to `atelier.chibifire.com/updates` when that name has a record; `ATELIER_FEED` overrides the origin for a test channel.
-
-## Signing
-
-Windows and macOS sign with the project's own certificates. Without them the
-packages still install and update; Windows prompts on first run and macOS
-quarantines the first launch.
-
-| Variable | Meaning |
-| --- | --- |
-| ` ATELIER_WINDOWS_PFX` | The .pfx or .p12 Squirrel hands to ` signtool` |
-| `ATELIER_WINDOWS_PASSWORD` | Its password |
-| ` ATELIER_WINDOWS_TIMESTAMP` | The RFC 3161 authority; DigiCert by default |
-| `ATELIER_WINDOWS_ALGORITHM` | `sha256` by default |
-| ` ATELIER_MACOS_IDENTITY` | The ` codesign` identity, for example ` Developer ID Application: …` |
-| `ATELIER_MACOS_KEYCHAIN_PROFILE` | The `notarytool` profile |
-| `ATELIER_MACOS_TEAM_ID` | Optional, for the submission |
-
-The Windows signature carries a timestamp, so it stays valid after the
-certificate expires. The macOS bundle is signed with the hardened runtime and a
-secure timestamp, notarised, and stapled, so an updated application can be
-verified without contacting Apple. The feed's ` sha256` and ` size` describe
-the notarised ZIP, because the packer hashes it after stapling.
-
-macOS signing and notarisation run on macOS; a build elsewhere leaves the
-bundle unsigned and says so when the identity is set.
+`atelier-<version>-updates.json` lists every release file with its URL, SHA-256 and size. Upload that set to the origin above; the Windows and macOS clients read from the same place.
 
 ## Building
 

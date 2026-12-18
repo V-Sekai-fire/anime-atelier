@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 // SPDX-FileCopyrightText: 2026 chibifire
+=======
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
 // SPDX-License-Identifier: MIT
 // The installers, in the shape Discord ships: one file per platform that puts
 // the application under the user's own profile and replaces it in place.
@@ -17,7 +20,11 @@
 // Linux has no maintained Squirrel updater. The AppImage stays the single file
 // and a .deb is built beside it, installed under /usr/lib/atelier.
 import {execFileSync} from 'node:child_process'
+<<<<<<< HEAD
 import {chmodSync,cpSync,existsSync,lstatSync,mkdirSync,readdirSync,renameSync,rmSync,statSync,writeFileSync,readFileSync,symlinkSync} from 'node:fs'
+=======
+import {chmodSync,cpSync,lstatSync,mkdirSync,readdirSync,renameSync,rmSync,statSync,writeFileSync,readFileSync,symlinkSync} from 'node:fs'
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
 import {basename,dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {strToU8,zipSync} from 'fflate'
@@ -106,6 +113,7 @@ export function nupkgBuffer({tree,version}){
   return zipSync(entries,{level:6,memoize:true})
 }
 
+<<<<<<< HEAD
 // The Authenticode parameters for Squirrel's signtool. A build with no
 // certificate produces an unsigned package, which installs and updates the
 // same way; Windows only prompts on first run.
@@ -126,14 +134,20 @@ export function signingParameters(env=process.env){
   return ['/a',`/fd ${algorithm}`,`/tr ${stamp}`,`/td ${algorithm}`,`/f ${pfx}`,`/p ${password}`].join(' ')
 }
 
+=======
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
 // Windows: the runtime becomes a NuGet package, and Squirrel turns that into
 // the bootstrapper, the release packages and the RELEASES file.
 async function windows({tree,version,work,out,arch}){
   const vendor=await toolchain(work)
+<<<<<<< HEAD
   // The icon is a build input rather than a committed file, like the images
   // the web build emits. Generating it keeps the source audit honest.
   const icon=join(root,'public',slug+'.ico')
   if(!existsSync(icon))buildIcon()
+=======
+  const icon=join(root,'public',slug+'.ico')
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
   const exe=join(tree,slug+'.exe')
   // Squirrel launches the executable by name, so the runtime has to be named
   // for the product before the package is built.
@@ -163,12 +177,15 @@ async function windows({tree,version,work,out,arch}){
   const cli=process.platform==='win32'?join(vendor,'Squirrel.exe'):join(vendor,'Squirrel-Mono.exe')
   const args=['--releasify',nupkg,'--releaseDir',release,'--setupIcon',icon,'--no-msi',
               '--baseUrl',feed+'/windows']
+<<<<<<< HEAD
   // Squirrel hands these to signtool unchanged and signs the bootstrapper and
   // the executables in the package. Without a certificate the update still
   // works; Windows only warns on first run. The timestamp is what keeps the
   // signature valid after the certificate expires.
   const signing=signingParameters()
   if(signing)args.push('--signWithParams',signing)
+=======
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
   // The CLI is a .NET program: it runs as itself on Windows and under Mono
   // everywhere else, which is how the same script builds on any runner.
   execFileSync(process.platform==='win32'?cli:'mono',[...(process.platform==='win32'?[]:[cli]),...args],
@@ -194,6 +211,7 @@ async function windows({tree,version,work,out,arch}){
 // macOS: Squirrel.Mac installs a ZIP holding the .app and reads a feed that
 // says where the ZIP is. Electron carries the framework, so the app only has
 // to be zipped with its executable bits intact and described.
+<<<<<<< HEAD
 // The macOS signing and notarisation. Apple's tools run on macOS, so a build
 // elsewhere leaves the bundle unsigned and says so rather than failing.
 //
@@ -242,6 +260,14 @@ async function macos({ tree,version,work,out,arch}){
     rmSync(zip,{force:true})
     execFileSync('zip',['-q','-r','--symlinks','--times',zip,basename(source)],{cwd:staple})
   }
+=======
+async function macos({tree,version,work,out,arch}){
+  const zip=join(out,slug+'-'+version+'-mac-'+arch+'.zip')
+  // zip adds to an archive that already exists, so a rebuild would carry the
+  // previous bundle as well.
+  rmSync(zip,{force:true})
+  execFileSync('zip',['-q','-r',zip,basename(tree)],{cwd:dirname(tree)})
+>>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
   const rows=[await publish(out,basename(zip),'mac')]
   const entry={
     url:feed+'/mac/'+basename(zip),
