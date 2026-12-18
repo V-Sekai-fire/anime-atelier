@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Data-only conversion of the pinned character rig into Anime Atelier's wire formats.
 
 The caller owns acquisition, input validation, staging and publication. These

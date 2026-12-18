@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {homedir} from 'node:os'
 import {dirname,join,relative,resolve,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'

@@ -13,7 +13,7 @@ export function webAssets(downloads=true){
       if(downloads)await buildCli(asset=>this.emitFile(asset),process.env.ANIME_ATELIER_EDITOR_ORIGIN)
       const root=await realpath('public')
       const manifest=await readFile(new URL('./web-assets.txt',import.meta.url),'utf8')
-      for(const fileName of manifest.trim().split(/\r?\n/)){
+      for(const fileName of manifest.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'))){
         const file=resolve(root,fileName)
         if(fileName.startsWith('.')||relative(root,file).split(sep).join('/')!==fileName||await realpath(file)!==file)throw Error('Unexpected web asset '+fileName)
         this.emitFile({type:'asset',fileName,source:await readFile(file)})

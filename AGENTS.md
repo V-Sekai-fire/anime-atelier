@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Working on Anime Atelier
 
 Read the [Anime Atelier clothing skill](skills/atelier-clothing/SKILL.md) before assigning, creating, fitting, matching, reviewing or packaging Clothing Library garments, shoes or accessories. Makers, reviewers and the lead all apply its visual acceptance criteria.

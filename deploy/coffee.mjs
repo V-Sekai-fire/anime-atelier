@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Anime Atelier uses the NixieFX metadata convention on the shared account.
 // Only the web server holds Stripe credentials and creates Checkout Sessions.
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto'

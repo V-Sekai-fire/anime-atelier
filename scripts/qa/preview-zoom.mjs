@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against npm run dev or set ANIME_ATELIER_URL to a preview server.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

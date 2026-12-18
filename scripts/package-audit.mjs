@@ -42,7 +42,7 @@ for(const item of targets){
   if(!dependencies.has(item.bytes))dependencies.set(item.bytes,new Set())
   dependencies.get(item.bytes).add(digest)
 }
-const publicFiles=new Set(regular('services/web-assets.txt').toString().trim().split(/\r?\n/))
+const publicFiles=new Set(regular('services/web-assets.txt').toString().split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')))
 const stale=new Set(entries.flatMap(([key])=>{
   if(key.startsWith('Runtime/'))return ['public/'+key.slice(8)]
   if(key.startsWith('Tables/')&&key.endsWith('.json'))return ['src/'+key.slice(7)]

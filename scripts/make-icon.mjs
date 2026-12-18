@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-// SPDX-FileCopyrightText: 2026 chibifire
-=======
->>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
 // SPDX-License-Identifier: MIT
 // The Windows icon, built from the product mark rather than kept as a binary.
 //
@@ -20,10 +16,6 @@ const sizes=[16,24,32,48,64,128,256]
 const source=join(root,'public','atelier.png')
 const target=join(root,'public','atelier.ico')
 
-<<<<<<< HEAD
-export function buildIcon(){
-=======
->>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)
 const work=join(root,'tmp','icon')
 rmSync(work,{recursive:true,force:true})
 mkdirSync(work,{recursive:true})
@@ -60,13 +52,4 @@ entries.forEach((image,index)=>{
 })
 writeFileSync(target,Buffer.concat([header,...entries]))
 rmSync(work,{recursive:true,force:true})
-<<<<<<< HEAD
-return target
-}
-
-if(process.argv[1]&&process.argv[1].endsWith(' make-icon.mjs'.replace(' ',''))){
-  console.log(buildIcon()+' ('+readFileSync(join(root,'public',slug+'.ico')).length+' bytes)')
-}
-=======
 console.log(target+' ('+readFileSync(target).length+' bytes)')
->>>>>>> 8d1af6f (Ship the installers: Squirrel on Windows and macOS, a .deb on Linux)

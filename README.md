@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 <h1 align="center">Anime Atelier</h1>
 
 <p align="center">Shape, dress and animate 3D characters in your browser.</p>
@@ -16,7 +18,7 @@
 
 [![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://anime-atelier.chibifire.com/donate)
 
-[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Installers](docs/installers.md) · [Toolchains](docs/toolchains.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
 
 </div>
 
