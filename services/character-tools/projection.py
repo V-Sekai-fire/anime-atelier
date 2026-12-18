@@ -1,4 +1,5 @@
 """Shared deterministic projection for the rig and DNA converters."""
+
 import numpy as np
 
 

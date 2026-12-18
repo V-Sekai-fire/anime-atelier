@@ -12,7 +12,14 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(os.environ.get("HUMANOIT_EPIC_ROOT", Path.home() / "Humanoit/PrivateAssets/Epic")) / "Addons/body"
+OUT = (
+    Path(
+        os.environ.get(
+            "HUMANOIT_EPIC_ROOT", Path.home() / "Humanoit/PrivateAssets/Epic"
+        )
+    )
+    / "Addons/body"
+)
 SRC = (
     Path(
         os.environ.get(
