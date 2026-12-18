@@ -27,10 +27,19 @@ test('Hair setup uses only the private environment and supported OS and CPU comb
   if(hairPythonSupported())assert.ok(hairPythonDownloadBytes()>300e6)
 })
 
-test('Windows selects the CUDA wheel only for supported NVIDIA drivers and default GPUs',()=>{
-  for(const output of ['572.61, 7.5','591.44, 12.0\r\n591.44, 8.6\r\n'])assert.ok(supportsHairCuda(output))
-  for(const output of ['','N/A','572.60, 8.6','591.44, 6.1','591.44, 6.1\n591.44, 8.9','591.44, N/A'])
-    assert.equal(supportsHairCuda(output),false)
+test('CUDA is selected only for supported drivers and GPUs, per platform numbering',()=>{
+  // Windows floor 572.61 (CUDA 12.8 Update 1), Turing and later (cap 7.5).
+  for(const o of ['572.61, 7.5','591.44, 12.0\r\n591.44, 8.6\r\n'])assert.ok(supportsHairCuda(o,'win32'))
+  for(const o of ['','N/A','572.60, 8.6','591.44, 6.1','591.44, 6.1\n591.44, 8.9','591.44, N/A'])
+    assert.equal(supportsHairCuda(o,'win32'),false)
+  // Linux has a lower floor (570.124) and reports three-part versions whose
+  // minor is not fixed width, so 570.86 is older than 570.124.
+  for(const o of ['570.124, 7.5','620.85.02, 8.9'])assert.ok(supportsHairCuda(o,'linux'))
+  for(const o of ['570.123, 8.6','570.86.15, 8.9','535.230.02, 8.9','570.124, 6.1'])
+    assert.equal(supportsHairCuda(o,'linux'),false)
+  // One driver can clear the Linux floor yet fall short of the Windows one.
+  assert.ok(supportsHairCuda('571.00, 8.6','linux'))
+  assert.equal(supportsHairCuda('571.00, 8.6','win32'),false)
 })
 
 test('hair environments pin pixi manifests and conda+PyPI locks with wheels only',async()=>{

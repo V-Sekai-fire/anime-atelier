@@ -59,11 +59,28 @@ export function hairPythonDownloadBytes(){
   return targets[process.platform+'-'+process.arch]?.download??0
 }
 
-// Use the default adapter only. CUDA 12.8 Update 1 requires driver 572.61
-// on Windows. The packaged PyTorch CUDA build supports Turing and later.
-export function supportsHairCuda(output){
-  const [driver,cap]=output.trim().split(/\r?\n/)[0].split(',').map(Number)
-  return driver>=572.61&&cap>=7.5
+// Compare dotted driver versions component by component. A plain Number()
+// cannot: Linux reports three parts (620.85.02 parses to NaN) and its minor
+// is not fixed width (570.124 is newer than 570.86, but 570.124 < 570.86 as
+// floats).
+function driverAtLeast(driver,floor){
+  const d=driver.trim().split('.').map(Number),f=floor.split('.').map(Number)
+  for(let i=0;i<Math.max(d.length,f.length);i++){
+    const a=d[i]??0,b=f[i]??0
+    if(Number.isNaN(a))return false
+    if(a!==b)return a>b
+  }
+  return true
+}
+// Use the default adapter only. The packaged PyTorch build targets CUDA 12.8
+// Update 1 (Turing and later), which needs driver 572.61 on Windows and
+// 570.124 on Linux; the two product lines are numbered separately.
+const cudaDriverFloor={win32:'572.61',linux:'570.124'}
+export function supportsHairCuda(output,platform=process.platform){
+  const first=output.trim().split(/\r?\n/)[0]??''
+  const [driver,cap]=first.split(',').map(field=>field.trim())
+  const floor=cudaDriverFloor[platform]
+  return Boolean(floor)&&driverAtLeast(driver,floor)&&parseFloat(cap)>=7.5
 }
 
 async function cudaAvailable(system){
@@ -72,7 +89,7 @@ async function cudaAvailable(system){
     const {stdout}=await execute(smi,[
       '--query-gpu=driver_version,compute_cap','--format=csv,noheader,nounits',
     ],{timeout:5000,windowsHide:true})
-    return supportsHairCuda(stdout)
+    return supportsHairCuda(stdout,process.platform)
   }catch{return false}
 }
 
