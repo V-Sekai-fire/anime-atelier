@@ -34,6 +34,8 @@
     "test:workspace": "node scripts/qa/workspace.mjs",
     "setup:cloth": "sh scripts/cloth-bake/setup.sh",
     "package:app": "node scripts/package-app.mjs",
+    "package:installers": "node scripts/package-squirrel.mjs --platform all",
+    "icons": "node scripts/make-icon.mjs",
     "docs:check": "node scripts/docs-check.mjs",
     "docs:fix": "node scripts/docs-check.mjs --fix"
   },
