@@ -4,23 +4,23 @@
 
 Use the [private reporting process](SECURITY.md) for security issues.
 
-## Reproduce the problem
+## Reproduce the Problem
 
 Include the steps, expected result, actual result, browser and operating system. Say whether you used localhost or a hosted editor, and which Companion packages the issue needs. Use a minimal example you can share. Remove personal paths, keys, pairing codes and private character data from logs and screenshots.
 
-## Submit a change
+## Submit a Change
 
 1. Follow the [local setup](README.md#run-locally). Keep the change focused and add a regression test for a bug fix where practical.
 2. Run `npm run test:public` for the checks that work without character packages. Tests that need optional files can skip. Run `npm test` with the local packs for the full suite. For a focused check, run a single file such as `node --test tests/app/licenses.test.mjs`.
 3. Describe what changed, how you tested it and any checks you couldn't run. For visible changes, include a screenshot if you have permission to share everything in it.
 
-## Run and test the editor
+## Run and Test the Editor
 
 - `npm run dev` starts the browser editor. The separate `npm run dev:backend` profile gives the editor direct access to local packages and provider settings. Keep it on loopback.
 - With the development server running, use `node scripts/qa/settings.mjs` to check Settings with mock credentials or `node scripts/qa/cloth-cache.mjs` to exercise Dynamic previews in an isolated Chrome profile.
 - `npm run build` writes to `dist/`. To host the editor with Companion, set `HUMANOIT_EDITOR_ORIGIN` to the exact HTTPS origin, run `npm run build:web` and serve only `output/web/`. See [build and verification](docs/companion.md#build-and-verify) and the [release checklist](docs/packages.md#release-review). [Railway publishing](docs/companion.md#railway-releases) is a separate maintainer task.
 
-## Code and assets
+## Code and Assets
 
 By submitting original code or documentation, you agree to license your contribution under the [MIT License](LICENSE). You keep your copyright. Submit only work you have the right to contribute.
 

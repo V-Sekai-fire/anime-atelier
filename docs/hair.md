@@ -1,8 +1,8 @@
-# Edit and reuse a hairstyle
+# Edit and Reuse a Hairstyle
 
 Open **Hair → Hairstyle → Library** and choose a style. **Edit hairstyle** opens the strand controls. If the hair covers the screen while you work, hold <kbd>Alt</kbd> and drag to orbit.
 
-## Match a front and side photo
+## Match a Front and Side Photo
 
 1. In **Edit**, choose **Strands** and open **Photo overlay**. Use **Open photo** to choose a JPEG, PNG or WebP. If two views share a picture, choose **Left half** or **Right half**. Each half remembers its own alignment.
 2. Set the camera first. Choose **Align points**. Click two recognizable points in the photo and the corresponding two points on the model, in the same order. For a front view, try the outside corners of the eyes. Use points far enough apart to make the alignment stable.
@@ -13,7 +13,7 @@ When generating from a portrait, **Use portrait colors** appears during review i
 
 To reuse an existing look, apply a library hairstyle with **Detailed strands** before opening **Generate**. In the new portrait’s review, enable **Use current finish**. This copies global strand thickness, gloss, shading, tip fullness, hairline softness and colors. Combine it with **Use portrait colors** to prefer the new photo’s pigment and root pattern. The new cut keeps its own curves, trim and motion. Hand-painted locks and group selections belong to the original curves.
 
-## Isolate a lock
+## Isolate a Lock
 
 Paint with **Select** to pick the visible hair. Use **Single guide** for one lock or adjust **Radius** and **Brush depth** to include neighbors. Hold <kbd>Shift</kbd> to add to a selection. **Remove** subtracts guides. Name the selection in **Lock groups** and choose **Save group**. **Show selected guides** draws the paths over the character.
 
@@ -29,7 +29,7 @@ The current **Section** and **Lock group** both restrict which guides a brush ca
 
 **Through layers** includes hidden locks under the Sculpt or Part circle. Select the intended group first. Press <kbd>Esc</kbd> before releasing to cancel a gesture. Shape edits stay attached at the roots. The preview moves the guides and the editor fits the followers against the character on release.
 
-## Tune the selected fibers
+## Tune the Selected Fibers
 
 In **Refine locks**, stage the settings and choose **Apply**. Only adjusted fields replace mixed values. Use the × button to discard the pending change. **Clear** removes refinements on those guides.
 
@@ -42,11 +42,11 @@ In **Refine locks**, stage the settings and choose **Apply**. Only adjusted fiel
 
 Use Undo for a single action. After reopening a file, **Reset edits** can remove a category of changes from the selected guides. For example, choose **Shape, Sculpt and Part** to restore their shape while keeping color, trimming and pins. Resetting the whole category removes all those strokes in the selection. A new source solve replaces the guide assignments. Save a copy before solving again.
 
-## Check motion
+## Check Motion
 
 In **Motion**, choose a section and run **Shake test**. If short strands slip across the face, try **Balance pins**. This adds support near the head while leaving the ends free and preserving stronger pins. **Rest** stops the test and turns off wind. Check the shoulders in profile after changing the length or clothing. Changes to shape, cuts and pins can require a new hair bake.
 
-## Save and find a copy
+## Save and Find a Copy
 
 | Destination | How to use it |
 | --- | --- |

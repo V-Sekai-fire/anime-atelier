@@ -2,7 +2,7 @@
 
 The website and [local editor](http://localhost:5848/editor) both require Companion to prepare character files on your computer. Companion also runs cloth simulation and 3D hair generation on your GPU when supported. Projects stay in a browser-selected folder. The static server serves the browser app and installer downloads.
 
-## First use
+## First Use
 
 If Humanoit shows **Allow access to Companion**, select **Request access** and then **Allow** in your browser. This lets the editor check for the app on this computer. You can also choose **Show install options** before granting access.
 
@@ -15,13 +15,13 @@ If you missed the prompt or blocked access in Chrome, click the sliders icon bes
 5. Use **Check this computer** in Companion settings to test each native service with small samples. Ordinary editing does not run those tests. The first test may compile kernels. The companion remembers successful tests for one minute and failed ones for two seconds. If setup is incomplete, follow the dialog and use **Check again**.
 6. With **Remember this connection** enabled, this browser reconnects after refreshes and restarts until you choose **Disconnect** in **Settings → Integrations → Companion**. Disconnect revokes this approval and ends the bundled MCP session. Clearing site data, changing browser profiles or using another editor address requires a new approval. Submitted provider jobs can still finish and incur charges. Press **Ctrl+C** in the terminal to stop Companion for every tab.
 
-### Restart or update
+### Restart or Update
 
 If Companion stops, the editor shows **Start Companion again**. Use either copy button or the restart command printed in the terminal. The command verifies the installed release and starts it without downloading it again. It resumes unfinished tool setup when needed. Leave that terminal open. The editor reconnects automatically with a valid saved approval and never resubmits an interrupted job.
 
 If the requested release is missing, the same command downloads and installs it under `~/Humanoit/Companion/<release>`. It adds no login item. To update a running older version, choose **Show install options**, stop the old process with **Ctrl+C** and run the new command. Approve the connection once if prompted. You can remove unused release folders independently of projects and `~/Humanoit/PrivateAssets`.
 
-### What runs where
+### What Runs Where
 
 | Feature | Execution and requirements |
 | --- | --- |
@@ -35,7 +35,7 @@ If the requested release is missing, the same command downloads and installs it 
 | Nano Banana and Tripo | The companion manages credentials and jobs locally. Generation sends prompts and images to Google or Tripo using the user's account and may cost money. |
 | MCP | The local MCP client launches the bundled stdio process using the copied configuration. The assistant may use an external LLM. Review the client's data policy before sharing editor state. |
 
-### Optional models and solvers
+### Optional Models and Solvers
 
 **Packages** checks installed files. Choose **Set up editor files** and press **Download** once for every missing component. Progress covers the whole set. See the [package guide](packages.md) for the inventory, local installation paths and restrictions.
 
@@ -59,7 +59,7 @@ In the Clothing inspector, check the fit and device on the garment itself. **Met
 
 **AI services** use **Settings → Integrations → Nano Banana** or **Tripo**. The local settings file is `~/Library/Application Support/Humanoit/api-keys.json` on Mac and `%LOCALAPPDATA%\Humanoit\api-keys.json` on Windows. The file stores credentials as plain JSON under the local account. The settings API returns presence flags and permissions. A new key passes from its input field to the companion. It is never included in a project or the MCP instructions. If a paid request loses its response, check the provider before resubmitting.
 
-## Shared architecture
+## Shared Architecture
 
 The [CLI installer](../companion/install.mjs) and optional native launchers start [one Node entry point](../companion/main.mjs). It reuses the editor's local middleware modules on a narrow set of authenticated routes. The [listener](../companion/server.mjs) binds only to `127.0.0.1:5868`. It exposes read-only access to exact catalogued pack files and accepts empty install requests for named packages. It has no general file, command or project endpoint. The site must run on a dedicated, trusted origin.
 
@@ -67,7 +67,7 @@ The [browser client](../src/platform/web/companion.js) waits for explicit use. A
 
 Preview workers use a dedicated [message channel](../src/platform/companion.js) to ask the owning tab for cloth jobs. The tab transfers the progress stream and keeps the grant. An automatic cache miss cannot open an installation dialog. [MCP](browser-and-mcp.md) has a separate one-time code and listener on port 5867, 15867 or 25867. The copied instructions include the installed executable and script paths, editor origin, selected port and guide URI. The agent gets only the editor tools exposed by the chosen session.
 
-## Railway releases
+## Railway Releases
 
 Run the release from a trusted maintainer checkout on your own machine. The ordinary `build:web` and `dev` workflows stay self-contained. They never call Railway.
 
@@ -78,7 +78,7 @@ Run the release from a trusted maintainer checkout on your own machine. The ordi
 
 The ZIP excludes native launchers, model packs, projects and credentials. Node.js and Python tools may add separate downloads. The editor manifest pins the release. A copied command always starts at the editor’s own address and follows at most one HTTPS redirect. The server generates a [five-minute download link](https://docs.railway.com/storage-buckets/uploading-serving) only for that manifest’s ZIP. Do not log or save signed URLs.
 
-### Hosting the prepared editor
+### Hosting the Prepared Editor
 
 For a separately authorized site deployment, use only `output/railway/` as the Docker build context. It contains the Dockerfile, the server with its signer, the public editor files and the manifest. Keep the bucket private. Enable read-only credentials in Railway and reference them in the site service’s runtime variables. Use the bucket’s actual URL style, normally `virtual`.
 
@@ -95,7 +95,7 @@ Keep previous versioned objects while earlier site builds are in use. A rollback
 
 For the official site, see [usage reporting](usage.md) for the persistent volume, dashboard password and launch checks. This configuration belongs to the web service only.
 
-## Build and verify
+## Build and Verify
 
 Run `npm ci`. For a source preview, start `npm run companion` alongside `npm run preview:web` after building the web editor. The default allowed origins are HTTP on localhost or 127.0.0.1 at ports 5848, 5850 and 5872. An extra origin can be specified explicitly with `HUMANOIT_EDITOR_ORIGIN`.
 
@@ -116,6 +116,6 @@ On macOS with the default local editor running and port 5868 free, run `node scr
 
 To repeat the browser test with a trusted extracted native package, set `HUMANOIT_QA_RUNTIME` to its absolute runtime directory. On Mac this is `Humanoit Companion.app/Contents/Resources/runtime`. On Windows it is the extracted `Humanoit Companion` folder. Run `npm run test:web` from the checkout. The test starts both the service process and MCP server with the shipped Node executable while leaving the desktop launcher closed.
 
-### Public release work
+### Public Release Work
 
 The optional native Mac builds use ad hoc signatures. Complete [Developer ID signing and notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) and test on clean Macs before distributing those launchers. The Windows package is a portable developer build. Verify setup, CPU and CUDA execution on Windows and prepare a signed launcher before a general release. Repeat the approval and download tests on the actual HTTPS origin. Complete the [asset and license review](../LICENSES.md) before publishing.

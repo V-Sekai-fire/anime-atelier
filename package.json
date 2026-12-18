@@ -33,7 +33,9 @@
     "test:web": "node scripts/qa/web.mjs",
     "test:workspace": "node scripts/qa/workspace.mjs",
     "setup:cloth": "sh scripts/cloth-bake/setup.sh",
-    "package:app": "node scripts/package-app.mjs"
+    "package:app": "node scripts/package-app.mjs",
+    "docs:check": "node scripts/docs-check.mjs",
+    "docs:fix": "node scripts/docs-check.mjs --fix"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

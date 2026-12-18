@@ -16,13 +16,13 @@
 
 [![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://humanoit.dev/donate)
 
-[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Contribute](CONTRIBUTING.md)
+[Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
 
 </div>
 
 [demo]: https://video.twimg.com/amplify_video/2133211746189922305/vid/avc1/1920x1080/_6E1hlqokYXMovEn.mp4
 
-## Three creative workflows. One browser tab.
+## Three Creative Workflows. One Browser Tab.
 
 Think of the body and face controls in **MetaHuman Creator**, the strand grooming tools in **Ornatrix** and the pattern-based clothing design in **Marvelous Designer**. Humanoit brings these workflows together in one open-source 3D editor.
 
@@ -39,7 +39,7 @@ Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew t
 
 The editor runs in desktop Chrome or Edge. **Humanoit Companion is required**, even for the first character. It prepares the character files on your computer and runs optional tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers). You choose where to save your projects.
 
-## Run locally
+## Run Locally
 
 Use **Node.js 22.12 or newer**. From the repository root, run
 
@@ -56,7 +56,7 @@ Open [localhost:5848/editor](http://localhost:5848/editor). The first setup down
 
 [First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)
 
-## Your first character
+## Your First Character
 
 Start a new **Petite** project. In **Body → Params**, pin **Height** and adjust another measurement. Press <kbd>F</kbd> to frame the body, then hold <kbd>Alt</kbd> and drag to orbit. Each image below opens at full size.
 
@@ -89,7 +89,7 @@ Start a new **Petite** project. In **Body → Params**, pin **Height** and adjus
 
 To see your character move, open **Animation → Library** and play **Idle**. Pause and choose **Keep this frame** to keep editing the pose, or press <kbd>Esc</kbd> to restore the original pose.
 
-## Save and export
+## Save and Export
 
 Save the editable project first. Then choose **Export** in the top bar.
 
@@ -112,7 +112,7 @@ See the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture ma
 - **Host the editor or connect an assistant** using the [browser and MCP guide](docs/browser-and-mcp.md). The [Companion guide](docs/companion.md) covers native tools and hardware support.
 - **Report a bug or send a change** using the [contribution guide](CONTRIBUTING.md). Please [report security issues privately](SECURITY.md).
 
-## License and credits
+## License and Credits
 
 Created and maintained by [Avetis Zakharyan](AUTHORS). Humanoit’s original code, documentation and three Soft Porcelain v1 texture maps use the [MIT License](LICENSE). Keep the copyright and permission notices in copies or substantial portions of the software or maps. A visible credit such as “Based on Humanoit by Avetis Zakharyan” is welcome and optional.
 
