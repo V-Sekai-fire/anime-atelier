@@ -22,10 +22,10 @@ jobs:
           - platform: linux
             arch: x64
             runner: ubuntu-latest
-          # Every platform builds under Nix on Linux. The Windows package needs
-          # no Windows: the icon and the version are a JavaScript edit of the
-          # executable, and Squirrel's release CLI has a Mono build. The macOS
-          # package is the Darwin runtime with its plist patched and zipped.
+          # Every platform builds under Nix on Linux. Each archive is the
+          # downloaded runtime for that platform repacked: the Windows archive
+          # needs no Windows, and the macOS archive is the Darwin runtime with
+          # its plist patched and zipped.
           - platform: win32
             arch: x64
             runner: ubuntu-latest
@@ -37,9 +37,8 @@ jobs:
         with:
           persist-credentials: false
       # Nix supplies everything the build uses: Node, npm, zip, unzip, xz,
-      # binutils, ffmpeg and, on Linux, the Mono that runs Squirrel's release
-      # CLI. Nothing comes from the runner image, so a build here and a build in
-      # `nix develop` on a workstation use the same tools.
+      # binutils and ffmpeg. Nothing comes from the runner image, so a build here
+      # and a build in `nix develop` on a workstation use the same tools.
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
       - name: Install the dependencies
         run: nix develop --command npm ci
@@ -49,8 +48,6 @@ jobs:
         run: nix develop --command npm run test:public
       - name: Package the desktop application
         run: nix develop --command node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
-      - name: Package the installer
-        run: nix develop --command node scripts/package-squirrel.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
       # A packaged download can carry a file the source tree does not, so the
       # archives are audited before they are published rather than after.
       - name: Audit the packaged artifacts

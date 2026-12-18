@@ -47,12 +47,10 @@
               pkgs.python3
               pkgs.python3Packages.black
               pkgs.python3Packages.flake8
-              # What the installers need, so a build does not depend on what
-              # happens to be installed: zip and tar to pack the runtime, xz
-              # for the Debian control and data archives, ar to write the
-              # Debian container, ffmpeg to rebuild the Windows icon from the
-              # product mark, and Mono to run the Squirrel release CLI off
-              # Windows.
+              # What packaging the desktop archives needs, so a build does not
+              # depend on what happens to be installed: zip to pack the Windows
+              # and macOS archives, xz and binutils for the AppImage payload,
+              # and ffmpeg to rebuild the application icon from the product mark.
               pkgs.zip
               pkgs.unzip
               pkgs.xz
@@ -60,7 +58,6 @@
               pkgs.ffmpeg
             ] ++ lib.optionals pkgs.stdenv.isLinux [
               pkgs.electron
-              pkgs.mono
             ];
 
             # The banner goes to stderr: `nix develop --command cmd` captures
@@ -73,7 +70,7 @@
                   echo "  npm ci            install dependencies"
                   echo "  npm run dev       editor at localhost:5848/editor"
                   echo "  npm run test:public, npm run build:web, npm run packages:audit"
-                  echo "  npm run package:app, npm run package:installers, npm run icons"
+                  echo "  npm run package:app, npm run icons"
                   echo "The Playwright QA scripts drive Chrome through its channel, so"
                   echo "they need a Chrome installed on the host; nixpkgs Chromium is"
                   echo "not in the paths Playwright probes."
@@ -91,26 +88,25 @@
         }
       );
 
-      # The installers as a Nix tool: the toolchain above is on PATH and the
-      # command runs against the checkout it is invoked from, so the artefacts
-      # land in ./out next to the archives.
+      # Packaging the desktop archives as a Nix tool: the toolchain above is on
+      # PATH and the command runs against the checkout it is invoked from, so
+      # the archives land in ./out.
       apps = forAllSystems (pkgs: system:
         let
-          tools = lib.makeBinPath ([
+          tools = lib.makeBinPath [
             pkgs.nodejs_24 pkgs.git pkgs.zip pkgs.unzip pkgs.xz pkgs.binutils pkgs.ffmpeg
-          ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.mono ]);
+          ];
         in
         {
           default = {
             type = "app";
             # writeShellScript is a derivation; an app's program has to be a
             # string path, so the script is named inside its bin directory.
-            program = "${pkgs.writeShellScriptBin "atelier-installers" ''
+            program = "${pkgs.writeShellScriptBin "atelier-package" ''
               export PATH="${tools}:$PATH"
-              exec npm run package:installers -- "$@"
-            ''}/bin/atelier-installers";
+              exec npm run package:app -- "$@"
+            ''}/bin/atelier-package";
           };
-          installers = self.apps.${system}.default;
         }
       );
 

@@ -19,7 +19,7 @@ import {basename,dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {stageShared} from '../companion/build.mjs'
-import {appId,appVersion,feed,metadata,product,slug,root} from './identifiers.mjs'
+import {appId,appVersion,metadata,product,slug,root} from './identifiers.mjs'
 // Pinned: a new Electron is a change someone reviews, not a surprise in a release.
 const electron='45.8.2'
 
@@ -158,8 +158,8 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
     resources=join(bundle,'Contents','Resources')
     const plist=join(bundle,'Contents','Info.plist')
     // Electron's plist carries no bundle identifier. Without one macOS treats
-    // every build as a different application, the Keychain and the TCC
-    // permissions reset between updates, and Squirrel cannot replace the app.
+    // every build as a different application, so the Keychain and the TCC
+    // permissions reset between versions.
     let text=readFileSync(plist,'utf8')
       .replace(/<key>CFBundleExecutable<\/key>[\s\S]*?<string>[^<]*<\/string>/,
                '<key>CFBundleExecutable</key>\n\t<string>'+product+'</string>')
@@ -204,11 +204,10 @@ export async function stageApp({platform='win32',arch='x64',out=join(root,'out')
 
   // Electron reads resources/app/package.json for the entry point; the
   // repository's own manifest names the editor package, not the app.
-  // What the installed application is, written beside the entry point. The
-  // running application reads it to know that it was installed and where its
-  // update feed is; a checkout has no such file and does not update itself.
+  // Build provenance, written beside the entry point: what the packaged
+  // application is and which Electron runtime it carries.
   writeFileSync(join(resources,'app','build.json'),JSON.stringify({
-    product,name:slug,version,appId,electron,feed
+    product,name:slug,version,appId,electron
   },null,2)+'\n')
 
   writeFileSync(join(resources,'app','package.json'),JSON.stringify({
