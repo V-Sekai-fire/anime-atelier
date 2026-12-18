@@ -26,6 +26,12 @@ export const appId=`com.${brand}.${slug}`
 // The feed runs on Fly until atelier.chibifire.com has a record in the
 // Cloudflare zone; ATELIER_FEED overrides it for a test channel.
 export const feed='https://atelier-updates.fly.dev'
+// The product's own site. A package names it as its home page, and the contact
+// address lives on it, so both are written down here rather than derived from
+// the update feed, which is a host for files and not a home for the product.
+export const site='https://anime-atelier.chibifire.com'
+// Debian and RPM both want a maintainer as a name and an address.
+export const maintainer=`${brand} <atelier@${new URL(site).hostname}>`
 
 // The application's own version, from the repository manifest. The Electron
 // runtime version is a separate number and appears in the build log, not in
