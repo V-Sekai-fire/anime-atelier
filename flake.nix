@@ -63,5 +63,17 @@
           };
         }
       );
+
+      packages = forAllSystems (pkgs: system:
+        {
+          default = pkgs.callPackage ./nix/package.nix { inherit source; };
+          humanoit = self.packages.${system}.default;
+        }
+      );
+
+      nixosModules = {
+        default = import ./nix/module.nix;
+        humanoit = import ./nix/module.nix;
+      };
     };
 }
