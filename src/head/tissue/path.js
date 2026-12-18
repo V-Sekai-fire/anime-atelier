@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A tension-only cable in the plane through its endpoints and the antero-
 // posterior axis. The upper convex hull gives the taut polyline over the
 // orbital rim. Differentiate contact height as well as planar interpolation

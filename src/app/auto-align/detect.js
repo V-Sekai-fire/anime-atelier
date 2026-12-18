@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {modelBytes} from '../package-install.js'
 import {FaceLandmarker,PoseLandmarker} from '@mediapipe/tasks-vision'
 import wasmLoaderPath from '@mediapipe/tasks-vision/vision_wasm_internal.js?url'

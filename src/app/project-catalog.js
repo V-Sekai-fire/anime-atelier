@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {web} from '../platform/host.js'
 import {validHairstyle,hairstyleBytes} from '../platform/hairstyles.js'
 import {presetPreview} from '../epic/package-reader.js'

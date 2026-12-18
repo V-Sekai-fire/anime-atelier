@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,info,pressed,span,toggle} from '../app/ui.js'
 import {getAsset} from '../app/storage.js'
 import {inheritSource} from '../studio/material-slots.js'

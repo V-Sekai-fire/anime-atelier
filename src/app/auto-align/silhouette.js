@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Independent check on the entire outline, including the gaps between
 // limbs. Rasterize triangles in image coordinates without reading WebGL
 // pixels (lighting, materials, hair and editor overlays do not participate).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mountProjects} from '../../app/project-catalog.js'
 import {problem} from '../project-file.js'
 import {handles} from './handles.js'

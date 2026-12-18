@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // HAIR_BROWSER=1 node --test tests/hair-studio/mesh-solve.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'

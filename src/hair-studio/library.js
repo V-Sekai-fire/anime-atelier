@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {preference} from '../app/preferences.js'
 import {researchHair} from './export-terms.js'
 import {listHairstyles,saveHairstyle,removeHairstyle,saveAsset,listRecentHairstyles,removeRecentHairstyle,saveRecentHairstyle} from '../app/storage.js'

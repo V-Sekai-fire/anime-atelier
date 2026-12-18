@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {button,clamp,info,slider} from '../app/ui.js'
 import {accentMask,regions} from './curves.js'
 import {paintRoots} from './brush.js'

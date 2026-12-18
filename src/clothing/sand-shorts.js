@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {bodyColliders} from './cloth-contact.js'
 import {grid,mix,smooth,bell,crease,settle,snap,tape,binding} from './sand-finish.js'

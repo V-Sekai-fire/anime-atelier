@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A single parameter may rotate multiple twist joints or translate several
 // vertebrae. Derive the mapping from the original sparse rig transformation.
 const axes = ['tx', 'ty', 'tz', 'rx', 'ry', 'rz', 'log2Scale']

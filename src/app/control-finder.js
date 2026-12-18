@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Raycaster} from 'three'
 import {breastControls} from '../epic/breasts.js'
 import {gluteControls} from '../epic/glutes.js'

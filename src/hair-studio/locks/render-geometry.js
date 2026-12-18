@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {N,stride,accentMask} from '../curves.js'
 import {guideRootLengths,lockRootLengths,packDye} from '../root-pigment.js'

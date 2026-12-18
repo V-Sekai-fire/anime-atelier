@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {envelope} from './preview-bounds.js'
 import {restoreFaceKey} from './take.js'
 import {blendContacts} from '../hair-studio/follower-contact.js'

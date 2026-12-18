@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {mkdir,mkdtemp,readdir,rm,symlink,truncate,writeFile} from 'node:fs/promises'

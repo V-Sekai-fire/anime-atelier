@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {guides} from './curves.js'
 
 // Local thickness is a percentage of the material width. Keep the source

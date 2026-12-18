@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Attach the local facial hierarchy to a neutral body. Only the 27 shared
 // body names are reused. A facial joint always remains independently posed.
 import {fitDisplacements} from './alignment.js'

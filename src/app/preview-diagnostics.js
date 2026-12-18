@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {watchPreview} from '../studio/preview-stats.js'
 import {attr,div,icon,pressed,span,tool} from './ui.js'
 

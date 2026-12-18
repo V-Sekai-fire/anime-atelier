@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The welded surface and the local face template use different
 // reference frames. Match expression displacement at the weighted center of
 // each bone, without moving any bind joint or changing the DNA.

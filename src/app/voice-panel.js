@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {ensureCompanion,localFetch} from '../platform/companion.js'
 import {attr,button,div,download,h,icon,info,pressed,readFile,select,slug,span,titleRow,toggle,tool} from './ui.js'
 import {getAsset,saveAsset} from './storage.js'

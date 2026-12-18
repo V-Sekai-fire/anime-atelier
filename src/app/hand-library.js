@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {starter} from '../content/starter.js'
 import {crossedHands} from '../content/crossed-hands.js'
 import {applyHands,captureHands,sameHands} from '../extremities/hand-presets.js'

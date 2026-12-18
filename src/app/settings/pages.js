@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packagesPage} from './packages.js'
 import {attr,button,choose,div,fmt,h,info,pressed,select,span,titleRow,toggle} from '../ui.js'
 import {captureSizes,textureSizes,units} from '../preferences.js'

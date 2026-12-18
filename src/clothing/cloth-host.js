@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {companionBackend,companionEnabled} from '../platform/companion.js'
 import {web} from '../platform/host.js'
 

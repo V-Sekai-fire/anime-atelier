@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createView} from './features.js'
 import {browFrame,traceBrow} from './brow-trace.js'
 import {browTarget} from './brow-image.js'

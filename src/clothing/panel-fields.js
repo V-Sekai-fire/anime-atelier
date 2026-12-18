@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {stockingDetail} from './stocking-pack.js'
 import {presetRegions} from './atelier.js'
 import {setPleats} from './pleated-skirt.js'

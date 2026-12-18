@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {closeLight,lightSetting,tintKey,tintLamp,tintAmbient} from './close-light.js'
 import {softboxRadius} from './softbox.js'

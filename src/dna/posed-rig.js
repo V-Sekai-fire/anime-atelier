@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Read a *validated* rigid re-basing of the 72 bundled RBF solvers. The
 // driver ids, output order, kernels, cuts and units remain unchanged.
 import {Reader,requireDNA} from './format.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mapSize} from '../skin/face-map.js'
 import {lidGLSL} from './periocular.js'
 import {lipGLSL} from './vermilion.js'

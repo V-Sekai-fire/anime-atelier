@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Runs in a dedicated worker in the editor and directly in Node for tests.
 // Split GLB corners are welded by exact XYZ equality. Nearby vertices stay
 // separate so the fitted surface preserves real gaps.

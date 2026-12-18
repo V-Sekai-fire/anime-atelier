@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {web} from './host.js'
 
 // Keep the same entry points in the desktop editor, the web page and its

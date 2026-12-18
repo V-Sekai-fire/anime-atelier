@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {plaidContour} from './plaidMini-waist.js'
 
 const cloth=(name,fit={})=>({

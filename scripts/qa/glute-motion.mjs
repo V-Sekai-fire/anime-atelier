@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against the local editor. Capture the same BodyROM frames at the
 // same lens and torso-relative camera with and without the solver.
 import {chromium} from 'playwright-core'

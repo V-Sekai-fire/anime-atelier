@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {extent,inferUp} from '../conform/import-axis.js'
 import {hairline} from '../portrait/scalp.js'
 

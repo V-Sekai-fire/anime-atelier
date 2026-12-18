@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local, signed coordinates. x increases toward the back of the mouth,
 // z toward the cheek. A negative displacement raises a cusp into the bite.
 const {exp,sin,cos,abs}=Math

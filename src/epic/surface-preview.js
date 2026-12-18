@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {normals} from '../math/mesh.js'
 
 // A local sculpt moves points relative to an unchanged skeleton. Transform

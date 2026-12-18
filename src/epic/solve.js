@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The measurement Jacobian has at most 30 rows. Use the matrix inversion
 // lemma to solve that smaller system, preserving the regularized optimum.
 import {clamp} from '../math/mesh.js'

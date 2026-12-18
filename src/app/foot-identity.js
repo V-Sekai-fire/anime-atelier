@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {toes} from '../extremities/controls.js'
 import {restProfile} from '../extremities/rest-profile.js'
 import {sourceFootDetail} from '../extremities/foot-detail.js'

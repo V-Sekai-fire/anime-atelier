@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 const revision=5
 const pending=new Map()
 const fields=['out','ids','keys','holds','zones','sourceLocks','inner','wisps']

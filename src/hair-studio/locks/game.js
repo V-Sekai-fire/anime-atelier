@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {strToU8,zipSync} from 'fflate'
 import {N} from '../curves.js'
 import {includeHairNotice} from '../export-terms.js'

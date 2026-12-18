@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {browY,browWidth} from './pigment.js'
 import {sat,lerp,bell,smooth,random} from './surface.js'

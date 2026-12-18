@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {eyeOverlays} from './eye-accessories.js'
 import {inheritSource} from '../studio/material-slots.js'
 import {eyeKeys} from './eye-settings.js'

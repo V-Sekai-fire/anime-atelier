@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 /* The hotspot sits on the center dot. The double outline reads on both
    bright skin and dark workspaces. Keep native cursor tracking during solves. */
 :is(.canvas-host,.scan-canvas) canvas[data-navigation=rotate]{

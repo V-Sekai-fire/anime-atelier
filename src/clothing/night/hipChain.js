@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {grid,smooth,bell} from '../sand-finish.js'
 import {plaidContour} from './plaidMini-waist.js'

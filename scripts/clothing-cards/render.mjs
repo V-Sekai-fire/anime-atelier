@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // From the repository root, run node scripts/clothing-cards/render.mjs
 // with optional product IDs. No running editor, Companion or asset packs.
 import {build} from 'esbuild'

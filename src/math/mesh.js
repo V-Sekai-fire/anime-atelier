@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // All runtime geometry uses right-handed, Y-up coordinates and faces +Z.
 export function normals(positions, triangles, out=new Float32Array(positions.length)) {
   out.fill(0)

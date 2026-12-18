@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {customFaceCurves} from '../conform/custom/curves.js'
 
 const keys=['upper','innerUpper','innerLower','lower']

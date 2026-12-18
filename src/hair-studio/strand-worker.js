@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {simulate,dt,shakeForce} from './dynamics.js'
 import {fromScalp,earColliders} from './scalp-field.js'
 import {fromContact} from './contact.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Random-access lock displacements, one independently transferable Int16
 // packet per key. Never quantize simulation state or feed it back to physics.
 // L1 header: magic, count, one tag per lock, followed by packed rows.

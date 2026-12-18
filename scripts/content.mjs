@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Maintainer tools. Read the exact approved files, never a directory or archive.
 import {companionPaths} from '../services/companion-install.mjs'
 import {contentItems,contentManifest,manifestRecord,objectName} from '../services/content-catalog.mjs'

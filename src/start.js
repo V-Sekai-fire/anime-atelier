@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {startUsage} from './platform/web/usage.js'
 
 // Check for the licensed local pack before evaluating any dependent modules.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {adjusted,sliders,motionGuard,protectedPoints,displaced} from '../../precision/solve/parameters.js'
 import {folded,step} from '../../precision/solve/step.js'
 import {median,location,clamp} from './transfer.js'

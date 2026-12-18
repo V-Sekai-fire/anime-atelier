@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {libraryItems} from '../../services/content-catalog.mjs'
 // One schema for the live material, older projects and both inspector layouts.
 const groups={

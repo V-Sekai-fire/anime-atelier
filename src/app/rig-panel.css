@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .rig-panel .rig-state{display:flex;align-items:center;gap:7px;padding:8px 9px;background:var(--fill);border:1px solid var(--hair);border-radius:4px;color:var(--sub)}
 .rig-panel .rig-state.bound{color:var(--accent);border-color:var(--pg-border-3)}
 .rig-panel .rig-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:8px 0;border-block:1px solid var(--hair)}

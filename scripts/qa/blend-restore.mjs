@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // End-to-end check that preview-only edits cannot change body pins.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'

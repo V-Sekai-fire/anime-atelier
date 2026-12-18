@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readFile,realpath,stat} from 'node:fs/promises'
 import {join,extname} from 'node:path'
 import runtime from './epic-runtime.json' with {type:'json'}

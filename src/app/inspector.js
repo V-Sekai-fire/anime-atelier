@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,div,h,icon,info,tool} from './ui.js'
 
 // A selectable object supplies {key, title, icon, render(watch)}. Bindings

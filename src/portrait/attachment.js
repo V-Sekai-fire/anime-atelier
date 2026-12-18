@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {normals} from '../math/mesh.js'
 import {browWarp} from './brows.js'
 // Bind brows orthographically to the forehead and hair radially to the

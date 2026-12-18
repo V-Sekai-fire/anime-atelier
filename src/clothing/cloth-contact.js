@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Refittable triangle tree. Build in the posed frame, keep source indices and
 // draw order intact. Shared by body contact and lower layers.
 const {min,max,sqrt}=Math

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BackSide,DoubleSide,MeshPhysicalMaterial,Vector3} from 'three'
 import {headFrame} from '../../head/projection.js'
 

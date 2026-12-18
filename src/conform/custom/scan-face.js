@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix3,Quaternion,Vector3} from 'three'
 import {HEAD,JOINTS} from '../../head/archive.js'
 import {normals} from '../../math/mesh.js'

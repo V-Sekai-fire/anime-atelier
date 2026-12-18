@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Euler,Quaternion,Vector3} from 'three'
 import {HEAD} from '../../head/archive.js'
 import {sliders,step,folded} from './fit.js'

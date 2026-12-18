@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {OrthographicCamera,PerspectiveCamera,MathUtils} from 'three'
 import {standardLens} from '../studio/optics.js'
 import {cameraDefaults,cameraLimits} from './reference-data.js'

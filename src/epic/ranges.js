@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // These are ranges for editing the target. A fitted value may lie outside.
 export const bodyGroups={
   Global:[28,29,27,0],

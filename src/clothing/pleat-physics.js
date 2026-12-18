@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 
 // The two triangles on the sides of a vertical crease are (a,b,left)

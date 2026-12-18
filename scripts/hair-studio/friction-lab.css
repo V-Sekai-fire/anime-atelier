@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 *{box-sizing:border-box}
 :root{color-scheme:dark;--sub:#abadb6;--line:#303037;--gold:#f3d092}
 body{margin:0;color:#f6f5f1;background:#101114;font:14px/1.45 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {writeDNA} from '../epic/package-writer.js'
 import {loadRoutine} from '../motion/routines.js'
 import {getAsset,saveAsset,normalizeProject} from '../app/storage.js'

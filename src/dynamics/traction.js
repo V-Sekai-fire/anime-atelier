@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export function makePressureField() {
   let areaSum = new Float64Array(0);
   let loadSum = new Float64Array(0);

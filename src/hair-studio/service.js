@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {localFetch} from '../platform/companion.js'
 
 export async function hairRequest(route,body,signal){

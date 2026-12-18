@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 
 // Estimate the light blocked by adjacent and opposing teeth at each vertex.

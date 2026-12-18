@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Pattern coordinates are millimetres in the drafting plane (+y down). An
 // outgoing edge owns its quadratic control, elastic and pinned-edge settings.
 // Sewing references parametric spans, never indices in the simulation mesh.

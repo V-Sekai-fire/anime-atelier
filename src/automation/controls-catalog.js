@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sculptOffsets} from '../app/sculpt-offsets.js'
 import {localControls} from '../epic/sculpt.js'
 import {designControls,identityBase} from '../epic/design.js'

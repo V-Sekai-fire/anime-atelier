@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {updateHelpers} from './bind.js'
 import {normals,extent} from '../math/mesh.js'
 import {tapeSamples,readMeasures} from './tapes.js'

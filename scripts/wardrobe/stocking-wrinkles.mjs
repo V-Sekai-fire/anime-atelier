@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonOutput} from '../../services/addon-path.mjs'
 // Offline import only. Run with the updated Stocking Tears project zip.
 // The application needs just the packed PNG, never Unity, the PSD or the FBX.

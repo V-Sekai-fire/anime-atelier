@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {applyLashSlot} from '../studio/material-slots.js'
 import {lashColor} from './lash-color.js'
 import * as T from 'three'

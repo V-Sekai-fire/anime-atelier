@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {h,div,span,attr,clamp,button} from './ui.js'
 import {allExpressionPresets} from '../head/catalog.js'
 import './gaze.css'

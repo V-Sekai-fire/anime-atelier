@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix3,Vector3} from 'three'
 import {clamp,smooth} from '../math/mesh.js'
 import {HEAD,JOINTS} from './archive.js'

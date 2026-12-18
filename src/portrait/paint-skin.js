@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Symmetric face chart in 512 units, with x measured outwards from the
 // centreline. Each colour application uses its own falloff and shape.
 import {smooth,sq} from './surface.js'

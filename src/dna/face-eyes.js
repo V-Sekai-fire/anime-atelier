@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Facial accessory fit. The archive supplies sparse lid anchors,
 // per-vertex influence weights, mean-value mesh and tear duct pairs.
 // This browser implementation uses two Gauss–Newton steps per eye,

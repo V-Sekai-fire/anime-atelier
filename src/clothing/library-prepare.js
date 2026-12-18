@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createGarmentPrograms} from './garment-programs.js'
 import {hasContacts,prepareContacts} from './contact.js'
 import {createDynamics} from '../dynamics/engine.js'

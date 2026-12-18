@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Check the two static interchange files in a clean Blender process."""
 
 import sys

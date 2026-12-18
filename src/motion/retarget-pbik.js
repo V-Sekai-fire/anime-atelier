@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Position-based full body IK for the preview rig.
 // Units here are centimetres. PBIK does not scale out of these equations.
 import {Quaternion,Vector3} from 'three'

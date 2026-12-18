@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Quaternion,Vector3} from 'three'
 
 // Jacobi diagonalization of a real symmetric 4x4 matrix. The eigenvector

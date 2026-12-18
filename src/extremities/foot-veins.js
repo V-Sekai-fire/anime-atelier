@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Reference coordinates (mm) unroll the instep toward the front of the ankle.
 // The arch is a collector between marginal veins. Tributaries approach between
 // metatarsals. The proximal network reconnects instead of recursively forking.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Native cross-checks use optional local reference files.
 import test from 'node:test'
 import assert from 'node:assert/strict'

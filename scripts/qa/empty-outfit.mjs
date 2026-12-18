@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Check the master switch and the rendered surface in an isolated project.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packFetch,usePageReader} from '../pack-reader.js'
 import {attr,button,div,h,icon,span} from '../../app/ui.js'
 import {editorFrame,sections} from '../../app/frame.js'

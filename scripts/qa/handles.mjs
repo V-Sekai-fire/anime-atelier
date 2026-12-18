@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Drive the transform UI. Calculate expected values independently from
 // the browser's camera matrices and the coordinates of actual pointer events.
 import {chromium} from 'playwright-core'

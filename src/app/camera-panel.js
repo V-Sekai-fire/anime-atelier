@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {creatorCamera,patchOptics,readOptics,standardLens} from '../studio/optics.js'
 import {div,span,button,h,attr,fmt,toggle,clamp} from './ui.js'
 import './camera-panel.css'

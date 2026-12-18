@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Offline SAFE-Hair worker. The caller provides a private scratch directory."""
 
 import argparse

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {crownControls,smileControls,enamelControls,dentalPresets,setDentalPreset} from '../head/dental-identity.js'
 import {isRigged,lockMessage} from '../rig/schema.js'
 import {Color} from 'three'

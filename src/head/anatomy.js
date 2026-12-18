@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Distances in mm on the welded template. Each row is a local movement
 // field, with a center, three falloff distances, and a translation at center.
 // X is outward. Paired fields overlap smoothly at the facial midline.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Freeze startup before any module can repair an unstyled first paint.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'

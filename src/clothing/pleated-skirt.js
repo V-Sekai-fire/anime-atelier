@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createPattern} from './pattern.js'
 
 export function setPleats(item,enabled=true){

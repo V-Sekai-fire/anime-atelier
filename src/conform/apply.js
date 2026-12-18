@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A template operation commits exactly once. Read, validate, fit and
 // round-trip each DNA first. A bad part cannot replace an open character.
 import {calculate,faceSettings} from '../app/models.js'

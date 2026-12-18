@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A pressed skirt has a ridge and a return at every pleat. All three layers
 // of a return remain triangles in the simulated surface, including the hem.
 import {seatPleats} from './seated-pleats.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {approximateHead,selectSection} from './head-target.js'
 import {Matrix4,Vector3,Quaternion} from 'three'
 import {alignCustom} from './custom/index.js'

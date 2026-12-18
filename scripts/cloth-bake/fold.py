@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Full-resolution contact for the rib that turns back over the pullover."""
 
 import numpy as np

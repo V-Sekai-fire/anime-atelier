@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {min,max,abs,sin,cos,PI,tau,sqrt,smooth,mix,clamp,vec,grid,draw,finish,release,textile,mode,colors,tint} from './core.js'
 
 const around=128,width=around+1,high=87

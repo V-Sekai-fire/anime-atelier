@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the actual range input on a fresh project. Check work counts rather
 // than imposing a machine-specific frame budget on the regression test.
 import assert from 'node:assert/strict'

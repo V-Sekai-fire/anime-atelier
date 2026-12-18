@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {clips as builtins,loadClip,labelOfClip,clipGroups} from '../motion/clip.js'
 import {setupSitting,sittingView} from '../motion/sitting-setup.js'
 import {sitting,seatedTrack} from '../motion/sitting.js'

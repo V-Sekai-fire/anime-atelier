@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Use only an isolated, local static preview. Substitute OPFS directories
 // for the native picker so no test opens or writes the user's Projects.
 import {exerciseAssistant} from './mcp.mjs'

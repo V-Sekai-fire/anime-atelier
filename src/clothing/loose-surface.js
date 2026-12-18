@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {layerTree} from './cloth-contact.js'
 
 const surfaces=new WeakMap()

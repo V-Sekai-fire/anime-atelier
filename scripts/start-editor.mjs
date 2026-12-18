@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local users get the deployed browser app. Only deploy/web.mjs handles HTTP.
 // Companion runs as a separate, explicitly paired process.
 import {once} from 'node:events'

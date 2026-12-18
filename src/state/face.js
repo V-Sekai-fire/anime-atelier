@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Convert between editor units and the stored patch state.
 // Translations are mm relative to each region's centroid in the editor.
 // The file stores absolute cm, plus a unit quaternion in xyzw order.

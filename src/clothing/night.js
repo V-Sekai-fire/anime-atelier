@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as beanie from './night/beanie.js'
 import * as boots from './night/boots.js'
 import * as buckles from './night/buckles.js'

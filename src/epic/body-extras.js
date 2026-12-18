@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {normals} from '../math/mesh.js'
 import {standardLens} from '../studio/optics.js'
 import {createBind} from './bind.js'

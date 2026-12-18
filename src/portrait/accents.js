@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {lashTop,lashBottom} from './pigment.js'
 import {smooth,bell,spot,sat} from './surface.js'
 import {browTint} from './brows.js'

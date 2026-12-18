@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {DataTexture,LinearMipmapLinearFilter,LinearFilter,RepeatWrapping} from 'three'
 
 // One seamless repeat of three knit and three purl columns, eight courses.

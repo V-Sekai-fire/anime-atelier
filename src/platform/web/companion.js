@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {supportsPackageRoute} from '../../../services/package-catalog.mjs'
 import {companionCommand} from './install-command.js'
 import {companionPurpose} from './install-instructions.js'

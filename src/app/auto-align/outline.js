@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {maskEdges,meshSpan,mix,refineEdge} from './geometry.js'
 
 // Rows are anchored in calibrated camera metres, independent of viewport zoom.

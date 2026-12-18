@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hairline} from '../portrait/scalp.js'
 import {earColliders,scalpOrigin} from './scalp-field.js'
 import {random,lerp,smooth} from '../portrait/surface.js'

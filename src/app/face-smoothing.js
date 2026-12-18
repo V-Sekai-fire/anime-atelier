@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smoothRegions} from '../head/smoothing.js'
 import {button,choose,div,info,slider,titleRow,toggle} from './ui.js'
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {random,smooth,TAU} from './surface.js'
 
 // One set of pigment and vascular layers covers the entire globe, including

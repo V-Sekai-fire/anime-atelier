@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Use the template to pick a cheek once, then track the corresponding
 // posed vertex. Orbiting keeps the actual skin contact point centered.
 const cheeks=new WeakMap()

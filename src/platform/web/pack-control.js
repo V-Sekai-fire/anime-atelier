@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Call only while holding the workspace lock. An update may be waiting on
 // the very tab opening the editor. sw.ready can still refer to the previous
 // catalog, and both versions use the same script URL.

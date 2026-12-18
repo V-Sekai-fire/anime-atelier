@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {DataTexture,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,SRGBColorSpace,Quaternion,Vector3} from 'three'
 import {grid,mix,smooth,bell,crease,settle,tape} from '../sand-finish.js'
 import {bodyColliders} from '../cloth-contact.js'

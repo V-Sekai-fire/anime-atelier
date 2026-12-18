@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Build the offline experiment from the same physics module as Hair Studio.
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {resolve,dirname} from 'node:path'

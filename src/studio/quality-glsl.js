@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // All intermediates contain linear premultiplied color. The browser composites
 // the final canvas against the same CSS backdrop as the non-processed studio.
 export const vertexShader=`

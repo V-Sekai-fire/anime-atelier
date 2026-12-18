@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {MeshStandardMaterial} from 'three'
 
 // The studio uses direct lights without an environment map. Add reflected

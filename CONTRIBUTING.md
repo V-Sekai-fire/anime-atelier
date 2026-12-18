@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Contributing to Anime Atelier
 
 [Avetis Zakharyan](AUTHORS) maintains Anime Atelier. Bug reports, documentation fixes and pull requests are welcome.

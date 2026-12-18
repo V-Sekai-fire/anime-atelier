@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {suspendedSheet} from './suspended-sheet.js'
 import {shawlSolve} from './shawl-solve.js'
 import {layerTree} from './cloth-contact.js'

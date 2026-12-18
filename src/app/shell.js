@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hasClothing} from '../clothing/visibility.js'
 import {presetPreview} from '../epic/package-reader.js'
 import {viewportProperties} from './viewport-properties.js'

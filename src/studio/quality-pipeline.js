@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {glassesPass} from '../clothing/night/glasses-pass.js'
 import {frameBudget} from './frame-budget.js'
 import * as T from 'three'

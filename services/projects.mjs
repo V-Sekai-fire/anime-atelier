@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createHash,randomUUID} from 'node:crypto'
 import {constants} from 'node:fs'
 import {link,lstat,mkdir,open,readdir,rename,unlink,writeFile} from 'node:fs/promises'

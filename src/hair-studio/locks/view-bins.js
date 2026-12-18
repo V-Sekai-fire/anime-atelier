@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N} from '../curves.js'
 
 // Subdivide each face of an octahedron, sharing all edges and corners.

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .groom-studio .choose button{padding:0 4px;font-size:11.5px}
 .groom-studio .groom-tabs{background:var(--soft)}
 .groom-studio .groom-tabs button[aria-pressed=true]{color:var(--accent)}

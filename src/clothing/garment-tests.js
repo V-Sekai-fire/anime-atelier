@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {checkWardrobeSize} from '../app/storage.js'
 import {damageRegions} from './definitions.js'
 import {committedMarks,createDamageTest,damageRecord} from './damage-test.js'

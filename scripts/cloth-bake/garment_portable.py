@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """NeDO garment physics via the pinned two-layer reference kernels.
 
 The backend selects Warp's CPU or CUDA device for mesh queries, Divide and

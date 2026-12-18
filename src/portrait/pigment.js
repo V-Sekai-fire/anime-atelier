@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hairline} from './scalp.js'
 import {abs,max,min,pow,lerp,smooth,spot,bell,sin,PI} from './surface.js'
 

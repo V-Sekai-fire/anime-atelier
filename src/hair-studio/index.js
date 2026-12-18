@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {scalpRadius} from '../portrait/scalp.js'
 import {scalpField} from './scalp-field.js'
 import {surfaceFit} from './fit-surface.js'

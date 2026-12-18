@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {gamePackage} from './game.js'
 import {gameShake} from './game-clip.js'
 

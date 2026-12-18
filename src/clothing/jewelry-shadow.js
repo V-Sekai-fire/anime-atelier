@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {CanvasTexture,Matrix4,RepeatWrapping} from 'three'
 import {mandrelRadius as R} from '../content/accessories.js'
 import {jewelryPattern} from './jewelry-design.js'

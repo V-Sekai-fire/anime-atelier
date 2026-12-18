@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {moods,solidBackdrop} from '../studio/rig-light.js'
 import {preference} from './preferences.js'
 import {Vector2} from 'three'

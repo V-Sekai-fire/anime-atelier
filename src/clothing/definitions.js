@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {nightPresets} from '../content/night.js'
 import silver from '../content/silver-jewelry.json' with {type:'json'}
 import {accessoryPackage} from '../content/accessories.js'

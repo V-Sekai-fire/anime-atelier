@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Anime Atelier Companion
 
 The website and [local editor](http://localhost:5848/editor) both require Companion to prepare character files on your computer. Companion also runs cloth simulation and 3D hair generation on your GPU when supported. Projects stay in a browser-selected folder. The static server serves the browser app and installer downloads.

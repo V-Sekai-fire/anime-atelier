@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color} from 'three'
 import characters from './creator-character-data.json' with {type:'json'}
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,choose,div,h,info,pressed,span,titleRow,toggle,tool} from './ui.js'
 import {stateFor} from './runtime.js'
 import {captureFace,useFace,sameFace,presetCards,selectedFace} from './face-recipe.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Anatomical crowns and a continuous gingival cuff. Lengths in mm. Front is +Z.
 import * as T from 'three'
 import {occlusal} from './occlusal.js'

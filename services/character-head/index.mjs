@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Only process configuration selects an interpreter. Editors and projects
 // supply neither commands nor paths to this adapter.
 import {execFile} from 'node:child_process'

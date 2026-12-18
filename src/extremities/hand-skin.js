@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {handVeinGLSL} from './hand-veins.js'
 import {handColorGLSL} from './hand-color.js'
 

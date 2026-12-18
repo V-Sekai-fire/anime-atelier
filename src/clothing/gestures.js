@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Plane,Raycaster,Vector2,Vector3} from 'three'
 import {supportsTool,surfaceFamily} from './definitions.js'
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BackSide,BufferGeometry,DoubleSide,Mesh,WebGLRenderTarget} from 'three'
 import {nightDesigns} from './night.js'
 import {receivesLayerLight} from './layer-light.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {appearanceControls} from './complexion.js'
 import {checkedPair,creatorEyesOn,eyePresetFile,readEyePreset} from './creator-eyes.js'
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {chromium} from 'playwright-core'
 import {writeFileSync,mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'

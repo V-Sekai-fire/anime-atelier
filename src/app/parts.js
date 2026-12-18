@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hasClothing} from '../clothing/visibility.js'
 import {toeOutline} from './toe-outline.js'
 import {liftButtons,footStudies,restPanel} from './foot-identity.js'

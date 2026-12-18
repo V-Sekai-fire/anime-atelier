@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The portrait renderer expects detached parts in the local face frame.
 // Fit the neutral identity to the final body before adding expressions.
 import {Matrix4,Vector3} from 'three'

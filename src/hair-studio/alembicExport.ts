@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 /**
  * Pure TypeScript Ogawa v1 Alembic (.abc) static Groom writer.
  * Zero external SDK dependencies — exports directly in the browser.

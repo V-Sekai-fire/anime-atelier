@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 <h1 align="center">Anime Atelier</h1>
 
 <p align="center">Shape, dress and animate 3D characters in your browser.</p>

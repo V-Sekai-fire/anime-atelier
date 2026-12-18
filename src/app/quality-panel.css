@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .quality-panel .line .select,.quality-panel .quality-name{min-width:0;flex:1;max-width:56%}
 .quality-panel .line .select select{width:100%;text-overflow:ellipsis}
 .quality-panel .quality-name{color:var(--text);background:var(--fill);border:1px solid var(--line);font-size:12px;height:27px;border-radius:5px;padding:0 8px}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../math/mesh.js'
 
 // Broad relief on either side of the front of the lower leg. The angular

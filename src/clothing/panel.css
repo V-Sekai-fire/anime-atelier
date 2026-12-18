@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .garment-inspector{container-type:inline-size}
 .garment-header,.garment-controls,.garment-inspection{padding:10px var(--gap)}
 .garment-header+.garment-controls{padding-top:2px}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fingerNailGroup} from '../extremities/finger-nails.js'
 import {fingerNailOverlaps} from '../extremities/finger-nail-overlap.js'
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,icon,info,span,toggle,tool} from './ui.js'
 import {installInstructions} from '../platform/web/install-instructions.js'
 import {editorFileSize} from './editor-file-size.js'

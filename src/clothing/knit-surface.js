@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferGeometry,BufferAttribute,Mesh} from 'three'
 import {releaseStitches} from './fitted-patch.js'
 import {stockingDetail} from './stocking-pack.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Preserve legacy skin settings when reopening older projects.
 import presets from './creator-presets.json' with {type:'json'}
 export const regionOrder=['Cheeks','Chin','Ears','Forehead','Lips','UnderEye','Nose','Scalp']

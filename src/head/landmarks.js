@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {nativeIdentity} from './library.js'
 import {HEAD} from './archive.js'
 const regionNames={

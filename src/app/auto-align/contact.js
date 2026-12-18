@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion,Vector3} from 'three'
 
 // The poser lowers the single lowest vertex to the floor. That alone

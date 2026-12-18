@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import { normals } from '../math/mesh.js'
 import { TAU, basis, makeFit, smooth } from './fit.js'

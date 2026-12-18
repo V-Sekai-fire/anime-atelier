@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One level of RGBA8 box filtering. Slice by rows so unpacking a new
 // stocking doesn't monopolize an interactive frame.
 export async function tearMip(bytes,width,yieldRows){

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {maskName,maskList,makeupGroups,makeupTypes,makeupFor,hasMakeup,shiftFoundation} from './makeup.js'
 import {skinMask} from './paint-skin.js'

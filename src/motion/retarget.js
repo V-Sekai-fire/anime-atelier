@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Retarget bind-relative local motion onto a fitted character.
 import {Quaternion,Vector3} from 'three'
 import {profile} from './retarget-data.js'

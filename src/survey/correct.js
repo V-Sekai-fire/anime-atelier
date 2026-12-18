@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {profileField} from './profile.js'
 import { shapeNeck } from './neck.js'
 // Apply optional measurement offsets to the skeleton and skin before posing.

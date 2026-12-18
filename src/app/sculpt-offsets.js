@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {profileOffsets} from '../survey/profile.js'
 import {neckSections} from '../survey/neck.js'
 

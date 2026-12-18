@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Rebuild the generic camera references without opening a character or a project.
 import {chromium} from 'playwright-core'
 import {mkdirSync,writeFileSync} from 'node:fs'

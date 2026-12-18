@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep the initial screen independent of WebGL, character tables and the solver.
 import './editor.css'
 import {launcher} from './nixie/project-dialogs.js'

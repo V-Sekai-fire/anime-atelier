@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {propertyReadout} from '../app/inspector.js'
 import {div,toggle} from '../app/ui.js'
 import {surfaceFamily} from './definitions.js'

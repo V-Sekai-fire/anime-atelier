@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Body and optional face solve options for 3D scan targets.
 // Image landmarks and viewport constraints belong to the camera workflow.
 import {faceVertexCount,controlGroups,pipelines,maskNames} from './presets.js'

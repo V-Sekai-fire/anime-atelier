@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .digit-library{container:digit-library / inline-size;border-top:1px solid var(--line);padding-top:10px}
 .digit-library .group-title{flex-wrap:wrap;gap:4px}
 .digit-library .group-title button{gap:4px}

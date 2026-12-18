@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {handColorGLSL} from './hand-color.js'
 
 // Both material groups share the same skin-to-enamel response. In the

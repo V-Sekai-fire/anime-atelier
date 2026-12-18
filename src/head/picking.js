@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute,BufferGeometry,DoubleSide,Group,Ray,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {follower} from '../portrait/surface.js'

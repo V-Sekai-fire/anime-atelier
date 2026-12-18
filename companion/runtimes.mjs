@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {execFile} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {createReadStream,createWriteStream} from 'node:fs'

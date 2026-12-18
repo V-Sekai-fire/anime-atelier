@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the viewport wheel with multiple pointer events per display frame.
 // Compare live buffers to a fresh reconstruction, never to a saved project.
 import assert from 'node:assert/strict'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from '../epic/package-reader.js'
 import {HEAD,JOINTS,LIDS} from '../head/archive.js'
 

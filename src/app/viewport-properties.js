@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {studioTint} from '../studio/base-layer.js'
 import {viewportPages} from './settings/pages.js'
 import {settingsSession} from './settings/session.js'

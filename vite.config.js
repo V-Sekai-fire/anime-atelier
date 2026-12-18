@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packageService} from './services/package-service.mjs'
 import {epicLocal} from './services/epic-local.mjs'
 import {localMotion} from './services/motion-local.mjs'

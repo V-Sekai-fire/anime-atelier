@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Server-side only. Sign one known release, never a path from an HTTP request.
 import {libraryObjects} from '../services/content-catalog.mjs'
 import {AwsClient} from 'aws4fetch'

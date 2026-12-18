@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Anime Atelier Usage
 
 Open [the private dashboard](https://atelier.chibifire.com/usage/) after reporting is enabled. Enter the 64-character password from the Railway web service variable `ANIME_ATELIER_USAGE_PASSWORD`. The browser stays signed in for 30 days from sign-in. **Sign out** revokes this session. Rotating the password invalidates existing sessions. Refresh to update the totals. The dashboard shows the latest 30 UTC days. [Download the full history](https://atelier.chibifire.com/usage/daily.csv) or read the same aggregates at [report.json](https://atelier.chibifire.com/usage/report.json) in the same signed-in browser.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Optional PIG1 suffix on the local SHF1 transfer only. A little-endian
 // 20-byte header and two bytes per original row. No photograph, mask or
 // lighting map. The application and Companion validate the same boundaries.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // node scripts/hair-studio/section-feedback.mjs
 // Run the shipping WebGL2 detail vertex shader on a small deterministic
 // fixture. Read back its centerlines (before ribbon expansion) and compare

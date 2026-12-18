@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Isolated Chrome and loopback servers. No requests to providers, no access
 // to the user's project directory, and no real license acceptance.
 import assert from 'node:assert/strict'

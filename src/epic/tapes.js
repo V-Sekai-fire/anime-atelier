@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export {sampleMeasurements as tapeSamples} from './sampling.js'
 export function samplePoints(tape,p,scale=1) {
   const values=new Float32Array(3*tape.length)

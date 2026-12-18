@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Match the original zlib wire format even on hosts with a different deflater.
 // This module is bundled into Companion, never loaded from the package cache.
 import {gzip} from 'pako'

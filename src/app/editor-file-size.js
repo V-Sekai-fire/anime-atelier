@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {libraryItems} from '../../services/content-catalog.mjs'
 import {characterInstallSize,characterPackages} from '../../services/character-catalog.mjs'
 import {managed} from '../../services/package-catalog.mjs'

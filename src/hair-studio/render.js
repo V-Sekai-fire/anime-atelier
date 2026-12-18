@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {strandLookahead} from './strand-lookahead.js'
 import * as T from 'three'
 import {detailGeometry,detailUniforms,detailGLSL,detailDefaults,releaseDetail,updateGuideFinish} from './strand-detail.js'

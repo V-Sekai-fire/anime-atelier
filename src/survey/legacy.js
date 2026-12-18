@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Defaults solely for reading older projects with authored section edits.
 export const legacyDetail={
   length:-48,feet:-83,hands:-17,head:51,armProfile:-27,forearmProfile:3,

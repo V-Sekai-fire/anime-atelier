@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smoothingPanel} from './face-smoothing.js'
 import {lipTools,lipMaterialPanel} from '../lips/panel.js'
 import {anatomy} from '../head/anatomy.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {nixiePicker} from './nixie/picker.jsx'
 import {button,component,div,info,section,toggle} from './ui.js'
 import {defaultRimElevation,moods} from '../studio/rig-light.js'

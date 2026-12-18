@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {templates} from './definitions.js'
 import {nightDesigns} from './night.js'
 import {equalBuffer,libraryPattern} from './library-fit.js'

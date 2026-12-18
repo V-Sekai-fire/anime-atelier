@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Version 1 stores two neutral-space lip strips in RGBA8. R is height, G
 // pigment variation, B roughness and A wetness. No photograph or URL.
 export const lipMapWidth=512,lipMapHeight=256

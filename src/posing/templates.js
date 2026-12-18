@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import reference from './asian.pose.json' with {type:'json'}
 import kawaii from './kawaii.pose.json' with {type:'json'}
 

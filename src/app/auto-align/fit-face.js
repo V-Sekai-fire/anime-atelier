@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {faceControls} from './controls.js'
 import {register} from './geometry.js'
 import {cameraDefaults} from '../reference-data.js'

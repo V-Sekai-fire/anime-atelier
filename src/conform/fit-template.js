@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {assembly} from '../dna/archive.js'
 import {optimizer} from './fit-step.js'
 import {applySkin,residuals,solverCounts} from './fit-skeleton.js'

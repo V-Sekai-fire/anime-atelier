@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A drop-shoulder jumper. Draft in millimetres above the fitted waist. The
 // welt can be hitched up at the front without changing the armhole or neck.
 import {Quaternion,Vector3} from 'three'

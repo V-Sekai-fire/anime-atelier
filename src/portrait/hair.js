@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {Surface,map,PI,TAU,sin,cos,min,max,lerp,smooth,bell,random} from './surface.js'
 import {scalpRadius,chart,hairline} from './scalp.js'

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .tissue-view{width:min(820px,95vw);max-height:94dvh;background:var(--paper);color:var(--ink);padding:14px 18px;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 100px #0008;margin:auto}
 .tissue-view::backdrop{background:#0909099c}
 .tissue-line{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}

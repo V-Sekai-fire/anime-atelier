@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Set ZMOD to the initial block and optionally ZMOD_APPEND to a second block.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

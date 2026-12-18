@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {DataTexture,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping} from 'three'
 
 // A single pronounced knit V between purl channels. Rasterize short round

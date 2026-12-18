@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Character jobs run sequentially and must leave room for the editor, even
 // when the host Python would otherwise start a worker on every CPU.
 export function conversionEnv(env=process.env){

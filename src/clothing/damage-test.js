@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A test belongs to the editor session. It can outlive a layer rebuild, but it
 // never enters the wardrobe, history, worker inputs or exported materials.
 const intact=Object.freeze([])

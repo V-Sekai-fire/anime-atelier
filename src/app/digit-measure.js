@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import './digit-measure.css'
 import {checkFingerNails} from './finger-nail-check.js'
 import {measureExtremity,measurementCSV,sampleMetric,solveMeasurement,markerPosition} from '../extremities/measure.js'

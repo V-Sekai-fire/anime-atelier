@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3,Quaternion} from 'three'
 import {bell,smooth} from '../sand-finish.js'
 

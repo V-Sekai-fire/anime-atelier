@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against the local backend with installed editor files.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

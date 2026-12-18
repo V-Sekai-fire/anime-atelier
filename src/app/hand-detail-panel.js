@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {handFields,sourceHandDetail} from '../extremities/hand-detail.js'
 import {div,slider,section,tool,titleRow,toggle} from './ui.js'
 

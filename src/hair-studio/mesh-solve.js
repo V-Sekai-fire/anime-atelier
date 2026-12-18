@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Each solve owns one cancellable worker. On non-isolated hosts the solver
 // runs single-threaded inside that worker, without opening another window.
 export async function meshSolve(mesh,params,progress,signal){

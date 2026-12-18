@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,choose,div,h,info,select,span} from '../app/ui.js'
 import {accessoryFormat,back,blankAccessory} from '../content/accessories.js'
 import {browserAccessories} from '../content/accessory-library.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A portable WebGL skinned mesh has four influences. Fitting on the
 // animated surface keeps a small lip joint if it makes a large difference.
 // The primary DNA files retain the complete original weight tables.

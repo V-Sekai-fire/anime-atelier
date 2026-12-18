@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {applyHands} from '../extremities/hand-presets.js'
 import {builtInHands} from './hand-presets.js'
 

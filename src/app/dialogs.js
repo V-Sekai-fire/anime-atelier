@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {assetTerms} from './asset-terms.js'
 import {showAbout} from './about.js'
 import {settingsDialog} from './settings/dialog.js'

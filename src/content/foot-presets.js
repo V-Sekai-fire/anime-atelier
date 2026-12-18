@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {captureFeet} from '../extremities/foot-presets.js'
 
 // Portable foot settings only. The recipient keeps their body, skin library,

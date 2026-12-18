@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Facial fitting units are millimetres, with height relative to the 1.6 m plane.
 import * as T from 'three'
 

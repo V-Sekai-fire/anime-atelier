@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Bake both vertex maps locally from the verified body archive.
 import {lstat,mkdir,open,unlink} from 'node:fs/promises'
 import {endianness} from 'node:os'

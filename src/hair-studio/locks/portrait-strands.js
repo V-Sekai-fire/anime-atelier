@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {N,stride} from '../curves.js'
 import {blockSize,blocksPerFiber,fiberSeed,validExposure} from './view-bins.js'

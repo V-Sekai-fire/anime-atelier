@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One content-addressed attachment contains the UHV1 solve and the original
 // audio bytes. Channel names keep the clip independent of the current face.
 export const voiceRate=16000,voiceFps=50,maxVoiceSeconds=600,maxVoiceBytes=64*1024*1024

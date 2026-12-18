@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {MathUtils,SpotLight} from 'three'
 import {clearKeyFlag,keyFlagControls,updateKeyFlag} from './key-flag.js'
 

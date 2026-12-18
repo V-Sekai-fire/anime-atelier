@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hasPackageFile} from '../platform/pack-reader.js'
 import {readBodyTile} from '../epic/package-reader.js'
 import * as T from 'three'

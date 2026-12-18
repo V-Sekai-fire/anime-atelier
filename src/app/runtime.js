@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {starter} from '../content/starter.js'
 import {dnaKind,readIdentity,fingerprint} from '../epic/identity-files.js'
 import {prepareEyeSurfaces} from '../portrait/eye-accessories.js'

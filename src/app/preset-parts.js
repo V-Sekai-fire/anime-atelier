@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {digitControls} from '../extremities/index.js'
 import {normalizeProject,labelOf} from './storage.js'
 import {stateFor} from './runtime.js'

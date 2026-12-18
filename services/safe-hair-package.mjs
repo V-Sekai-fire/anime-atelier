@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local SAFE-Hair package boundary. Publisher files and derived geometry never
 // leave the runtime folder. Jobs exchange only a portrait and SHF1 strands.
 import {createHash,randomUUID} from 'node:crypto'

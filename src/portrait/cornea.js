@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {setSlot,slotUniforms} from '../studio/material-slots.js'
 import {eyeLook} from './eye-settings.js'
 import {creatorEyesOn} from './creator-eyes.js'

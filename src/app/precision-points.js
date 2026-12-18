@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {propertyNumber} from './inspector.js'
 import {isRigged} from '../rig/schema.js'
 import {curves,groups,definition,locationName,newPoints} from '../precision/features.js'

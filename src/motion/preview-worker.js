@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import tables from '../epic/tables.js'
 import {streamSitting} from './sitting-stream.js'
 import {garmentKey,rememberBackend,pulloverKey,rememberOptimizer,solvedOptimizer} from '../clothing/cloth-host.js'

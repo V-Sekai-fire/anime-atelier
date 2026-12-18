@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 const n=24049
 const headLabels=[
   'Nose tip','Nose bridge','Brow ridge','Left cheek','Right cheek',

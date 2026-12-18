@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {instantiateCustom} from './runtime.js'
 let app
 self.onmessage=async({data:{id,init,run,estimate,align}})=>{

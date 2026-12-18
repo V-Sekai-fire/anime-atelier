@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3,CatmullRomCurve3,CanvasTexture,RepeatWrapping} from 'three'
 import {grid,mix,smooth,bell,settle,tape} from '../sand-finish.js'
 import {bodyColliders} from '../cloth-contact.js'

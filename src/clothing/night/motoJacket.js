@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Open, asymmetric double rider. The two facings, pocket welts and belt
 // ends are attached after the shell relaxes, in the fitted panels' frames.
 import {Quaternion,Vector3} from 'three'

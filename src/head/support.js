@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Geometry in the calibrated head frame (mm). Joint 698 drives the lower
 // arch, 804 drives the jaw skin. They share a pivot in the rest archive.
 import {Matrix3,Vector3} from 'three'

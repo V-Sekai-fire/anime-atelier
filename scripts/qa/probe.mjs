@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {readFile} from 'node:fs/promises'
 import {readEpic} from '../../src/epic/archive.js'

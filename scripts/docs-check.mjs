@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // The documentation rules this repository takes from FoundationDB's own docs:
 // their pages are title-cased headings over declarative prose, every code block

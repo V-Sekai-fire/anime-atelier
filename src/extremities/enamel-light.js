@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {MathUtils,Vector3,Vector4} from 'three'
 
 // One close strip has parallax. Two curved plates facing the same direction

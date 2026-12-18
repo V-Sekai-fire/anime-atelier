@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createLipPreview} from './preview.js'
 
 // Only the posed mesh is rendered, with no trace or reference images. The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import './style.css'
 import {getEngine,project,calculate} from './app/models.js'
 import {createStage} from './studio/stage.js'

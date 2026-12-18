@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewOrder,initialSpans} from './strand-preview-order.js'
 import {movingBudget,strandScale,sameScale} from './strand-budget.js'
 

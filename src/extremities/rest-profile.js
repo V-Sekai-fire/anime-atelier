@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Resting movement belongs to the character, separate from a keyed pose.
 // The lift tool previews the same defaults before opting into clip motion.
 export function restProfile(digits,side){

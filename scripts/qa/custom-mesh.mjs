@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // End-to-end UI registration test. Set SCAN to a local GLB to exercise the
 // dense-mesh reader. It never uploads user geometry or stores it in a fixture.
 import {chromium} from 'playwright-core'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Vector3,Triangle,BufferGeometry,BufferAttribute,DynamicDrawUsage,StaticDrawUsage} from 'three'
 import {ConvexHull} from 'three/examples/jsm/math/ConvexHull.js'
 import {MeshBVH} from 'three-mesh-bvh'

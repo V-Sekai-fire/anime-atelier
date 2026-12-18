@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Offline body DNA assembly. All skin, pose and shape data are
 // generated locally from the matching body rig. No upload or native bridge.
 import {projectedState} from '../epic/projection.js'

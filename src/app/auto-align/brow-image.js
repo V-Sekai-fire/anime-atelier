@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // An image-space objective for the actual strand renderer. As in EMS
 // (Li et al., 2023) and Im2Haircut (Sklyarova et al., 2025), keep matte,
 // flow and extent distinct. Here we infer no unobserved 3D fibre directions.

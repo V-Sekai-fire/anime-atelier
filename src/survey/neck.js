@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../math/mesh.js'
 
 // Profile offsets are in mm. Optional fifth entry sets the minimum. Each row names

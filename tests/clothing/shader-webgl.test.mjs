@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonPath} from '../../services/addon-path.mjs'
 // CLOTH_WEBGL=1 node --test tests/clothing/shader-webgl.test.mjs
 // No app server, existing tabs or project state required.

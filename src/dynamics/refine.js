@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Pressure patches use two subdivision passes, the toe preview one.
 // The fitted vertices remain a prefix so rig and control IDs stay stable.
 import {normals} from '../math/mesh.js'

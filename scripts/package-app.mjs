@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // Build the desktop application for one platform: the official Electron
 // runtime, the editor bundle and the Companion in one archive.

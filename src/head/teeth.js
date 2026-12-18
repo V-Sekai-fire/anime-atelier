@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Values are deformation weights, independent of the temporary inspection pose.
 import {toothModes} from './catalog.js'
 const nativeKeys={

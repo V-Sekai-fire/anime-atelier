@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {surfaceControls} from '../survey/surface.js'
 
 // Only migrate untouched values in previews saved before local sculpting.

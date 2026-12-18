@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Black canvas high tops. The last is authored in millimetres, from toe to heel.
 // Each station describes the centre (then collar), eye stay, side and insole.
 import {Vector3} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The CLI installer and optional native launchers start the same service.
 // No Vite server, static file mount, project routes or unrestricted file paths are exposed.
 import {createServer} from 'node:net'

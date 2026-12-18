@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Run local UE5.9 Speech2Face models with their original control order and fitted DNA."""
 
 from pathlib import Path

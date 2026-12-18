@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion} from 'three'
 import {loadClip} from './clip.js'
 import {eyeMotion,eyeChannels} from '../portrait/eye-motion.js'

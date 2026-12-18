@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A common optical response for the living cuticle geometry and the
 // surrounding hand in the skin shader. Work in linear RGB in both cases.
 const undertone=[-.148,.014,.145],capillaries=[.012,-.351,-.334]

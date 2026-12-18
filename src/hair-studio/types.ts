@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export type MeshWarningKind = 'hair_cards' | 'open_sheets' | 'low_poly' | 'full_body' | null;
 
 export interface MeshDiagnostics {

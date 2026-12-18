@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The release catalog describes a slice of the publisher’s Commit.gitdeps.xml at one
 // commit. No project, tab, environment override or remote manifest supplies
 // a package URL. The raw cache is never mounted on the web server.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep the material in linear RGB. The editor's UV picker is a UI texture.
 const saturate=x=>Math.max(0,Math.min(1,x))
 const b=.3

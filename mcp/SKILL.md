@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 ---
 name: atelier
 description: Inspect and control a paired Anime Atelier editor through its local MCP tools.

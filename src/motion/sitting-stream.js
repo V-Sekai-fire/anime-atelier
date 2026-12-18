@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sitting} from './sitting.js'
 import tables from '../epic/tables.js'
 import {previewKey,faceKey,previewBodyKey,previewHairKey} from './preview-store.js'

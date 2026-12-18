@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color,DataTexture,LinearFilter,MathUtils,ShaderChunk,Vector2,Vector4} from 'three'
 
 // A finite studio flag projects from one edge of the beam. Dimensions are

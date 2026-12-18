@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N} from '../curves.js'
 
 // RG encode the signed normal/binormal components of a filtered unit tangent.

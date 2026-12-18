@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute,BufferGeometry,DoubleSide,DynamicDrawUsage,Mesh,Vector3} from 'three'
 import {createGarmentMaterial,updateGarmentMaterial} from './shader.js'
 

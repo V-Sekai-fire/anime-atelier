@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Offline consistency check for historical production records and live pins.
 // Run with node services/character/verify.mjs. No private installation needed.
 import assert from 'node:assert/strict'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {MeshoptSimplifier as solver} from 'meshoptimizer/meshopt_simplifier.module.js'
 import {readGLB,readOBJ} from './geometry.js'
 

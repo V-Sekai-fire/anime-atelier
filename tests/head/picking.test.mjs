@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {Ray,Vector3} from 'three'

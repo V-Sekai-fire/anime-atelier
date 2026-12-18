@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {lipLibrary} from './library.js'
 import {button,component,div,download,info,picker,section,titleRow} from '../app/ui.js'
 import {accents} from '../portrait/accents.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Original miniature eye studies. Run from the project root with
 // node scripts/eyes/preset-cards.mjs. No editor, model, or texture inputs.
 import {chromium} from 'playwright-core'

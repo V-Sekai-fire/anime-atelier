@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Fitted world-space FK with all the sparse skin weights intact.
 import {Matrix4,Quaternion,Vector3} from 'three'
 import {skinForShape} from './skin.js'

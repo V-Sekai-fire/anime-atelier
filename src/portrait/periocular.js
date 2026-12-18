@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sat,smooth} from './surface.js'
 
 // Estimate how much of the sky is hidden by nearby skin in the posed

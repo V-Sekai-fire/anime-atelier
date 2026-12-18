@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run from Forma with node --test tests/portrait/portrait.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'

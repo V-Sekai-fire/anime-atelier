@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Transfer one coherent surface per layer. A button shank, loose tuft or
 // individual stitch is not a second waistband. Excluding trim also keeps the
 // moving lower layer small enough to accompany the body in a single bake.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {preference} from '../app/preferences.js'
 import {libraryItems} from '../../services/content-catalog.mjs'
 import {createExportNotice} from '../epic/export-terms.js'

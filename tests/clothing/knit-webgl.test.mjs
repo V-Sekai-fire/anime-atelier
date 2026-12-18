@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonPath} from '../../services/addon-path.mjs'
 // CLOTH_WEBGL=1 node --test tests/clothing/knit-webgl.test.mjs
 import test from 'node:test'

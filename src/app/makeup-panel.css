@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .makeup-panel .mk-head{display:flex;align-items:center;justify-content:space-between;padding:7px var(--gap);gap:8px}
 .makeup-panel .mk-head .link{font-size:11px}
 .makeup-panel .mk-head .ic{width:14px;height:14px}

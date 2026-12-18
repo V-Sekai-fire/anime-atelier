@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {contentLibrary} from './content.js'
 import {libraryRoute} from '../../../services/content-catalog.mjs'
 import {groups,models} from '../../../services/package-catalog.mjs'

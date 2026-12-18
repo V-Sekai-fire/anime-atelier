@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Material coordinates are in the neutral body, in metres.
 // The same coordinates cut the fitted shell and locate pressure on animated skin.
 import {clamp,smooth} from '../dynamics/contact.js'

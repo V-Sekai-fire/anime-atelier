@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Build a local reference head from the verified SAFE-Hair and USC-HairSalon inputs."""
 
 import contextlib

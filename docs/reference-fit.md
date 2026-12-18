@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Fit a Body to Reference Photos
 
 Open **References** on an editable MetaHuman body. Add front, side and back photos of the same pose. Use the side view to check depth. Check the floor, scale and lens on each photo first. A camera you have set stays fixed during fitting. For best results keep the arms clear of the torso and use the same camera height across views.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {creatorOn,skinFor} from '../skin/creator.js'
 import {eyeKeys} from '../portrait/eye-settings.js'
 import {appearanceControls} from '../portrait/complexion.js'

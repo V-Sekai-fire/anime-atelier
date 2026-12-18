@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A saved body stores both GUI coordinates and an
 // evaluated snapshot. The latter is authoritative for external posed scans.
 import {Matrix3,Matrix4,Quaternion} from 'three'

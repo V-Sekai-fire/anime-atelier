@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The directional light uses a 2.8 m wide orthographic shadow frustum.
 // Three's PCF Soft path leaves shadowRadius unused. For this rig express it
 // as the filter radius in shadow texels at a 10 cm caster/receiver gap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Procedural anterior iris. Distances are fractions of the iris radius.
 // The shader stretches the annulus from 1/4 to 1 as the pupil changes.
 import {TAU,random,sat,smooth,lerp,bell} from './surface.js'

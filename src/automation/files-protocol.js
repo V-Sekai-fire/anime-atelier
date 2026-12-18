@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {z} from 'zod'
 import {valid,validAsset,extensions} from '../platform/project-file.js'
 

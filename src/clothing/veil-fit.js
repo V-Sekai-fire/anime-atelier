@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Front envelope of the fitted face in the cutter's millimetre frame.
 // Rasterise only the upper cheeks, bridge and nose. The two surfaces
 // diverge below the nose, where the scarf hangs clear of the mouth.

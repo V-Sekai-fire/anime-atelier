@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {constants,lstatSync} from 'node:fs'
 import {open} from 'node:fs/promises'
 import {homedir} from 'node:os'

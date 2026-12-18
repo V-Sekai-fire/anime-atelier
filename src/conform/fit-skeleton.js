@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Kinematics for the scan fitter. All distances are in cm except the rig's
 // corrective translations and the three root controls, which use metres.
 import {Quaternion,Matrix3,Matrix4,Vector3,Euler} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N,stride} from './curves.js'
 
 // Only retain contacts. Each pair stores a point index and three signed

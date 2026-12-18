@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {timingSafeEqual} from 'node:crypto'
 import {WebSocketServer} from 'ws'
 import {commands,endpoint,maxInput,maxOutput,port,hello,proof,reply,sign,state} from '../src/automation/protocol.js'

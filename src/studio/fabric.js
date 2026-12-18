@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packFetch} from '../platform/pack-reader.js'
 import {shinGLSL} from '../epic/shin.js'
 import {jewelryShadows} from '../clothing/jewelry-shadow.js'

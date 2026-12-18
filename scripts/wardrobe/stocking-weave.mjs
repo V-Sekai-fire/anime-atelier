@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonOutput} from '../../services/addon-path.mjs'
 // Offline import. Run with the updated Stocking Tears project zip.
 // Keep the complete repeat (about 102 warp ends by 116 weft picks) so that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {libraryProtocol,libraryRoute,libraryStatusRoute,contentItems} from './content-catalog.mjs'
 // Fixed publisher inputs. The library also accepts a manifest ID, resolved
 // only against allowlisted Anime Atelier objects. No client-supplied URLs or paths.

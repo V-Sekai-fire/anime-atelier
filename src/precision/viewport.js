@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewBody} from './preview-body.js'
 import {eyePreview} from '../portrait/eye-preview.js'
 import * as T from 'three'

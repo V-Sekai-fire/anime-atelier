@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Choose a non-folding diagonal first and avoid skinny triangles second.
 // Match the model's float32 precision when comparing near-symmetric quads.
 const f=Math.fround

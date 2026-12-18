@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector2} from 'three'
 import {photo} from '../app/photo.js'
 import {measurementReport} from '../app/measurement-report.js'

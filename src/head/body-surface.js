@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD} from './archive.js'
 
 // The welded template starts with the portrait (including the collar seam).

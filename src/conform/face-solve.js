@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD,JOINTS,TEETH,EYE,readHead} from '../head/archive.js'
 import {readFaceFitModel} from './face-fit-model.js'
 import {fitRegions} from './face-fit-regions.js'

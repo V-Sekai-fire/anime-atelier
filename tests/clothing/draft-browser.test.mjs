@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Start the local editor, then run CLOTH_DRAFT=1 node --test tests/clothing/draft-browser.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'

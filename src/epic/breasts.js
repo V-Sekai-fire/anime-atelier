@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {settleBreasts} from './breast-physics.js'
 import {clamp,smooth} from '../math/mesh.js'
 

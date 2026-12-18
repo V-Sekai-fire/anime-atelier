@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {dentalSettings} from '../portrait/head-properties.js'
 import {petite} from '../content/starter.js'
 

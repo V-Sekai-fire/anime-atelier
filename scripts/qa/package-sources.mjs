@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Metadata only. This never accepts terms, retrieves models or updates pins.
 import {readFile} from 'node:fs/promises'
 import {characterSourceUrl} from '../../services/character-download.mjs'

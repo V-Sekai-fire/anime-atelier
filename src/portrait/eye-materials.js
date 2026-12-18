@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Each lid effect uses a soft band with a separate falloff right at the rim.
 // The names also identify editable fields in existing material documents.
 const edges=['Outer','Top','Inner','Bottom']

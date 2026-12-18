@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Starting values for a single panel. Applying one never changes the other
 // regions, the base identity, the point layer or the expression.
 export const regionalPresets={

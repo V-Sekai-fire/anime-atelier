@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Continuous sweater and pullover solves on joined 10 Hz Dynamic samples."""
 
 import base64

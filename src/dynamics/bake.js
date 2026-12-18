@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {animateIdentity} from '../motion/frame.js'
 import {createDynamics} from './engine.js'
 import {captureFrame,packFrames} from './cache.js'

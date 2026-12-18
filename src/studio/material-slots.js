@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color,Vector4} from 'three'
 import {catalog,levels,slotKeys,slotTitle} from './material-layout.js'
 import {eyeGraph,graphParameters,graphFields} from '../portrait/eye-graph.js'

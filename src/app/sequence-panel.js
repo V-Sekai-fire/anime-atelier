@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {isRigged} from '../rig/schema.js'
 import {labelOfClip} from '../motion/clip.js'
 import {sequenceCatalog,sequenceInfo,sequencePair,templateIds,faceCSV,faceCSVTemplate,playRate} from '../motion/sequences.js'

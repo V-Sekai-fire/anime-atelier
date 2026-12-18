@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Tailored collar stand, shoulder facing and crossed lapels. Each colour
 // change is a cut in the mesh, so the braid follows the same deformed edge
 // as the wool underneath it even at grazing angles.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {getAsset,saveAsset} from './storage.js'
 import {readFile,attr,button,h,div,span,clamp} from './ui.js'
 import {slot,facePlacement} from './reference-data.js'

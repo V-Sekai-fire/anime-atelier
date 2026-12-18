@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewSurfaceMesh} from './preview-geometry.js'
 import {BufferAttribute,BufferGeometry,Group,Matrix4,Mesh,Quaternion,Vector3} from 'three'
 import {isBandStack,mandrelRadius as R} from '../content/accessories.js'

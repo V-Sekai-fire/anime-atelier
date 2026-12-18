@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 :root{
   --paper:var(--pg-panel);--ink:var(--pg-text);--text:#d6cec6;
   --sub:var(--pg-text-2);--faint:#978d84;--line:var(--pg-border);--hair:#332f2b;

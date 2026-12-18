@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {localFetch} from '../platform/companion.js'
 import {garmentURL,rememberOptimizer} from './cloth-host.js'
 import {usesPulloverGrid} from './definitions.js'

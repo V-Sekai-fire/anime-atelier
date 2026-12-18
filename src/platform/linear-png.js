@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {strToU8,zlibSync} from 'fflate'
 
 // Write raw linear texels without a canvas color transform, alpha

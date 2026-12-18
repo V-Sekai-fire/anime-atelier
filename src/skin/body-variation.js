@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mapSize} from './face-map.js'
 import {random} from '../portrait/surface.js'
 

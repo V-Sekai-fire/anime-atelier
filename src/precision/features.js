@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Vertex IDs refer to the neutral SKM_Face. Paired features are listed on
 // the character's left. The editor projects their real right-side partners.
 export const groups={

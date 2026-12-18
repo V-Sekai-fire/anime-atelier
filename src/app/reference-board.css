@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .stage:not(.ref-active) .ref-grid,
 .ref-active :is(.snap,.pg-nav-gizmo,.canvas-host>.overlay,.stage-status,.quick-pose){display:none}
 .ref-angles{display:contents}

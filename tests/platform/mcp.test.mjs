@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import assert from 'node:assert/strict'
 import {once} from 'node:events'
 import {createServer} from 'node:net'

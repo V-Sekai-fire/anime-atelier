@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {softBodyMotion,cageMotion} from './soft-body.js'
 import {poseDelta,surfacePreview} from './surface-preview.js'
 import {normals} from '../math/mesh.js'

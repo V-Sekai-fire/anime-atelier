@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Slot IDs are also project keys. Binding names go into the materials.json
 // descriptor used by texture export, independently of the displayed labels.
 export const levels=[...Array.from({length:5},(_,i)=>'LOD'+i),'LOD5to7']

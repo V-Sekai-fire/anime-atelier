@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // AIST 1997–98, young female cohort, page 2. Source columns by AIST ID.
 export const sources = {
   statistics: 'https://www.airc.aist.go.jp/dhrt/97-98_Statistics.pdf#page=2',

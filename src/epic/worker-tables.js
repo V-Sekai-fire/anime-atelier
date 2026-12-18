@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Each worker has its own module instance. A nested worker can inherit the
 // verified tables from its parent before loading any character modules.
 export let inheritedTables

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {surfaceFamily} from './definitions.js'
 import {createCouture} from './couture.js'
 import {createTailored} from './tailored.js'

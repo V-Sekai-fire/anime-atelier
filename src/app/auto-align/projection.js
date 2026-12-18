@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {cameraDefaults} from '../reference-data.js'
 import {standardLens} from '../../studio/optics.js'
 

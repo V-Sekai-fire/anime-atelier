@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonPath} from '../../services/addon-path.mjs'
 import { readFile } from 'node:fs/promises'
 import { loadBody, controls } from '../../src/body/index.js'

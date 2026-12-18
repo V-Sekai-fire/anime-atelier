@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Native form so a donor needs neither the editor nor Companion.
 export function donationPage(res,status=200,error=''){
   res.writeHead(status,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',

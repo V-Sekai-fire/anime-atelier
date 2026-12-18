@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {tx} from '../app/project-library.js'
 
 // Share the browser's recipe store with outfits, lips and faces. Distinct

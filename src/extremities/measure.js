@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Editor-specific measurements on the neutral rig. Attachment records map
 // each sample back onto the posed joint or the original triangle edge.
 import {Quaternion,Vector3} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // COMPANION_BROWSER=1 node --test tests/companion/providers.test.mjs
 // Isolated browser, synthetic companion. No local files or provider calls.
 import {test} from 'node:test'

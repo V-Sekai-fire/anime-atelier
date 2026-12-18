@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {spawn} from 'node:child_process'
 import {voiceCommand,voiceInstalled} from '../companion/native.mjs'
 const local=/^(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$/i

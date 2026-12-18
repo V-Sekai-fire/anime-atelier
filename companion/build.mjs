@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {copyFile,cp,mkdir,mkdtemp,readFile,readdir,realpath,rename,rm,stat,writeFile} from 'node:fs/promises'
 import {isBuiltin} from 'node:module'
 import {basename,dirname,join,resolve} from 'node:path'

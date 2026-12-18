@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Body archetype pose interpolation. The generated parameters come
 // from the same manifest as the body archive. All distances are in radians.
 import {Quaternion, Euler} from 'three'

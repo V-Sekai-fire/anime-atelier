@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 @font-face{font-family:Geist;src:url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
 *{box-sizing:border-box}
 html,body{margin:0;background:#f9f9fb;color:#22222a;font:14px Geist,sans-serif;letter-spacing:-.015em}

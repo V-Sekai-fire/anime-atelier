@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {loadEpicPresets} from '../../src/presets/epic.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'

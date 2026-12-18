@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Versioned first-party recipes. These stable IDs are part of saved projects.
 // The character meshes, solver tables and optional fabric maps are separate.
 import {builtInFeet} from './foot-presets.js'

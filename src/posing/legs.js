@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Solve the two load-bearing chains against a common horizontal plane. The
 // fitted model determines segment lengths, foot clearance and pelvic height.
 import {Vector3,Quaternion,Matrix4,Euler} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {smooth} from '../math/mesh.js'
 import {linearPng} from '../platform/linear-png.js'

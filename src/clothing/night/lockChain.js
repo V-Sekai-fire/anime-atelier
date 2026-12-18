@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {silver,necklace,charm} from './pendant-chain.js'
 export {finish,clearance} from './pendant-chain.js'
 

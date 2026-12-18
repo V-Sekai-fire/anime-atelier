@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import { frame, add, sub, mul, unit, dot, point } from './slices.js'
 const horizontal = (v) => [v[0], 0, v[2]]
 const deg = 180 / Math.PI

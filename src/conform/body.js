@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fitTemplate} from './fit.js'
 import {writeDNA} from '../epic/package-writer.js'
 import {readIdentity} from '../epic/identity-files.js'

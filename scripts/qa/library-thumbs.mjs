@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {chromium} from 'playwright-core'
 import {mkdir,writeFile} from 'node:fs/promises'
 const browser=await chromium.launch({channel:'chrome',headless:true})

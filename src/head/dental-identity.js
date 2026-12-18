@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Neutral crown detail, smile response and surface color have separate lifetimes.
 // Missing adjustments preserve the authored face and animation.
 const field=(id,label,min=-1,max=1,step=.01)=>({id,label,min,max,step})

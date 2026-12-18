@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4} from 'three'
 import {wrapInertia} from './wrap-inertia.js'
 

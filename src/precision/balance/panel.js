@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,icon,pressed,select,span,tool} from '../../app/ui.js'
 import {links,rf,library} from './geometry.js'
 import {measureHead,solveBalance} from './solver.js'

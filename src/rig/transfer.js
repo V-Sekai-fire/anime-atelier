@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Fit a translation correction to the original facial preview. Rotations,
 // scales, the bind pose and the DNA stay unchanged. This conversion is local
 // to a baked animation. The base pose evaluator remains the source of truth.

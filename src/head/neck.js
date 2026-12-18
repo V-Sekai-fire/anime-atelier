@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD,JOINTS} from './archive.js'
 
 const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)

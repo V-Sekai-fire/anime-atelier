@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A signed narrow band in portrait space. Rasterize the outermost front
 // and back of the dressed torso, including open knits and collar seams.
 // The same bytes drive the CPU constraints and the follower shader.

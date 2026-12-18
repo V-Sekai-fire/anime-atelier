@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {creatorEyesOn} from './creator-eyes.js'
 import {bakeEye,eyeTile} from './eye-atlas.js'
 import {Color,DataTexture,LinearFilter,LinearMipmapLinearFilter,SRGBColorSpace} from 'three'

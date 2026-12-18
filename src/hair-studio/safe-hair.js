@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../portrait/surface.js'
 import {readPortraitPigment} from '../platform/portrait-pigment.js'
 import {guides,N,stride} from './curves.js'

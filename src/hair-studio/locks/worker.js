@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {validExposure,validBindings} from './view-bins.js'
 import {bakeStorage,loadLocks,saveLocks} from './cache.js'
 

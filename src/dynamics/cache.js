@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Independent frame blocks. Playback needs the same fitted mesh and vertex order,
 // but no retargeter, constraints, clip file or running physics.
 import {deflateSync,inflateSync} from 'fflate'

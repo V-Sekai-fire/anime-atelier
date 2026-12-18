@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Coordinated jaw edits in the neutral frame, before expression skinning.
 // The archives contain facial joints and a dental mesh, not a measured skull.
 import {Matrix3,Vector3} from 'three'

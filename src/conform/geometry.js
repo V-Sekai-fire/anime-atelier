@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Read geometry only. Materials, external resources, scripts and animation
 // tracks in an artist's file are never needed for point correspondence.
 import {Matrix4,Vector3,Quaternion} from 'three'

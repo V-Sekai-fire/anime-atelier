@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {TAU,PI,min,max,abs,lerp,sin,cos,sqrt,sat,bell,smooth} from './surface.js'
 

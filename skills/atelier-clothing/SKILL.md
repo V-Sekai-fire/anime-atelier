@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 ---
 name: atelier-clothing
 description: Create, coordinate or review editable Anime Atelier clothing, footwear and accessories. Judge photographic fidelity against references in the 3D editor and deliver through Clothing → Library and the appropriate package path.

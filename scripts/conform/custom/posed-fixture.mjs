@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Re-index and decimate a procedural reach before fitting.
 // No matching template surface indices are handed to the optimizer.
 import {createPoser} from '../../../src/posing/index.js'

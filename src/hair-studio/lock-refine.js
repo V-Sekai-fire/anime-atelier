@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One row per edited guide: guide ID, signed gather %, bend smoothing %,
 // maximum stagger in millimetres. A selection is never part of the recipe.
 export const refinementRows=groom=>groom.edits?.find(e=>e.op==='Refine')?.locks

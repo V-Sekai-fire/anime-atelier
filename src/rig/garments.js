@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute} from 'three'
 import {surfaceFamily,templates} from '../clothing/definitions.js'
 import {createFitted} from '../clothing/fitted.js'

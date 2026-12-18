@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {div,h,span} from './ui.js'
 import './viewport-cursor.css'
 

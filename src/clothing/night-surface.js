@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Width of an observed repeat (metres), relief, roughness variance,
 // micro-cavity contrast. These are grain samples, independent of the print.
 const swatches={

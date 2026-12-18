@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .hair-create .hair-attach{padding:12px 9px;flex-wrap:wrap;justify-content:center;border:1px dashed var(--pg-border-3);border-radius:6px}
 .hair-create .hair-attach .hint{flex:1 1 105px}
 .hair-create .hair-input.dropping{background:var(--soft)}

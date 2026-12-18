@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion,Vector3} from 'three'
 import {addRotation,principalQuaternion} from '../conform/alignment.js'
 import {createSculpt} from './sculpt.js'

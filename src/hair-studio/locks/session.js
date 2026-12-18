@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fiberKey} from '../trim.js'
 import {prepareLocks} from './prepare.js'
 import {hybridHair} from './render.js'

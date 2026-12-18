@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {solveDrape,packDrape} from '../clothing/drape.js'
 import {createTailored} from '../clothing/tailored.js'
 import {encode,decodeMotion} from '../clothing/nedo.js'

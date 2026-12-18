@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {buildCli} from '../companion/cli-build.mjs'
 import {readFile,realpath} from 'node:fs/promises'
 import {relative,resolve,sep} from 'node:path'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Ratios in the neutral head frame. Horizontal coordinates are cheek-span
 // fractions. Vertical coordinates run from the eye line to the chin base.
 // RF values are approximations read from the supplied 497 x 618 diagram.

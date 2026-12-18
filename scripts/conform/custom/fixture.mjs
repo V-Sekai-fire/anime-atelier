@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Synthetic surface with known ground truth, independent of any human scan.
 // Deform coordinates analytically, then replace groups of vertices by voxel
 // centroids. The resulting topology has neither a matching vertex count nor

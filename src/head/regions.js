@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Euler} from 'three'
 import {principalQuaternion,addRotation} from '../conform/alignment.js'
 import {blendPatch,projectRegions} from '../conform/face-projection.js'

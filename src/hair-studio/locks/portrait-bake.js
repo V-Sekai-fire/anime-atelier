@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color,Vector3} from 'three'
 import {strToU8} from 'fflate'
 import {N,accentMask,defaultAccent} from '../curves.js'

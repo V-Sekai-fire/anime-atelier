@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Portable local benchmark and viewer with a self-contained game package.
 // The HTML contains no project, editable hair archive, external JS, or fonts.
 import {readFile,writeFile,stat} from 'node:fs/promises'

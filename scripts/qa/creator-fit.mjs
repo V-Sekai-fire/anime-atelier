@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Browser transactions vs a separate, independently initialized body solver.
 // Keep the state on each side of the comparison separate throughout each drag.
 import assert from 'node:assert/strict'

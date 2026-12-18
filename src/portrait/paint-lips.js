@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The neutral face UV tile wraps both lip rolls around a narrow slit.
 // Keep the paint in this space so it stretches with an opening mouth.
 const size=2048,cx=size/2,cy=1200

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise a real range drag and a parked Body loop in an isolated profile.
 // Count work directly so a fast disk cache cannot conceal another bake.
 import assert from 'node:assert/strict'

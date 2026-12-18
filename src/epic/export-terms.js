@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // End-user downloads only. Local saves and checkpoints never pass through here.
 const agreementKey='atelier.export.character.2026-12-10'
 // Only fixed local text can enter the consent dialog. File names and project

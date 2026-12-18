@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {prepareContacts} from '../clothing/contact.js'
 import {createDynamics} from '../dynamics/engine.js'
 

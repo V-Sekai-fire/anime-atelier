@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {deform} from '../epic/shape.js'
 import {controls,skeleton,rawFor,jointCenters,blendSkin,applySkin} from './fit-skeleton.js'
 

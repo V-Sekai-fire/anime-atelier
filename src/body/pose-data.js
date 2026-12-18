@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Direction-matched MHR angles in radians. See scripts/body/poses.py.
 export const angles={
   "a": [

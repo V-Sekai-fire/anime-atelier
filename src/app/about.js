@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import pkg from '../../package.json' with {type:'json'}
 import {attr,div,h,span,tool,toggle} from './ui.js'
 import {usagePreference,setUsagePreference} from '../platform/web/usage.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color,MathUtils} from 'three'
 import {defaultAccent} from './curves.js'
 

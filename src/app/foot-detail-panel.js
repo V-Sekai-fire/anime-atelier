@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sourceFootDetail,footFields,toeToneIds,toeJointIds} from '../extremities/foot-detail.js'
 import {attr,div,button,info,slider,section,pressed,tool,titleRow,toggle} from './ui.js'
 

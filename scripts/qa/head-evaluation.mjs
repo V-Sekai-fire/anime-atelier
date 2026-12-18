@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the measurement bounds and both reset actions from
 // the visible controls. Compare all 54,412 rest points after each undo.
 import {chromium} from 'playwright-core'

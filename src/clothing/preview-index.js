@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute,DynamicDrawUsage} from 'three'
 
 // Shadows and color alternate within a frame. Give each list its own

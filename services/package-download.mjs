@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Shared by package installers. Callers provide fixed, reviewed source entries.
 import {createHash,randomUUID} from 'node:crypto'
 import {open,rename,rm} from 'node:fs/promises'

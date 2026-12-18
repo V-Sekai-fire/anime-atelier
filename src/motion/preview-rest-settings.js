@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The renderer reads the finish live. Use this same projection for warm
 // decoders and persisted loops, including chair and motion-capture pages.
 // Unknown settings default to affecting the bake.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3,CatmullRomCurve3} from 'three'
 import {installMetal} from '../metal.js'
 import {neckline,tau} from './choker-fit.js'

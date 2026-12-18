@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Read one publisher-pinned DNA 2.4 body. This is separate from the editor’s
 // DNA 2.5 import for arbitrary user files. Validate the complete input before
 // using any section lengths, vector counts or JSON in it.

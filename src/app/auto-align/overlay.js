@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Retain only source coordinates and mesh/joint IDs. There is no detector
 // state in history, project archives or the rendering loop.
 export function correspondences(view,item,face){

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .dental-panel .pad+.pad,.dental-panel>.lash-panel>.pad{padding-top:0}
 .dental-tools,.bite-summary,.lash-picker{display:flex;align-items:center;gap:8px}
 .dental-tools .tool,.lash-panel .group-title .tool{margin-left:auto}

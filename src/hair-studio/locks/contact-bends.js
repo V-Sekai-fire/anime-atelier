@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N,stride} from '../curves.js'
 import {blocksPerFiber,blockSize} from './view-bins.js'
 import {projectSupport,projectSpan,spanProjection} from './support.js'

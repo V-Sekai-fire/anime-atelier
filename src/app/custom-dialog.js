@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {cameraEditor,cameraDefaults,viewOptions,cameraReport} from './custom-views.js'
 import {cameraSummary} from '../conform/viewpoints.js'
 import {pointLabel} from '../conform/head-target.js'

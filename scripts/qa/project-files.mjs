@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // node scripts/qa/project-files.mjs [optional-project-archive ...]
 // A fresh Playwright context and temporary home keep tests out of the real workspace.
 import {epicRoot,resolveAsset} from '../../services/epic-paths.mjs'

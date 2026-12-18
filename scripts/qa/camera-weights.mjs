@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Replay the inconsistent 2D targets made in the Chrome importer.
 import {readFile,writeFile} from 'node:fs/promises'
 import {rig} from './shape.mjs'

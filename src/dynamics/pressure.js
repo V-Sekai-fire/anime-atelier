@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {at,clamp,smooth,segments,segmentFrame,zone} from './contact.js'
 import {createPatch,reconstruct,finishPatch,refreshContactNormals} from './refine.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Raycaster,Vector3} from 'three'
 
 // Ctrl toggles the marker layout. Dragging without Ctrl edits the shape.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Detached project, real editor, worker, GL and downloads. A new browser
 // context owns *all* project data and cache entries. Never use a shared tab.
 // PROJECT=/path/to/actor.ultrahuman [HAIR_FILE=/path/to/override.hair]

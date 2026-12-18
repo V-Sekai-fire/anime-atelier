@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {parse} from 'acorn'
 
 // Private pack tables are data. Never import or evaluate JavaScript from a picked folder.

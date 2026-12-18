@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {protectedPoints,displaced} from '../solve/parameters.js'
 import {allPresets} from '../../head/catalog.js'
 import {links,proportions} from './geometry.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {browStyle,browEnvelope} from '../../portrait/brows.js'
 import {projector} from '../../portrait/attachment.js'
 

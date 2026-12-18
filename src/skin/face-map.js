@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Three scalar channels in template space. The first is local pigment absorption,
 // the second is red chroma variation centered on 128. The third modulates
 // local roughness without writing any highlights into the pigment.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export {digitControls,digitPresets} from './controls.js'
 import {createFolds} from './folds.js'
 import {createWristRelief} from './wrist-relief.js'

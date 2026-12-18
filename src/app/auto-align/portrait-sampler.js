@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Scene,Vector3,WebGLRenderTarget,SRGBColorSpace} from 'three'
 import {cameraForReference} from '../reference-camera.js'
 import {makeLight} from '../../studio/rig-light.js'

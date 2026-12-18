@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {saveSettings} from './settings-controls.mjs'
 import {mkdir} from 'node:fs/promises'
 import {chromium} from 'playwright-core'

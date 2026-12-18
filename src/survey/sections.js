@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {refineSurface} from './surface.js'
 import {smooth,extent,normals} from '../math/mesh.js'
 import {tapeSamples,readMeasures} from '../epic/tapes.js'

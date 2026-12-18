@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readFileSync} from 'node:fs'
 for(const tag of process.argv.slice(2)){
  const samples=JSON.parse(readFileSync('output/rig/'+tag+'.json'))

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Sample along a directed half-edge walk. In particular a ray
 // leaving the skin can stop on an edge even if a nearby face projects closer.
 // Single precision is significant at the branch between a vertex and an edge.

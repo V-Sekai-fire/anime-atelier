@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Cross sections in the welded template's rest frame. Positive y points
 // towards the nose and positive z projects towards the viewer. The new
 // fields share the anatomy layer's side weights and bind-space conversion.

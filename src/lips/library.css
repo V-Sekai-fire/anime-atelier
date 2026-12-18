@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .lip-library{padding-block:5px 10px;border-block:1px solid var(--line)}
 .lip-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:260px;overflow:auto}
 .lip-library-card{position:relative;min-width:0}

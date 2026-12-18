@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {web} from '../platform/host.js'
 import {localFetch} from '../platform/companion.js'
 const offline=web?'Connect Anime Atelier Companion to use Nano Banana.':'Open the editor on the local Anime Atelier server to use Nano Banana.'

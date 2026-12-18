@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Move the fitted Petite rig sideways and let the skirt settle over 50 frames.
 // Compare lower crease angles with the original cut for pressed and plain skirts.
 import {rig} from './shape.mjs'

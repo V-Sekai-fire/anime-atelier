@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Reader,Writer,equalBytes,requireDNA} from './format.js'
 
 // A lower-LOD point has a barycentric anchor and a displacement in the

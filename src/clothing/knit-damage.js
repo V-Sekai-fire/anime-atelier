@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Triangle,Vector3} from 'three'
 import {clamp,smooth} from '../math/mesh.js'
 import {MAX_DAMAGE_MARKS} from './damage-record.js'

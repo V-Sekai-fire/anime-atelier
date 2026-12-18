@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {wire} from './hipChain-hardware.js'
 import {bodyColliders} from '../cloth-contact.js'

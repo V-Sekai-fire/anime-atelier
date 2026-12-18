@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // PORT=5848 node scripts/qa/lashes.mjs
 // Add --baseline only to test a server running the old six-image implementation.
 // The project and WebGL readbacks stay in memory. No exports or screenshots.

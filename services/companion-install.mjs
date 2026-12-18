@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // New packages live in Companion's own store. Older installations and local
 // extras are read-only mounts. Neither is needed to download character data.
 import {homedir} from 'node:os'

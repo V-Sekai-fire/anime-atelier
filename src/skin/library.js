@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {contentImage} from '../platform/content.js'
 import {libraryId,skinSamples} from './parameters.js'

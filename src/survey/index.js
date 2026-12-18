@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import { survey, surveyTargets } from './targets.js'
 import { sections, frame, point, sub, mid, mul, dot, unit, dist, extremum } from './slices.js'
 import { measureFoot } from './foot.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {rig} from './shape.mjs'
 const b=await rig()
 const {targets={},detail={},pose='study',angles={}}=JSON.parse(process.argv[2]||'{}')

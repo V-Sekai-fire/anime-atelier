@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewSurfaceMesh} from '../clothing/preview-geometry.js'
 import * as T from 'three'
 import {controlsFor} from './controls.js'

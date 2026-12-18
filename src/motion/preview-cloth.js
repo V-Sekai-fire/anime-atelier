@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {meshPattern} from '../clothing/pattern.js'
 import {isPullover} from '../clothing/definitions.js'
 import {patternSurface,measurePattern} from '../clothing/loose.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sourceFootDetail} from '../extremities/foot-detail.js'
 import plates from './sitting-polish.json' with {type:'json'}
 

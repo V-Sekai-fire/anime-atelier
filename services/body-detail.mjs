@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packBodyDetail} from '../src/platform/body-detail.js'
 export {packBodyDetail}
 import {createHash} from 'node:crypto'

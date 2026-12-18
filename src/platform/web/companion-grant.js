@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The browser retains only an encrypted grant for this editor origin. The
 // running local service still decides whether it is valid on every request.
 const preference='atelier.remember-companion'

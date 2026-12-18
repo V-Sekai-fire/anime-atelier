@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {strToU8,zipSync} from 'fflate'
 import {linearPng} from '../platform/linear-png.js'
 import {accents} from '../portrait/accents.js'

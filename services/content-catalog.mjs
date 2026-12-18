@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A revision identifies the exact UTF-8 manifest by byte length and digest.
 // Stable routes let a newer editor request data with an existing Companion.
 import files from './pack-files.json' with {type:'json'}

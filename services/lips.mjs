@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
 import {providerConfig} from './api-keys.mjs'

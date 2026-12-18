@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../platform/pack-reader.js'
 import {alignParts} from './alignment.js'
 import {writeDNA} from '../epic/package-writer.js'

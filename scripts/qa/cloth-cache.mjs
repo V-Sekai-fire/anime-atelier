@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the real browser locks and IndexedDB in an isolated profile.
 // The native endpoints are mocked. No project or private assets are loaded.
 import {chromium} from 'playwright-core'

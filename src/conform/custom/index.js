@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../../platform/pack-reader.js'
 import {readRuntime} from '../../epic/package-reader.js'
 import {deform} from '../../epic/shape.js'

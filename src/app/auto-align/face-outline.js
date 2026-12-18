@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD} from '../../head/archive.js'
 
 // The detector's nose and chin points can be inside or outside the

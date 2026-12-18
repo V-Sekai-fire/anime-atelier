@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Independent, unsigned closest-triangle distances. A nearest neighbour
 // cannot certify that two corresponding anatomical features are identical.
 import {BufferGeometry,BufferAttribute,Vector3} from 'three'

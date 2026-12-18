@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {writeCharacterFile} from '../epic/package-writer.js'
 import {confirmExport} from './download.js'
 import './conform.css'

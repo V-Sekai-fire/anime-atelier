@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {tearDetail} from '../clothing/tear-render.js'
 import {previewGeometry} from '../clothing/preview-geometry.js'
 import * as T from 'three'

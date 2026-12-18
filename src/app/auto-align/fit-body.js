@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fitProfile} from './fit-profile.js'
 import {fitGlutes} from './fit-glutes.js'
 import {fitNeck} from './fit-neck.js'

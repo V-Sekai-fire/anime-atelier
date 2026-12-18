@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The original editor's body and face clocks are part of the saved range
 // contract. In particular, a face-only track has one additional 60 Hz key.
 import {Euler,Quaternion} from 'three'

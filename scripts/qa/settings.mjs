@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against the local editor. Use an isolated browser profile and intercept
 // every key request so this test can never replace the user's provider keys.
 import assert from 'node:assert/strict'

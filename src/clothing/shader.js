@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packImage} from '../platform/pack-reader.js'
 import {nightDesigns} from './night.js'
 import {surfaceProfile} from './night-surface.js'

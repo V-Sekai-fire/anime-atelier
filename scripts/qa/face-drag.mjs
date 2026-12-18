@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Count work on the editor's actual range inputs, independently of GPU speed.
 // A synthetic smoothing layer exercises the expensive identity path without a
 // downloaded face or any change to a user's browser library.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packFetch} from '../platform/pack-reader.js'
 import {mapSize,unpackFaceMap} from './face-map.js'
 import * as T from 'three'

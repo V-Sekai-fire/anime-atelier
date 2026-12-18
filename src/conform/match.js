@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The template's original polygon partition is stronger than a vertex count.
 // Accept either diagonal and either winding of every quad. Require exactly
 // one copy of each polygon. This rejects a wrong order and new hole fills

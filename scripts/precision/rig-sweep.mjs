@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {head as rig,rest,data} from './measure.mjs'
 import {anatomy} from '../../src/head/anatomy.js'
 import {fitRF,groups} from '../../src/precision/balance/rf.js'

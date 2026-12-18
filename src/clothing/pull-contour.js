@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Vector4,MathUtils} from 'three'
 
 const capacity=64,gridSize=32,padding=.0002

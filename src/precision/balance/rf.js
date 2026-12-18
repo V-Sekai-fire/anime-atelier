@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {browSamples,browErrors} from './brows.js'
 import {landmarks,proportions,rf} from './geometry.js'
 import {sliders,adjusted,protectedPoints,displaced,motionGuard} from '../solve/parameters.js'

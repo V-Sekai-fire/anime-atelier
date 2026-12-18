@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N,stride} from './curves.js'
 import {hairLayer} from './lock-picker.js'
 import {rootDefaults} from './root-pigment.js'
