@@ -1,6 +1,6 @@
 # Toolchains
 
-The installers build on Linux. This records what that means for each platform,
+The desktop archives build on Linux. This records what that means for each platform,
 what the Nix shell provides, and where a Mac or a Windows machine is still needed.
 
 ## MacOS from Linux
@@ -54,11 +54,11 @@ sudo dnf install -y mingw64-gcc mingw64-crt-liberation mingw64-headers \
   mingw64-winpthreads scons python3
 ```
 
-For this repository the Windows work is not compilation — the Electron runtime is downloaded and the application is JavaScript. What a Linux host needs are the two things Visual Studio provides:
+For this repository the Windows work is not compilation — the Electron runtime is downloaded and the application is JavaScript. The archive ships the runtime as it comes, so `atelier.exe` carries Electron's icon and version and is unsigned. Stamping and signing it on Linux, if a release ever needs them, are the two things Visual Studio provides:
 
 | Windows tool | Linux equivalent |
 | --- | --- |
-| `rcedit`, to stamp the icon and the version resource | `scripts/stamp-pe.mjs`, a JavaScript edit of the `.rsrc` section |
+| `rcedit`, to stamp the icon and the version resource | A JavaScript edit of the `.rsrc` section |
 | `signtool`, to sign the PE files | `osslsigncode`, which does Authenticode with an RFC 3161 timestamp |
 
 `osslsigncode` takes the certificate as PEM, so a `.pfx` is converted once:
@@ -67,14 +67,12 @@ For this repository the Windows work is not compilation — the Electron runtime
 openssl pkcs12 -in cert.pfx -nodes -out cert.pem
 osslsigncode sign -pkcs12 cert.pem -pass '' \
   -tr http://timestamp.digicert.com -ts sha256 -hashes sha256 \
-  -in atelier-0.1.0-setup.exe -out atelier-0.1.0-setup-signed.exe
+  -in atelier.exe -out atelier-signed.exe
 ```
-
-Squirrel's own `--signWithParams` still uses `signtool` and runs on Windows; `osslsigncode` is the path for a build that never touches Windows.
 
 ## What the Nix Shell Provides
 
-`nix develop` puts these on `PATH`: `nodejs_24`, `git`, `uv`, `zip`, `unzip`, `xz`, `ar` from binutils, `ffmpeg`, `mono` for Squirrel's release CLI, and `python3` with `black` and `flake8` for the style checks. On Linux the shell also carries `electron`.
+`nix develop` puts these on `PATH`: `nodejs_24`, `git`, `uv`, `zip`, `unzip`, `xz`, `binutils`, `ffmpeg`, and `python3` with `black` and `flake8` for the style checks. On Linux the shell also carries `electron`.
 
 OSXCross is not in nixpkgs. Building it is a derivation that fetches the repository and an SDK tarball; until then it runs outside the shell, as the Godot documentation describes.
 

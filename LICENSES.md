@@ -41,18 +41,13 @@ The Neutral and Sora 05 cards in `public/thumbs/faces/` are flattened still imag
 | MetaHuman Speech models and face mapping | Check the agreement supplied with the local speech package, including [publisher terms](public/licenses/Unreal-Engine.txt) for covered technology. |
 | Cloth baking | The separately installed [NeDO Blender integration](https://github.com/Ni-zav/nedo-blender/blob/50feb2ca5fa6e9c20010ca0a78c32f7b3c757720/THIRD_PARTY_NOTICES.md) uses GPL-3.0-or-later and documents Apache-2.0 upstream components. [NeDO-Metal](https://github.com/eDeveloperOZ/NeDO-Metal/blob/6322482fb651c9f0c5016c982587b8d3acc442a2/LICENSE) uses Apache 2.0. The solver runs as a separate process in the user's data directory; none of it is inside the repository, the installers or the web build. Its pretrained checkpoint comes from [zhojyu/nedo](https://github.com/zhojyu/nedo), whose maintainers state in [issue 3](https://github.com/zhojyu/nedo/issues/3) that the weights and the example data are research only: the motion data derives from AMASS and the meshes from SMPL. The setup pins that checkpoint and the numpy, scipy and warp-lang wheels the solver imports. |
 
-## Runtimes and installers
+## Runtimes
 
 | Component | License or notice |
 | --- | --- |
 | [Electron](https://github.com/electron/electron) 45.8.2, the desktop shell | MIT, with the notices for what it bundles |
 | The Chromium runtime inside it | BSD-3-Clause for Chromium and V8, ICU for the locale data, MIT for SwiftShader, Apache 2.0 for libvulkan, and LGPL-2.1-or-later for ffmpeg as most builds configure it. `LICENSES.chromium.html` travels inside the runtime beside the executable. |
 | Node.js runtimes the Companion downloads | MIT, with `bin/LICENSE` in each archive |
-| Squirrel.Windows and electron-winstaller 5.4.0 | MIT |
-| WiX Toolset (`candle.exe`, `light.exe`, `wix.dll` and the deployment assemblies) | MIT |
-| [rcedit](https://github.com/electron/rcedit) and the NuGet client | MIT |
-| 7-Zip 16.04 (`7z-x64.exe`, `7z-arm64.exe` and their DLLs, which the Squirrel toolchain carries) | LGPL-2.1-or-later, with the unRAR restriction |
-| `signtool.exe`, from the Windows SDK | Microsoft's redistributable terms |
 | The Microsoft Visual C runtime wheel the Python setup installs | Microsoft's proprietary redistributable |
 
-The Linux installers carry the same Chromium runtime and the compressors the package formats need. Mono, ffmpeg, appimagetool, binutils, uv and CPython are build tools and are not distributed.
+Each platform's archive carries the same Chromium runtime. ffmpeg, appimagetool, binutils, uv and CPython are build tools and are not distributed.

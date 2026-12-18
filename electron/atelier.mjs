@@ -11,7 +11,13 @@ import {once} from 'node:events'
 import {dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {webServer} from '../deploy/web.mjs'
-import {appIdentity,squirrel,startUpdates} from './squirrel.mjs'
+import {appId} from '../scripts/identifiers.mjs'
+
+// Windows groups the taskbar button and routes notifications by this. Without
+// it the running application is reported as electron.exe.
+function appIdentity(){
+  if(process.platform==='win32')app.setAppUserModelId(appId)
+}
 
 // The editor's CORS allow-list names these ports, so the window's origin is one
 // of them and Companion accepts the pairing without an extra setting.
@@ -65,9 +71,6 @@ async function startEditor(){
 }
 
 async function main(){
-  // Squirrel launches the application once per install step. Those runs create
-  // or remove the shortcut and end; they do not open a window.
-  if(squirrel())return
   appIdentity()
   const companion=await startCompanion()
   const {server,port}=await startEditor()
@@ -100,8 +103,6 @@ async function main(){
   }
   window.on('closed',()=>{stop();app.quit()})
   app.on('before-quit',stop)
-  // The installed application keeps itself current; a checkout does not.
-  startUpdates()
 }
 
 app.on('window-all-closed',()=>app.quit())
