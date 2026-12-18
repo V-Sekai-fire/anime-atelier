@@ -1,8 +1,8 @@
-# Humanoit editor guide
+# Humanoit Editor Guide
 
 Start with [Run locally](../README.md#run-locally). This walkthrough uses the Petite template, the standard character packages and a desktop mouse or trackpad.
 
-## First launch
+## First Launch
 
 Humanoit opens in a browser tab. A second program, Companion, prepares the files the editor needs on your computer. The tab waits for Companion before displaying the character.
 
@@ -23,7 +23,7 @@ If you see **Allow access to Companion**, click **Request access** and choose **
 | An incomplete download | Open **Settings → Integrations → Packages → Set up editor files**. From the checkout, `npm run packages:check` verifies the installed files. |
 | A missing local service | Open **Settings → Integrations → Companion → Check this computer**. See [hardware support and setup](companion.md#what-runs-where) for each service. |
 
-## Find your way around
+## Find Your Way Around
 
 Choose a tool on the left. Use the viewport to inspect the result and the **Properties** panel on the right to inspect a selection. Press <kbd>I</kbd> and point at the character to find controls for that part of the body. Press <kbd>Esc</kbd> to leave the tool.
 
@@ -36,7 +36,7 @@ Choose a tool on the left. Use the viewport to inspect the result and the **Prop
 | Reset one control | Double-click its label or use the reset arrow |
 | Undo, save, save a copy | <kbd>Ctrl</kbd> + <kbd>Z</kbd>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>. Use <kbd>⌘</kbd> on macOS |
 
-## Shape a face in three views
+## Shape a Face in Three Views
 
 Choose **Hair → Hairstyle → Shadow Blonde · Layered Waves** and preview **Smile** in **Face → Expression**. Open **Face → Precision → Points → Contour**. Select **Upper cheek · L** with **Mirror** on, then drag the point. Hold <kbd>Shift</kbd> to adjust depth. Keep the camera still and switch shading below the viewport.
 
@@ -48,7 +48,7 @@ Choose **Hair → Hairstyle → Shadow Blonde · Layered Waves** and preview **S
 
 **Studio** shows the expression with hair and skin. **Clay** makes it easier to judge cheek volume without color. **Wire** shows how the mesh bends around the mouth. For broader changes, switch to **Face → Sculpt** and <kbd>Alt</kbd>-click a landmark to pin it while moving its neighbors.
 
-## Fit a pair of hands
+## Fit a Pair of Hands
 
 On a character using the installed character package, open **Hands → Shape → Hand identity**. Choose **Tapered almond** on one side or both. Turn on **Include finger pose** to transfer the gesture too. To inspect the paired pose under its own lighting, choose **Open crossed hands study**. The editor keeps your current project open and adds a new Petite project tab. A standard camera view leaves the portrait crop.
 
@@ -60,13 +60,13 @@ On a character using the installed character package, open **Hands → Shape →
 
 **Save current** in the hand library stores a reusable identity on this site. Use **Save project** to keep the arms, camera, light rig and complexion with the hands. The optional Soft Porcelain skin is installed separately through **Settings → Integrations → Packages**.
 
-## Paint a streak of color
+## Paint a Streak of Color
 
 To try the [two-tone tint](images/hair.webp), choose **Shadow Blonde · Layered Waves** in **Hair → Hairstyle → Library**. Open **Edit hairstyle → Edit** and set **Color** to `#115775`. Choose **Strands → Tint** and set **Accent color** to `#D65BF5`. Start with **Radius** at 52 px and **Strength** at 80%. Click a few neighboring locks. Hold <kbd>Alt</kbd> while dragging to turn the head without painting.
 
 To match a photo, work on the fringe separately or keep a style in your projects folder, see [Edit and reuse a hairstyle](hair.md).
 
-## Dress the character and preview movement
+## Dress the Character and Preview Movement
 
 1. Choose **Clothing → Library** and add a **Foldover sweater**. In **Outfit**, select its layer, open **Material → Dye** and try `#C62C57`. Use the eye beside a layer to compare outfits without deleting pieces.
 2. To settle the cloth, install the [optional cloth tools](companion.md#optional-models-and-solvers) first. On a supported Mac, run `npm run setup:cloth` from the checkout. With the garment selected, choose **Bake drape**. After a fit change, choose **Rebake**.
@@ -83,7 +83,7 @@ Humanoit keeps up to 512 MiB of assembled standing previews and 160 MiB of nativ
 
 </details>
 
-## Save, rig and export
+## Save, Rig and Export
 
 Use **Save As** to choose a project folder and keep an editable copy before building a rig. The last save becomes the reset point for the project. Use another **Save As** to keep two variations.
 
@@ -94,7 +94,7 @@ Use **Save As** to choose a project folder and keep an editable copy before buil
 
 An editable project can include local assets. Review the [component terms](../LICENSES.md) before sharing one.
 
-## Settings and optional tools
+## Settings and Optional Tools
 
 Open **Settings** from the project bar or press <kbd>Ctrl</kbd> + <kbd>,</kbd> (<kbd>⌘</kbd> + <kbd>,</kbd> on macOS). Dots mark pages with unsaved changes. **Save** applies them together. **Cancel** restores fabric previews. MCP connections take effect immediately.
 

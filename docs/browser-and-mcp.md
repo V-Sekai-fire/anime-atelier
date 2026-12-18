@@ -1,4 +1,4 @@
-# Browser hosting and local MCP
+# Browser Hosting and Local MCP
 
 This is a working architecture preview. The browser can load a separately installed character pack, open and save projects, and pair with a local assistant. A [shared Mac and Windows companion](companion.md) provides optional native services and a bundled MCP server. Procedural grooming and garment construction through MCP remain future work. Publication is still pending the review described in [LICENSES.md](../LICENSES.md).
 
@@ -20,7 +20,7 @@ flowchart LR
   companion -->|explicit AI requests| services["Google or Tripo"]
 ```
 
-## Try it locally
+## Try it Locally
 
 1. Run `npm ci` with Node 22.12 or newer. Run `npm run dev`. Open [the local editor](http://localhost:5848/editor) in desktop Chrome or Edge.
 2. Choose **Copy AI instructions** for an assistant that can run commands on this computer, or copy the command into Terminal or PowerShell. Keep Companion running. Connect, approve the exact origin, then [set up editor files](packages.md). Choose a writable Projects folder in **Open** or **Save As**.
@@ -30,7 +30,7 @@ flowchart LR
 
 If the bridge is unreachable, check that the assistant called `humanoit_pair` with the current code and the port shown in Settings. Allow local network access in the browser. The editor retries until pairing succeeds, the code expires or you disable MCP.
 
-### Clients with a fixed server configuration
+### Clients with a Fixed Server Configuration
 
 The copied instruction can direct clients that can start their own MCP subprocess. For clients requiring prior configuration, register the server once using the client's stdio settings. Use the command and arguments in the copied line. The example below uses an absolute path in a trusted local checkout with development dependencies installed. Use the exact editor origin shown in the address bar, including a nondefault port and excluding the path. For local development use `http://127.0.0.1:5848` instead of the preview origin below.
 
@@ -47,9 +47,9 @@ The copied instruction can direct clients that can start their own MCP subproces
 
 After registration, use the copied pairing line with that server. The code belongs only in the tool call. Never put it in a URL, shell argument or stored configuration. The assistant may retain its conversation, including the short-lived code and any tool results. Cloud-only clients without a local process cannot reach this bridge.
 
-## Architectural decisions
+## Architectural Decisions
 
-### 1. Separate static hosting from the local editor
+### 1. Separate Static Hosting from the Local Editor
 
 NixieFX uses a web build, a browser project gateway, stored handles, and a service worker. Its container serves built output. See the donor's `src/editor/web/webMode.ts`, `webProjectGateway.ts`, `src/webfs/handleStore.ts`, `registerSw.ts`, `virtualBackend.ts`, `Dockerfile` and `server.mjs`. Humanoit follows the same split with a dedicated origin. No donor checkout is required.
 
@@ -64,7 +64,7 @@ NixieFX uses a web build, a browser project gateway, stored handles, and a servi
 
 The build selects the mode even on localhost. The web build omits the development middleware. [The asset allowlist](../services/web-assets.txt) replaces the recursive public folder copy. Pack tables are parsed as literal data, never executed as modules. The web build hashes code without reading developer pack files. The browser adds a digest of the selected tables and idle clip to motion preview inputs.
 
-### 2. Keep project writes in the page and pack reads in the worker
+### 2. Keep Project Writes in the Page and Pack Reads in the Worker
 
 The [project store](../src/app/project-catalog.js) exposes list, read and save. Its [browser adapter](../src/platform/web/projects.js) receives only the writable handle. The two stores share archive validation and filenames. Existing .forma and .ultrahuman files can be opened. Save As creates .humanoit files. External folder imports still open as copies.
 
@@ -72,7 +72,7 @@ The browser stages a write, compares the original content digest before close an
 
 The [worker](../src/platform/web/worker.js) handles exact pack routes for the page and its solver workers, including synchronous table reads in dedicated workers. Unknown private routes fail locally. The project directory is never mounted as a URL. Browser folder handles are remembered in IndexedDB. The first version limits each origin to one active workspace with a Web Lock, so a second tab cannot replace the pack during a solve. Use the editor's document tabs for multiple projects.
 
-### 3. Use a local process for MCP and keep authority in the editor
+### 3. Use a Local Process for MCP and Keep Authority in the Editor
 
 A standard web page cannot bind an inbound TCP server. Chrome exposes [Direct Sockets](https://developer.chrome.com/docs/iwa/direct-sockets) to isolated web apps. A local [MCP stdio server](https://ts.sdk.modelcontextprotocol.io/server) fits existing desktop clients without a cloud relay or a custom browser installation. The browser opens an outbound WebSocket. Browser policy can require [local network permission](https://developer.chrome.com/blog/local-network-access). The MCP process and native companion have distinct permissions and ports.
 
@@ -90,7 +90,7 @@ The tab generates a five-minute random code in memory. Copying starts connection
 
 The [assistant guide](../mcp/SKILL.md) is available as `humanoit://guide` and an MCP prompt.
 
-### Refine a character
+### Refine a Character
 
 Enable editor control and viewport captures for visual feedback. Each capture sends the character render to the assistant, which may use an external provider. Project file access is independent and unnecessary for this workflow.
 
@@ -114,7 +114,7 @@ const {image} = await runEditorCommand(ctx, access, 'humanoit_capture',
 
 Run `node scripts/qa/mcp-refinement.mjs` with Chrome and a development server running on port 5848. Override the editor URL with `HUMANOIT_URL`. This check uses the local character pack and does not save the project or renders.
 
-## Optional Stripe donations
+## Optional Stripe Donations
 
 **Buy us coffee** sits at the right end of the editor toolbar. Opening it reads `GET /coffee/config`. Only **Continue to Stripe** posts a tier ID to `/coffee/checkout`. The [web server](../deploy/coffee.mjs) sets the USD amount and tags the session and payment with `app=humanoit`, `kind=coffee` and the tier. Stripe opens in a separate tab. The return page shows the launcher so the original project keeps its workspace lock. A donation unlocks nothing.
 
@@ -126,7 +126,7 @@ The default return origin is `https://humanoit.dev`. For another host, set `HUMA
 
 Payment reporting is optional and off by default. To enable it after hosting, configure a [Stripe webhook](https://docs.stripe.com/webhooks) at `/coffee/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Set its `STRIPE_WEBHOOK_SECRET` and a Humanoit `POSTHOG_PROJECT_TOKEN` on the web server. Only signed, paid Humanoit sessions with a matching tier and amount send a `coffee_payment_completed` event to US PostHog. It contains the tier, amount in cents, currency and a random checkout ID. The browser return marker never counts as payment.
 
-## Build and release checks
+## Build and Release Checks
 
 - Run `npm run licenses:check`, `node --test tests/platform/*.test.mjs` and `npm run build:web`. Run `npm run test:web` with Chrome and the local pack installed. The test starts its own static server, companion and MCP client, uses temporary browser-private directories in place of native pickers, exercises save conflicts and Undo, and checks the host received no private requests.
 - For the official site follow the [Railway release instructions](companion.md#railway-releases). For a self-hosted deployment rehearsal, run `docker build -f deploy/Dockerfile.web -t humanoit-web .` after building the web output. The image contains the static files and [Node file server](../deploy/web.mjs). It listens on PORT, defaulting to 8080 in the container. Place it behind HTTPS on a dedicated origin. Serve no untrusted content or third-party scripts there. Alternative static hosts must serve the root worker and WASM with correct MIME types, revalidate HTML and the worker, and reserve the same origin for this editor.

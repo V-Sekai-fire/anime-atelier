@@ -4,6 +4,7 @@ The two DNA layer directories and geometry are network byte order. PCA and
 generation records use little endian. Only the LOD 0 regions used by the
 editor are read. No native code or scripts from the input cache are loaded.
 """
+
 import hashlib
 import io
 import json
@@ -21,7 +22,7 @@ class Cursor:
 
     def number(self, kind="I"):
         fmt = struct.Struct(self.order + kind)
-        result, = fmt.unpack_from(self.data, self.at)
+        (result,) = fmt.unpack_from(self.data, self.at)
         self.at += fmt.size
         return result
 
@@ -43,13 +44,13 @@ class Cursor:
 
 def layers(data):
     table = struct.Struct(">4sIII")
-    records, = struct.unpack_from(">I", data, 7)
+    (records,) = struct.unpack_from(">I", data, 7)
     if data[:3] != b"DNA" or records > 16:
         raise ValueError("Unexpected DNA directory")
     result = {}
     for i in range(records):
-        label, _, pos, size = table.unpack_from(data, 11+i*table.size)
-        result[label.decode()] = Cursor(memoryview(data)[pos:pos+size], ">")
+        label, _, pos, size = table.unpack_from(data, 11 + i * table.size)
+        result[label.decode()] = Cursor(memoryview(data)[pos : pos + size], ">")
     return result
 
 
@@ -68,7 +69,7 @@ class FaceMesh:
     def triangles(self):
         for face in self.polygons:
             for i in range(2, len(face)):
-                yield (face[0], face[i-1], face[i])
+                yield (face[0], face[i - 1], face[i])
 
     def uv_by_vertex(self):
         result = np.zeros((len(self.xyz), 2), "f4")
@@ -79,9 +80,9 @@ class FaceMesh:
         # Lexicographic vertex/UV pairs retain both sides of a UV seam.
         pairs = np.column_stack((self.vertices, self.texture_ids))
         unique, layout = np.unique(pairs, return_inverse=True, axis=0)
-        save(prefix+"Faces", layout.ravel()[list(self.triangles())], "u2")
-        save(prefix+"Vertex", unique[:, 0], "u2")
-        save(prefix+"UV", self.tex[unique[:, 1]])
+        save(prefix + "Faces", layout.ravel()[list(self.triangles())], "u2")
+        save(prefix + "Vertex", unique[:, 0], "u2")
+        save(prefix + "UV", self.tex[unique[:, 1]])
 
 
 def read_face(data):
@@ -95,7 +96,9 @@ def read_face(data):
     definition.vector("u2")
     definition.vector("u2")
     parents = definition.vector("u2")
-    rest = np.column_stack((definition.columns(), definition.columns(), np.ones((len(names), 3))))
+    rest = np.column_stack(
+        (definition.columns(), definition.columns(), np.ones((len(names), 3)))
+    )
     geometry = dna["geom"]
     required = ("head", "teeth", "eyeLeft", "eyeRight", "eyelashes")
     found = {}
@@ -103,7 +106,7 @@ def read_face(data):
         raise ValueError("Face mesh count")
     for part in parts:
         size = geometry.number()
-        end = geometry.at+size
+        end = geometry.at + size
         label, _, lod = part.partition("_lod")
         if label in required and lod == "0_mesh":
             found[label] = FaceMesh(geometry)
@@ -118,7 +121,7 @@ def register(head, body):
     """Match the shared vertices above the neck and reject outlier rows."""
     geometry = layers(body)["geom"]
     geometry.at = 8
-    target = geometry.columns()[:len(head)]
+    target = geometry.columns()[: len(head)]
     source = np.column_stack((head, np.ones(len(head))))
     samples = np.flatnonzero(head[:, 1] > 138)
     for _ in range(3):
@@ -147,7 +150,7 @@ def rig_tables(save, controls, src, parents, rest):
     driver = [src.vector(kind) for kind in ("u2", "u2", "f4")]
     channels = src.number("H")
     src.number("H")  # group input count excludes some neck channels
-    count = len(controls)+correctives
+    count = len(controls) + correctives
     response = np.zeros((count, channels), dtype="f4")
     for _ in range(src.number()):
         rows = src.vector("u2")[0]
@@ -159,7 +162,7 @@ def rig_tables(save, controls, src, parents, rest):
         response.T[np.ix_(ids[:rows], cols[active])] += block[:rows, active]
     # Sparse control-to-joint rows. The trailing neck controls are unused.
     i, j = np.nonzero(response)
-    save("jointControlOffsets", np.searchsorted(i, np.arange(count+1)), "u4")
+    save("jointControlOffsets", np.searchsorted(i, np.arange(count + 1)), "u4")
     save("jointChannels", j, "u2")
     save("jointValues", response[i, j])
     for name, values in zip(("psdRows", "psdCols", "psdValues"), driver):
@@ -168,18 +171,26 @@ def rig_tables(save, controls, src, parents, rest):
     save("bindLocal", rest)
     # Compose local XYZ rotations as unit quaternions. Multiplication order
     # matters for the last bit of the serialized float32 bind transform.
-    angles = np.deg2rad(rest[:, 3:6])/2
+    angles = np.deg2rad(rest[:, 3:6]) / 2
     sx, sy, sz = np.sin(angles).T
     cx, cy, cz = np.cos(angles).T
-    x = cz*(cy*sx)-sz*(sy*cx)
-    y = cz*(sy*cx)+sz*(cy*sx)
-    z = sz*(cx*cy)-cz*(sx*sy)
-    w = cz*(cx*cy)+sz*(sx*sy)
-    orientation = np.column_stack((
-        x*x-y*y-z*z+w*w, 2*(x*y-z*w), 2*(x*z+y*w),
-        2*(x*y+z*w), y*y-x*x-z*z+w*w, 2*(y*z-x*w),
-        2*(x*z-y*w), 2*(y*z+x*w), -x*x-y*y+z*z+w*w
-    )).reshape(-1, 3, 3)
+    x = cz * (cy * sx) - sz * (sy * cx)
+    y = cz * (sy * cx) + sz * (cy * sx)
+    z = sz * (cx * cy) - cz * (sx * sy)
+    w = cz * (cx * cy) + sz * (sx * sy)
+    orientation = np.column_stack(
+        (
+            x * x - y * y - z * z + w * w,
+            2 * (x * y - z * w),
+            2 * (x * z + y * w),
+            2 * (x * y + z * w),
+            y * y - x * x - z * z + w * w,
+            2 * (y * z - x * w),
+            2 * (x * z - y * w),
+            2 * (y * z + x * w),
+            -x * x - y * y + z * z + w * w,
+        )
+    ).reshape(-1, 3, 3)
     origins = rest[:, :3].copy()
     for k, parent in enumerate(parents):
         if k:
@@ -197,7 +208,7 @@ def components(data):
 
     def block(kind="f4"):
         width, count = src.number(), src.number()
-        return src.vector(kind, width*count).reshape(count, width)
+        return src.vector(kind, width * count).reshape(count, width)
 
     patches = {}
     count = src.number()
@@ -217,8 +228,10 @@ def variants(data, offset, size):
     _, groups = components(data)
     indices, _, rows = groups["full"]
     ordered = np.argsort(indices)
-    positions = np.searchsorted(indices[ordered], np.arange(offset, offset+size))
-    if not np.array_equal(indices[ordered[positions]], np.arange(offset, offset+size)):
+    positions = np.searchsorted(indices[ordered], np.arange(offset, offset + size))
+    if not np.array_equal(
+        indices[ordered[positions]], np.arange(offset, offset + size)
+    ):
         raise ValueError("Missing vertex variants")
     return rows[:, ordered[positions]]
 
@@ -227,13 +240,18 @@ def write_identity(save, neutral, regions):
     metadata = []
     for key, (index, weights, modes) in regions.items():
         limit = np.max(np.abs(modes), axis=(1, 2))
-        steps = np.where(limit > 1e-13, limit/8191, np.float32(1))
-        save(key+"Ids", index, "u2")
-        save(key+"Weights", weights)
-        save(key+"Pca", np.round(modes/steps.reshape(-1, 1, 1)), "i2")
-        save(key+"PcaScale", steps)
-        metadata.append(dict(id=key, modes=len(modes),
-                             origin=np.mean(neutral[index], axis=0, dtype=np.float64).tolist()))
+        steps = np.where(limit > 1e-13, limit / 8191, np.float32(1))
+        save(key + "Ids", index, "u2")
+        save(key + "Weights", weights)
+        save(key + "Pca", np.round(modes / steps.reshape(-1, 1, 1)), "i2")
+        save(key + "PcaScale", steps)
+        metadata.append(
+            dict(
+                id=key,
+                modes=len(modes),
+                origin=np.mean(neutral[index], axis=0, dtype=np.float64).tolist(),
+            )
+        )
     return metadata
 
 
@@ -241,14 +259,14 @@ def relief(save, mesh, data, mask):
     _, groups = components(data)
     indices, _, patterns = groups["full"]
     # Store relief relative to the mean, using a separate scale at each axis.
-    ids = indices-870
+    ids = indices - 870
     common = np.mean(patterns, axis=0)
-    delta = patterns-common
-    units = np.maximum(np.max(np.abs(delta), axis=0)/127, 1e-10)
+    delta = patterns - common
+    units = np.maximum(np.max(np.abs(delta), axis=0) / 127, 1e-10)
     save("reliefIds", ids, "u2")
     save("reliefBase", common)
     save("reliefUnit", units)
-    save("reliefVariants", 128+np.round(delta/units), "u1")
+    save("reliefVariants", 128 + np.round(delta / units), "u1")
     mask = dict(mask)
     save("reliefMask", [mask[int(i)] for i in ids])
     # An edge with one incident quad marks a pinned border vertex. Store
@@ -261,7 +279,7 @@ def relief(save, mesh, data, mask):
     directed = directed[~np.isin(directed[:, 0], border)]
     a, b = directed[np.lexsort((directed[:, 1], directed[:, 0]))].T
     save("reliefIndex", b, "u2")
-    save("reliefRow", np.searchsorted(a, np.arange(len(mesh.xyz)+1)), "u4")
+    save("reliefRow", np.searchsorted(a, np.arange(len(mesh.xyz) + 1)), "u4")
     return len(patterns)
 
 
@@ -277,24 +295,24 @@ def attach_lashes(save, head, mesh, data):
     stream = Cursor(data)
 
     def vertices(label):
-        marker = label.encode()+b"_lod0_mesh"
-        stream.at = data.rindex(marker)+len(marker)
+        marker = label.encode() + b"_lod0_mesh"
+        stream.at = data.rindex(marker) + len(marker)
         if (stream.number("B"), stream.number(), stream.number()) != (1, 1, 3):
             raise ValueError("Missing generation surface")
-        return stream.vector("f4", 3*stream.number()).reshape(-1, 3)
+        return stream.vector("f4", 3 * stream.number()).reshape(-1, 3)
 
-    offsets = head.astype(np.float64)-vertices("head")
+    offsets = head.astype(np.float64) - vertices("head")
     positions = vertices("eyelashes").copy()
     # Version 1, two absent references, followed by the 211 ribbon records.
     signature = struct.pack("<I2xQ", 1, 211)
-    stream.at = data.index(signature)+len(signature)
+    stream.at = data.index(signature) + len(signature)
     ribbons = []
     for _ in range(211):
         if stream.number() != 1 or stream.number("B") != 1:
             raise ValueError("Invalid ribbon record")
         strip = stream.vector("u4", stream.number("Q"))
         for _ in range(2):
-            stream.vector("f4", stream.number()*stream.number())  # unused transform
+            stream.vector("f4", stream.number() * stream.number())  # unused transform
         driver = stream.vector("u4", stream.number("Q"))
         ribbons.append((np.sort(strip), driver))
     ribbons.sort(key=lambda entry: entry[0][0])
@@ -305,7 +323,7 @@ def attach_lashes(save, head, mesh, data):
         # to the head to find which row belongs to the eyelid.
         rows = lash_rows(indices, uv)
         ends = mesh.xyz[rows[[0, -1]]].mean(axis=1)
-        distance = (np.sum((head[None]-ends[:, None])**2, axis=2)).min(axis=1)
+        distance = (np.sum((head[None] - ends[:, None]) ** 2, axis=2)).min(axis=1)
         if distance[0] > distance[1]:
             rows = rows[::-1]
         upper.append(mesh.xyz[rows[0], 1].mean() > 149.1)
@@ -326,13 +344,13 @@ def encode(load):
     body = io.BytesIO()
 
     def save(name, values, kind="f4"):
-        data = np.asarray(values, dtype="<"+kind)
+        data = np.asarray(values, dtype="<" + kind)
         body.write(bytes(-body.tell() % 4))
         info[name] = [kind, body.tell(), data.size]
         body.write(data.tobytes())
 
     def config(name):
-        return json.loads(load(name+".json"))
+        return json.loads(load(name + ".json"))
 
     controls, names, meshes, rig = read_face(load("SKM_Face.dna"))
     head, teeth, left, right, lashes = meshes
@@ -343,13 +361,17 @@ def encode(load):
     masks = config("masks_face")
     weights = np.ones(len(head.xyz))
     for vertex, fraction in masks["body_blend2"]:
-        weights[vertex] = 1.0 - 0.62*fraction
+        weights[vertex] = 1.0 - 0.62 * fraction
     for vertex, _ in masks["neck_seam"]:
         weights[vertex] = 0
-    height = np.clip((head.xyz[:, 1]-131.7)/6.3, 0, 1)
-    save("mask", weights*height*height*(3-2*height))
+    height = np.clip((head.xyz[:, 1] - 131.7) / 6.3, 0, 1)
+    save("mask", weights * height * height * (3 - 2 * height))
     save("mirror", config("symmetry")["symmetry"], "u2")
-    for name, mesh in (("teethFaces", teeth), ("eyeLeftFaces", left), ("eyeRightFaces", right)):
+    for name, mesh in (
+        ("teethFaces", teeth),
+        ("eyeLeftFaces", left),
+        ("eyeRightFaces", right),
+    ):
         save(name, mesh.vertices[list(mesh.triangles())], "u2")
     save("toothUV", teeth.uv_by_vertex())
     lashes.split_uv(save, "lashAtlas")
@@ -364,27 +386,47 @@ def encode(load):
     rig_tables(save, controls, *rig)
     patches = write_identity(save, neutral, regions)
     count = relief(save, head, load("hf_variants.binary"), masks["delta_mush"])
-    markers = {name: record["vID"] for name, record in config("landmarks_config").items()}
+    markers = {
+        name: record["vID"] for name, record in config("landmarks_config").items()
+    }
     points = {}
     for name, entry in config("face_landmarks").items():
-        if name.startswith("pt_tooth") or entry.get("mesh", "head_lod0_mesh") != "head_lod0_mesh":
+        if (
+            name.startswith("pt_tooth")
+            or entry.get("mesh", "head_lod0_mesh") != "head_lod0_mesh"
+        ):
             continue
         if "vID" in entry:
             points[name] = entry["vID"]
-    meta = dict(version=1, tables=info, patches=patches, bounds=config("bounds_config"),
-                raw=[s.rsplit(".", 1)[-1] for s in controls[:251]], jointNames=names,
-                channelNames=controls, markers=markers, points=points, library={}, reliefCount=count)
+    meta = dict(
+        version=1,
+        tables=info,
+        patches=patches,
+        bounds=config("bounds_config"),
+        raw=[s.rsplit(".", 1)[-1] for s in controls[:251]],
+        jointNames=names,
+        channelNames=controls,
+        markers=markers,
+        points=points,
+        library={},
+        reliefCount=count,
+    )
     header = json.dumps(meta, separators=(",", ":"), allow_nan=False).encode()
-    return struct.pack("<4sI", b"FACE", len(header))+header+bytes(-len(header) % 4)+body.getvalue()
+    return (
+        struct.pack("<4sI", b"FACE", len(header))
+        + header
+        + bytes(-len(header) % 4)
+        + body.getvalue()
+    )
 
 
 def build(inputs):
     def load(name):
         path, size, digest = inputs[name]
         with open(path, "rb") as file:
-            data = file.read(size+1)
+            data = file.read(size + 1)
         if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError("Input failed verification: "+name)
+            raise ValueError("Input failed verification: " + name)
         return data
 
     # Companion checks the entire payload before using its own pinned

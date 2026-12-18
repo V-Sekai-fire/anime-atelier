@@ -1,4 +1,5 @@
 """Humanoit pattern garments. Pinned, sewn meshes share one NeDO contact scene."""
+
 import argparse
 import base64
 import contextlib
@@ -19,48 +20,66 @@ def send(**message):
 
 
 def xyz(encoded):
-    data = np.frombuffer(base64.b64decode(encoded, validate=True), dtype='<f4').reshape(-1, 3)
+    data = np.frombuffer(base64.b64decode(encoded, validate=True), dtype="<f4").reshape(
+        -1, 3
+    )
     if not len(data) or not np.isfinite(data).all() or np.abs(data).max() > 20:
-        raise ValueError('Invalid garment or body coordinates')
+        raise ValueError("Invalid garment or body coordinates")
     return data
 
 
 def indices(values, size):
     result = np.asarray(values, dtype=np.int64)
     if result.size and (result.min() < 0 or result.max() >= size):
-        raise ValueError('Out of range triangle or pin')
+        raise ValueError("Out of range triangle or pin")
     return result.astype(np.int32)
 
 
 def mesh(values, positions):
     faces = indices(values, len(positions)).reshape(-1, 3)
     if not len(faces):
-        raise ValueError('Empty collision surface')
+        raise ValueError("Empty collision surface")
     return faces
 
 
 def constraints(data, size):
     """Validate welded indices and SI coefficients before any device gather."""
+
     def rows(name, cols):
         values = np.asarray(data.get(name, []), np.float32)
         if not values.size:
             return None
-        if (values.ndim != 2 or values.shape[1] != cols + 2 or len(values) > 3*size
-                or not np.isfinite(values).all()):
-            raise ValueError('Invalid pleat constraints')
+        if (
+            values.ndim != 2
+            or values.shape[1] != cols + 2
+            or len(values) > 3 * size
+            or not np.isfinite(values).all()
+        ):
+            raise ValueError("Invalid pleat constraints")
         ids = values[:, :cols]
-        if (ids.min() < 0 or ids.max() >= size or np.any(ids != np.floor(ids))
-                or np.any(np.diff(np.sort(ids, axis=1), axis=1) == 0)):
-            raise ValueError('Invalid pleat vertices')
+        if (
+            ids.min() < 0
+            or ids.max() >= size
+            or np.any(ids != np.floor(ids))
+            or np.any(np.diff(np.sort(ids, axis=1), axis=1) == 0)
+        ):
+            raise ValueError("Invalid pleat vertices")
         return values
 
-    folds, tacks = rows('folds', 4), rows('tacks', 2)
-    if folds is not None and (np.abs(folds[:, 4]).max() > np.pi or
-                              folds[:, 5].min() < 0 or folds[:, 5].max() > 1):
-        raise ValueError('Invalid crease angle or strength')
-    if tacks is not None and (tacks[:, 2].min() <= 0 or tacks[:, 2].max() > 10 or
-                              tacks[:, 3].min() < 0 or tacks[:, 3].max() > 12):
-        raise ValueError('Invalid stitch length or stiffness')
+    folds, tacks = rows("folds", 4), rows("tacks", 2)
+    if folds is not None and (
+        np.abs(folds[:, 4]).max() > np.pi
+        or folds[:, 5].min() < 0
+        or folds[:, 5].max() > 1
+    ):
+        raise ValueError("Invalid crease angle or strength")
+    if tacks is not None and (
+        tacks[:, 2].min() <= 0
+        or tacks[:, 2].max() > 10
+        or tacks[:, 3].min() < 0
+        or tacks[:, 3].max() > 12
+    ):
+        raise ValueError("Invalid stitch length or stiffness")
     return folds, tacks
 
 
@@ -74,25 +93,31 @@ def pleat_gradient(x, folds, tacks):
         ids.append(folds[:, :4].astype(np.int32))
         edge = x[ids[0][:, 2]] - x[ids[0][:, 3]]
         # Added torsional stiffness scales with actual crease length.
-        rigidity = .006 * folds[:, 5]**2 * np.linalg.norm(edge, axis=1)
+        rigidity = 0.006 * folds[:, 5] ** 2 * np.linalg.norm(edge, axis=1)
         params.append(np.column_stack((folds[:, 4], rigidity)))
         vertices.append(ids[0].ravel())
-        corners.append(np.arange(4*len(folds)))
+        corners.append(np.arange(4 * len(folds)))
     if tacks is not None:
         offset = 0 if folds is None else len(folds)
-        ids.append(np.pad(tacks[:, :2].astype(np.int32), ((0, 0), (0, 2)), constant_values=-1))
+        ids.append(
+            np.pad(tacks[:, :2].astype(np.int32), ((0, 0), (0, 2)), constant_values=-1)
+        )
         params.append(tacks[:, 2:])
         vertices.append(ids[-1][:, :2].ravel())
-        corners.append(((offset+np.arange(len(tacks))[:, None])*4 + [0, 1]).ravel())
+        corners.append(((offset + np.arange(len(tacks))[:, None]) * 4 + [0, 1]).ravel())
     vertices = np.concatenate(vertices)
-    order = np.argsort(vertices, kind='stable')
+    order = np.argsort(vertices, kind="stable")
     offsets = np.r_[0, np.bincount(vertices, minlength=len(x)).cumsum()]
-    buffers = [mx.array(np.concatenate(ids)), mx.array(np.concatenate(params), mx.float32),
-               mx.array(offsets, mx.int32), mx.array(np.concatenate(corners)[order], mx.int32)]
+    buffers = [
+        mx.array(np.concatenate(ids)),
+        mx.array(np.concatenate(params), mx.float32),
+        mx.array(offsets, mx.int32),
+        mx.array(np.concatenate(corners)[order], mx.int32),
+    ]
     kernel = mx.fast.metal_kernel(
-        name='forma_pleat_gradient',
-        input_names=['p', 'ids', 'coeff', 'offsets', 'corners'],
-        output_names=['grad'],
+        name="forma_pleat_gradient",
+        input_names=["p", "ids", "coeff", "offsets", "corners"],
+        output_names=["grad"],
         source=r"""
         int i = thread_position_in_grid.x;
         if (i >= p_shape[0]) return;
@@ -128,15 +153,24 @@ def pleat_gradient(x, folds, tacks):
             sum+=stiffness*delta*g;
         }
         grad[3*i]=sum.x;grad[3*i+1]=sum.y;grad[3*i+2]=sum.z;
-        """)
+        """,
+    )
+
     def gradient(p):
-        return kernel(inputs=[p, *buffers], grid=(len(x), 1, 1), threadgroup=(128, 1, 1),
-                      output_shapes=[(len(x), 3)], output_dtypes=[mx.float32])[0]
+        return kernel(
+            inputs=[p, *buffers],
+            grid=(len(x), 1, 1),
+            threadgroup=(128, 1, 1),
+            output_shapes=[(len(x), 3)],
+            output_dtypes=[mx.float32],
+        )[0]
+
     return gradient
 
 
 class PressedCloth:
     """Apply the seam and fold forces inside each contact-constrained iteration."""
+
     def __init__(self, base, extra):
         self.base = base
         self.extra = extra
@@ -155,12 +189,20 @@ def metal(x, faces, mask, bodies, body_faces, fabric, folds=None, tacks=None):
     from nedo_metal.two_layers.collision import array
 
     if not mx.metal.is_available():
-        raise RuntimeError('NeDO requires Apple Metal on this Mac')
+        raise RuntimeError("NeDO requires Apple Metal on this Mac")
     mx.set_default_device(mx.gpu)
     wp.config.quiet = True
     wp.init()
-    scene = Sequence(x, x, np.zeros_like(x), faces, np.zeros(len(faces), np.int32),
-                     bodies, np.arange(len(bodies)) / 10, body_faces)
+    scene = Sequence(
+        x,
+        x,
+        np.zeros_like(x),
+        faces,
+        np.zeros(len(faces), np.int32),
+        bodies,
+        np.arange(len(bodies)) / 10,
+        body_faces,
+    )
     solver = MetalSolver(scene)
     # The released kernels use 250 g/m². Keep material overrides local to
     # this job, including the bending coefficient of each interior hinge.
@@ -168,11 +210,17 @@ def metal(x, faces, mask, bodies, body_faces, fabric, folds=None, tacks=None):
     elastic = solver.force.elastic
     tri, hinges, dm, area, weights = elastic.inputs
     bend = mx.array(fabric[:, 1])[hinges[:, 2:]].mean(axis=1)
-    elastic.inputs = tri, hinges, dm, area * mx.array(fabric[faces, 2].mean(axis=1)), weights * bend
+    elastic.inputs = (
+        tri,
+        hinges,
+        dm,
+        area * mx.array(fabric[faces, 2].mean(axis=1)),
+        weights * bend,
+    )
     if folds is not None or tacks is not None:
         solver.force = PressedCloth(solver.force, pleat_gradient(x, folds, tacks))
     network = load_optimizer(GarmentOptimizer)
-    for name in ('input_encoder', 'blocks', 'output_norm', 'direction_head'):
+    for name in ("input_encoder", "blocks", "output_norm", "direction_head"):
         layers = getattr(network, name)
         for layer in layers if isinstance(layers, list) else [layers]:
             layer.set_dtype(mx.float16)
@@ -194,15 +242,16 @@ def metal(x, faces, mask, bodies, body_faces, fabric, folds=None, tacks=None):
         nxt, history = solver.advance(old, inertia, history, predict, ITERATIONS)
         return nxt
 
-    return advance, mx.device_info()['device_name']
+    return advance, mx.device_info()["device_name"]
 
 
 def prepare(backend, x, faces, mask, bodies, body_faces, fabric, folds, tacks):
     args = x, faces, mask, bodies, body_faces, fabric, folds, tacks
-    if backend == 'metal':
+    if backend == "metal":
         advance, device = metal(*args)
     else:
         from garment_portable import portable
+
         advance, device = portable(backend, ITERATIONS, *args)
 
     # Dissipate residual swings for a static fit. Keep the material's
@@ -227,37 +276,41 @@ def backends(requested):
     if requested:
         yield requested
         return
-    if sys.platform == 'darwin' and importlib.util.find_spec('mlx'):
-        yield 'metal'
+    if sys.platform == "darwin" and importlib.util.find_spec("mlx"):
+        yield "metal"
     import warp as wp
+
     wp.init()
     if wp.get_cuda_devices():
-        yield 'cuda'
-    yield 'cpu'
+        yield "cuda"
+    yield "cpu"
 
 
 def probe(requested):
     """Run all five updates on two nearby panels before advertising a device."""
-    panel = np.array([[0, .1, 0], [.05, .1, 0], [0, .05, 0], [.05, .05, 0]], np.float32)
-    x = np.vstack([panel, panel + np.array([0, 0, .004], np.float32)])
+    panel = np.array(
+        [[0, 0.1, 0], [0.05, 0.1, 0], [0, 0.05, 0], [0.05, 0.05, 0]], np.float32
+    )
+    x = np.vstack([panel, panel + np.array([0, 0, 0.004], np.float32)])
     faces = np.array([[0, 2, 1], [1, 2, 3], [4, 6, 5], [5, 6, 7]], np.int32)
-    body = np.array([[-1, -1, -1], [1, -1, -1], [0, 1, -1], [0, 0, -.1]], np.float32)
+    body = np.array([[-1, -1, -1], [1, -1, -1], [0, 1, -1], [0, 0, -0.1]], np.float32)
     body_faces = np.array([[0, 2, 1], [0, 1, 3], [1, 2, 3], [2, 0, 3]], np.int32)
     mask = np.arange(len(x)) % 4 < 2
     fabric = np.tile(np.array([250, 1, 1, 1], np.float32), (len(x), 1))
-    folds = np.array([[0, 3, 1, 2, .1, .5]], np.float32)
-    tacks = np.array([[3, 7, .004, 1]], np.float32)
+    folds = np.array([[0, 3, 1, 2, 0.1, 0.5]], np.float32)
+    tacks = np.array([[3, 7, 0.004, 1]], np.float32)
     for backend in backends(requested):
         try:
-            step, device = prepare(backend, x, faces, mask, body[None], body_faces,
-                                   fabric, folds, tacks)
+            step, device = prepare(
+                backend, x, faces, mask, body[None], body_faces, fabric, folds, tacks
+            )
             result = step(x, body, body, x[mask])
             if not np.isfinite(result).all() or not np.any(result[~mask] != x[~mask]):
-                raise RuntimeError('Invalid NeDO probe result')
+                raise RuntimeError("Invalid NeDO probe result")
         except Exception as error:
-            if requested or backend == 'cpu':
+            if requested or backend == "cpu":
                 raise
-            print(f'{backend} unavailable: {error}', file=sys.stderr)
+            print(f"{backend} unavailable: {error}", file=sys.stderr)
             continue
         send(backend=backend, device=device)
         return
@@ -273,11 +326,11 @@ def settle_still(x, pinned, body, targets, advance, progress):
     for step in range(1, limit + 1):
         x = advance(x, body, body, targets)
         if not np.isfinite(x).all() or np.abs(x).max() > 20:
-            raise ValueError(f'Unstable NeDO result at step {step}')
+            raise ValueError(f"Unstable NeDO result at step {step}")
         if step % STRIDE:
             continue
         movement = np.linalg.norm(x[free] - previous[free], axis=1)
-        distance = float(np.percentile(movement, 95) * 1000) if movement.size else 0.
+        distance = float(np.percentile(movement, 95) * 1000) if movement.size else 0.0
         quiet = quiet + 1 if distance < 3 else 0
         previous = x.copy()
         progress(step / limit)
@@ -288,31 +341,47 @@ def settle_still(x, pinned, body, targets, advance, progress):
     return best[1], limit, best[0]
 
 
-def run(data, backend='metal'):
+def run(data, backend="metal"):
     start = time.monotonic()
-    count = data['count']
+    count = data["count"]
     if count not in (1, 50):
-        raise ValueError('Expected a still or five seconds at 10 Hz')
-    x = xyz(data['positions']).copy()
-    bodies = xyz(data['body']).reshape(count, -1, 3)
+        raise ValueError("Expected a still or five seconds at 10 Hz")
+    x = xyz(data["positions"]).copy()
+    bodies = xyz(data["body"]).reshape(count, -1, 3)
     if len(x) > 40000 or len(bodies[0]) > 100000:
-        raise ValueError('NeDO mesh limit exceeded')
-    faces = mesh(data['indices'], x)
-    body_faces = mesh(data['bodyIndices'], bodies[0])
+        raise ValueError("NeDO mesh limit exceeded")
+    faces = mesh(data["indices"], x)
+    body_faces = mesh(data["bodyIndices"], bodies[0])
     mask = np.zeros(len(x), bool)
-    mask[indices(data['pins'], len(x))] = True
-    targets = xyz(data['targets']).reshape(count, mask.sum(), 3)
-    fabric = np.asarray(data['fabric'], np.float32).reshape(len(x), 4)
-    if not np.isfinite(fabric).all() or fabric.min() < 0 or (fabric[:, 0].max() > 2400 or fabric[:, 1:].max() > 2000):
-        raise ValueError('Invalid physical properties')
-    advance, device = prepare(backend, x, faces, mask, bodies, body_faces, fabric, *constraints(data, len(x)))
+    mask[indices(data["pins"], len(x))] = True
+    targets = xyz(data["targets"]).reshape(count, mask.sum(), 3)
+    fabric = np.asarray(data["fabric"], np.float32).reshape(len(x), 4)
+    if (
+        not np.isfinite(fabric).all()
+        or fabric.min() < 0
+        or (fabric[:, 0].max() > 2400 or fabric[:, 1:].max() > 2000)
+    ):
+        raise ValueError("Invalid physical properties")
+    advance, device = prepare(
+        backend, x, faces, mask, bodies, body_faces, fabric, *constraints(data, len(x))
+    )
     send(progress=0, backend=backend, device=device)
     if count == 1:
-        result, steps, motion = settle_still(x, mask, bodies[0], targets[0], advance,
-                                             lambda value: send(progress=value))
-        send(result=base64.b64encode(result.astype('<f4').tobytes()).decode(),
-             stats=dict(backend=backend, device=device, seconds=round(time.monotonic()-start, 3),
-                        steps=steps, motionMm=motion, vertices=len(x), triangles=len(faces)))
+        result, steps, motion = settle_still(
+            x, mask, bodies[0], targets[0], advance, lambda value: send(progress=value)
+        )
+        send(
+            result=base64.b64encode(result.astype("<f4").tobytes()).decode(),
+            stats=dict(
+                backend=backend,
+                device=device,
+                seconds=round(time.monotonic() - start, 3),
+                steps=steps,
+                motionMm=motion,
+                vertices=len(x),
+                triangles=len(faces),
+            ),
+        )
         return
     output = []
     # Settle the first pose, then run uninterrupted through the loop boundary.
@@ -330,7 +399,7 @@ def run(data, backend='metal'):
         x = advance(x, body, next_body, pins)
         body = next_body
         if not np.isfinite(x).all() or np.abs(x).max() > 20:
-            raise ValueError(f'Unstable NeDO result at step {step}')
+            raise ValueError(f"Unstable NeDO result at step {step}")
         if step % 15 == 0:
             send(progress=step / total)
         if step >= settle and not rem:
@@ -338,15 +407,23 @@ def run(data, backend='metal'):
                 output.append(x.copy())
             else:
                 output[a] += (x - output[a]) * (1 - a / overlap)
-    send(result=base64.b64encode(np.asarray(output, '<f4').tobytes()).decode(),
-         stats=dict(backend=backend, device=device, seconds=round(time.monotonic()-start, 3),
-                    steps=total, vertices=len(x), triangles=len(faces)))
+    send(
+        result=base64.b64encode(np.asarray(output, "<f4").tobytes()).decode(),
+        stats=dict(
+            backend=backend,
+            device=device,
+            seconds=round(time.monotonic() - start, 3),
+            steps=total,
+            vertices=len(x),
+            triangles=len(faces),
+        ),
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--backend', choices=('metal', 'cuda', 'cpu'))
-    parser.add_argument('--probe', action='store_true')
+    parser.add_argument("--backend", choices=("metal", "cuda", "cpu"))
+    parser.add_argument("--probe", action="store_true")
     options = parser.parse_args()
     with contextlib.redirect_stdout(sys.stderr):
         if options.probe:
