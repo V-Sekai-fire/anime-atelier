@@ -64,39 +64,39 @@ const carried=['package.json','vite.config.js','src','services','companion','dep
 // desktop entry in one file, which runs from anywhere without an installer.
 async function makeAppImage({work,runtime,artifact,arch}){
   const app=join(work,'AppDir')
-  const lib=join(app,'usr','lib','humanoit')
+  const lib=join(app,'usr','lib','atelier')
   mkdirSync(join(app,'usr','bin'),{recursive:true})
   mkdirSync(lib,{recursive:true})
   const entries=readdirSync(runtime)
-  // The flat runtime becomes usr/lib/humanoit. Electron looks for its resources
+  // The flat runtime becomes usr/lib/atelier. Electron looks for its resources
   // and its shared libraries beside the executable, and the official build
   // reaches them through an $ORIGIN runpath, so the two travel together.
   for(const entry of entries)renameSync(join(runtime,entry),join(lib,entry))
   // The launcher is named for Electron; the application is not.
-  renameSync(join(lib,'electron'),join(lib,'humanoit'))
-  chmodSync(join(lib,'humanoit'),0o755)
+  renameSync(join(lib,'electron'),join(lib,'atelier'))
+  chmodSync(join(lib,'atelier'),0o755)
   // Without the setuid bit the sandbox helper cannot start and Electron exits
   // at launch on a system without unprivileged user namespaces.
   if(entries.includes('chrome-sandbox'))chmodSync(join(lib,'chrome-sandbox'),0o4755)
   // What the desktop entry runs. A relative link keeps the AppImage working
   // from the mount point it is given at run time.
-  symlinkSync('../lib/humanoit/humanoit',join(app,'usr','bin','humanoit'))
+  symlinkSync('../lib/atelier/atelier',join(app,'usr','bin','atelier'))
   const appRun=join(app,'AppRun')
   writeFileSync(appRun,'#!/bin/sh\n'+
     'HERE="$(dirname "$(readlink -f \"$0\")")"\n'+
-    'exec "$HERE/usr/lib/humanoit/humanoit" "$@"\n')
+    'exec "$HERE/usr/lib/atelier/atelier" "$@"\n')
   chmodSync(appRun,0o755)
-  writeFileSync(join(app,'humanoit.desktop'),
+  writeFileSync(join(app,'atelier.desktop'),
     '[Desktop Entry]\n'+
     'Type=Application\n'+
-    'Name=Humanoit\n'+
+    'Name=Anime Atelier\n'+
     'Comment=Anime Atelier editor and Companion\n'+
-    'Exec=humanoit\n'+
-    'Icon=humanoit\n'+
+    'Exec=atelier\n'+
+    'Icon=atelier\n'+
     'Categories=Graphics;\n'+
     'Terminal=false\n')
-  const icon=join(root,'public','humanoit.png')
-  execFileSync('cp',[icon,join(app,'humanoit.png')])
+  const icon=join(root,'public','atelier.png')
+  execFileSync('cp',[icon,join(app,'atelier.png')])
 
   const tool=appimageTool[arch]
   if(!tool)throw Error('No appimagetool for '+arch)
