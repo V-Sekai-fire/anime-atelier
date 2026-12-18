@@ -212,3 +212,4 @@ leg-widths.json
 
 # Desktop release archives built by scripts/package-app.mjs.
 out/
+public/atelier.ico
