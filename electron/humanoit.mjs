@@ -3,7 +3,7 @@
 // the Companion beside it, so opening Humanoit is all a user has to do. The
 // Companion's grants and downloaded character files stay where they have always
 // been, under ~/Humanoit/PrivateAssets.
-import {app, BrowserWindow, dialog, shell} from 'electron'
+import {app, BrowserWindow, dialog, Menu, shell} from 'electron'
 import {spawn} from 'node:child_process'
 import {createServer} from 'node:net'
 import {once} from 'node:events'
@@ -67,9 +67,11 @@ async function main(){
   const {server,port}=await startEditor()
 
   await app.whenReady()
+  // The editor draws its own controls, so the native menu bar is noise.
+  Menu.setApplicationMenu(null)
   const window=new BrowserWindow({
     width:1440,height:900,backgroundColor:'#101014',
-    title:'Humanoit',
+    title:'Humanoit',autoHideMenuBar:true,
     webPreferences:{contextIsolation:true,sandbox:true,spellcheck:false}
   })
   // The editor pairs through a pop-up it opens as about:blank and then points at
