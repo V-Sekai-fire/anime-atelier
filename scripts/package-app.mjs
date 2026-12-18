@@ -118,7 +118,9 @@ export async function packageApp({platform='linux',arch='x64',out=join(root,'out
   await stageShared(staged)
   rmSync(join(resources,'app','companion'),{recursive:true,force:true})
   rmSync(join(resources,'app','services'),{recursive:true,force:true})
-  execFileSync('cp',['-a',staged,join(resources,'app')])
+  // The trailing /. copies the stage's contents into the app, not the stage
+  // directory itself as a subdirectory.
+  execFileSync('cp',['-a',staged+'/.',join(resources,'app')])
   // The web server resolves ../output/web beside deploy/, so the built editor
   // keeps that name inside the application rather than being renamed.
   mkdirSync(join(resources,'app','output'),{recursive:true})
