@@ -107,6 +107,7 @@ See the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture ma
 ## Development
 
 - **Test without character files** with `npm run test:public`. Run `npm test` for the full suite with local packages.
+- **Enter a pinned toolchain** with `nix develop` if you use Nix. The dev shell in [flake.nix](flake.nix) provides Node.js 24, git and uv; the rest of the setup is the same `npm ci` and `npm run dev`.
 - **Explore the code** in the [editor](src/app/), [hair tools](src/hair-studio/), [clothing tools](src/clothing/), [Companion](companion/) and [package catalog](services/package-catalog.mjs).
 - **Host the editor or connect an assistant** using the [browser and MCP guide](docs/browser-and-mcp.md). The [Companion guide](docs/companion.md) covers native tools and hardware support.
 - **Report a bug or send a change** using the [contribution guide](CONTRIBUTING.md). Please [report security issues privately](SECURITY.md).
