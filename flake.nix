@@ -42,6 +42,10 @@
               pkgs.nodejs_24
               pkgs.git
               pkgs.uv # npm run setup:cloth builds its solver venv with uv
+              # FoundationDB's pair for Python: black formats, flake8 judges.
+              pkgs.python3
+              pkgs.python3Packages.black
+              pkgs.python3Packages.flake8
             ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.electron ];
 
             # The banner goes to stderr: `nix develop --command cmd` captures
