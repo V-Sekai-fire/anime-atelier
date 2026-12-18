@@ -102,10 +102,12 @@
         {
           default = {
             type = "app";
-            program = pkgs.writeShellScript "atelier-installers" ''
+            # writeShellScript is a derivation in this nixpkgs; an app's program must be a string
+            # path, so name the script inside the derivation's bin directory.
+            program = "${pkgs.writeShellScriptBin "atelier-installers" ''
               export PATH="${tools}:$PATH"
               exec npm run package:installers -- "$@"
-            '';
+            ''}/bin/atelier-installers";
           };
           installers = self.apps.${system}.default;
         }
