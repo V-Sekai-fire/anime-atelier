@@ -22,7 +22,9 @@ export const slug='atelier'
 export const appId=`com.${brand}.${slug}`
 // Where the update feeds live. The editor, the companion ZIPs and the content
 // catalog are already served from this origin.
-export const feed='https://atelier.chibifire.com/updates'
+// The feed runs on Fly until atelier.chibifire.com has a record in the
+// Cloudflare zone; ATELIER_FEED overrides it for a test channel.
+export const feed='https://atelier-updates.fly.dev'
 
 // The application's own version, from the repository manifest. The Electron
 // runtime version is a separate number and appears in the build log, not in
