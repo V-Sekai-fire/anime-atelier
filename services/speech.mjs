@@ -18,7 +18,7 @@ function install(server){
       origin&&origin!=='http://'+host&&origin!=='https://'+host)return error(403,'Local requests only.')
     if(req.method!=='POST'||req.headers['content-type']!=='application/octet-stream')return error(400,'Expected mono PCM audio.')
     if(!voiceInstalled())
-      return error(503,'The local MetaHuman models or Python environment are missing. Check ~/Humanoit/PrivateAssets/Speech/ and its .venv.')
+      return error(503,'The local MetaHuman models or Python environment are missing. Check ~/atelier/PrivateAssets/Speech/ and its .venv.')
     const chunks=[]
     let size=0
     try{

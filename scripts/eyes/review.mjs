@@ -9,7 +9,7 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/face-lab.html')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848')+'/face-lab.html')
   await page.waitForFunction(()=>!!window.faceStudio)
   const shots={
     pair:{height:53,y:-10},neutral:{height:26,y:-7,x:-32,preset:'neutral'},profile:{height:33,x:23,yaw:1.14},macro:{height:23,x:-32},quarter:{height:26,x:-7,yaw:.48},

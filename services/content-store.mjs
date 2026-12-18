@@ -9,7 +9,7 @@ import {contentItems,manifestRecord,contentManifest,contentOrigin} from './conte
 // executable recipe, redirect target or archive to extract.
 function parse(bytes){
   const doc=JSON.parse(bytes)
-  if(doc?.format!=='humanoit-content-1'||typeof doc.id!=='string'||!/^[a-z0-9-]{1,80}$/.test(doc.id)||
+  if(doc?.format!=='atelier-content-1'||typeof doc.id!=='string'||!/^[a-z0-9-]{1,80}$/.test(doc.id)||
      !Number.isSafeInteger(doc.version)||doc.version<1||!Array.isArray(doc.files)||!doc.files.length||doc.files.length>64)
     throw Error('Invalid library manifest.')
   let total=0

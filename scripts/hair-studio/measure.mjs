@@ -1,5 +1,5 @@
 // Reproduce the CPU portion of the standard 5 s Dynamic hair loop.
-// From Humanoit run node scripts/hair-studio/measure.mjs path/to/style.hair
+// From Anime Atelier run node scripts/hair-studio/measure.mjs path/to/style.hair
 // No editor, external service, project write, browser or GPU required.
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'

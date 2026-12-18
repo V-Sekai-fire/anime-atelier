@@ -14,7 +14,7 @@ export function editorSession(ctx){
     update('Connected · '+(active.access==='control'?'Editor control':'Inspect only'))
   }
   function openingProject(signal){
-    return !!signal&&!signal.aborted&&active?.job?.name==='humanoit_open_project'&&active.job.abort.signal===signal
+    return !!signal&&!signal.aborted&&active?.job?.name==='atelier_open_project'&&active.job.abort.signal===signal
   }
   function setPermission(scope,allowed){
     if(!active)return
@@ -136,10 +136,10 @@ export function editorSession(ctx){
       expiry:setTimeout(()=>disable('Pairing expired. Enable again for a new code.'),duration)}
     update('Ready to pair · Copy instructions below')
   }
-  window.addEventListener('humanoit-companion-disconnected',()=>{
+  window.addEventListener('atelier-companion-disconnected',()=>{
     if(active?.launcher)disable('Companion disconnected')
   })
-  window.addEventListener('humanoit-projects-changed',()=>{
+  window.addEventListener('atelier-projects-changed',()=>{
     if(active?.files)setPermission('files',false)
   })
   window.addEventListener('pagehide',()=>disable())
@@ -163,14 +163,14 @@ export function editorSession(ctx){
         update('Waiting for the local MCP bridge')
       }
       const {launcher}=active
-      const start=launcher?'Use the Humanoit Companion MCP stdio server with this configuration '+
+      const start=launcher?'Use the Anime Atelier Companion MCP stdio server with this configuration '+
         JSON.stringify({command:launcher.command,args:[...launcher.args,location.origin]}):
-        'From my trusted Humanoit checkout, use the local MCP stdio server (node mcp/server.mjs '+location.origin+
+        'From my trusted Anime Atelier checkout, use the local MCP stdio server (node mcp/server.mjs '+location.origin+
         ', resolve the script to its absolute path)'
       return start+
-        ' on this computer. Read humanoit://guide, call humanoit_pair with code '+active.code+
+        ' on this computer. Read atelier://guide, call atelier_pair with code '+active.code+
         (launcher?' and port '+active.port:'')+
-        ', then call humanoit_inspect and wait for my instructions. Do not store the code in configuration.'
+        ', then call atelier_inspect and wait for my instructions. Do not store the code in configuration.'
     }
   }
 }

@@ -20,7 +20,7 @@ const capture={
   side:z.enum(['left','right','both']),width:size,height:size
 }
 export const commands={
-  humanoit_list_controls:{
+  atelier_list_controls:{
     description:'Search character sliders by ID, label or group. Returns current values, ranges and units. For exact reads pass ids. Requires control.',
     inputSchema:z.strictObject({
       query:z.string().max(100).optional(),ids:z.array(id).min(1).max(128).optional(),
@@ -28,12 +28,12 @@ export const commands={
     }),
     outputSchema:z.strictObject({total:int,offset:int,controls:z.array(control).max(128)}),readOnly:true
   },
-  humanoit_set_controls:{
-    description:'Apply character sliders together as one undoable edit. Use IDs and units from humanoit_list_controls. Pass expected from the latest read to reject stale batches. Body measurements set pins. Sculpt edits enable sculpt. Requires control.',
+  atelier_set_controls:{
+    description:'Apply character sliders together as one undoable edit. Use IDs and units from atelier_list_controls. Pass expected from the latest read to reject stale batches. Body measurements set pins. Sculpt edits enable sculpt. Requires control.',
     inputSchema:z.strictObject({changes:z.array(change.extend({expected:z.number().optional()})).min(1).max(128)}),
     outputSchema:z.strictObject({applied:z.array(change).max(128)})
   },
-  humanoit_measurements:{
+  atelier_measurements:{
     description:'Read the current measurement CSV values plus named landmarks in posed model space (millimetres, Y up). Requires control.',
     inputSchema:z.strictObject({}),
     outputSchema:z.strictObject({
@@ -41,7 +41,7 @@ export const commands={
       space:z.literal('posed'),unit:z.literal('mm'),up:z.literal('Y')
     }),readOnly:true
   },
-  humanoit_capture:{
+  atelier_capture:{
     description:'Render a PNG at the requested angle, focus and size, then restore the editor view. Use angle triptych for front, threeQuarter and left across one image (try 1536x512). Use handPair for both hands. Requires control and viewport capture permission.',
     inputSchema:z.strictObject({
       angle:capture.angle.default('front'),focus:capture.focus.default('full'),side:capture.side.default('both'),

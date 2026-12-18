@@ -1,7 +1,7 @@
 {
-  "name": "humanoit-desktop",
+  "name": "anime-atelier-desktop",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "humanoit.mjs"
+  "main": "atelier.mjs"
 }

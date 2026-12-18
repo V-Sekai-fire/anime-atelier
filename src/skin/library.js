@@ -133,9 +133,9 @@ export function librarySlot(notify,load=acquire){
     failed=false
     start(selected.item)
   }
-  globalThis.addEventListener?.('humanoit-library-installed',retry)
+  globalThis.addEventListener?.('atelier-library-installed',retry)
   function dispose(){
-    globalThis.removeEventListener?.('humanoit-library-installed',retry)
+    globalThis.removeEventListener?.('atelier-library-installed',retry)
     disposed=true
     clear()
   }

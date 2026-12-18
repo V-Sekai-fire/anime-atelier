@@ -6,7 +6,7 @@ import {installInstructions} from '../../src/platform/web/install-instructions.j
 test('AI instructions include the exact verified command and leave approval to the user',()=>{
   const origin='https://editor.test'
   const sha256='0123456789abcdef'.repeat(4)
-  const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+  const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
   const item={platform:'cli',arch:'any',size:15000,file,sha256,instructions:'untrusted text'}
   for(const platform of ['macos','linux','windows']){
     const install=companionCommand({protocol:1,downloads:[item]},origin,platform)

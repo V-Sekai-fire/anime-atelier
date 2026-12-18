@@ -6,9 +6,9 @@ import {relative,resolve,sep} from 'node:path'
 // named files may accompany the compiled editor on a dedicated static host.
 export function webAssets(downloads=true){
   return {
-    name:'humanoit-web-assets',apply:'build',
+    name:'atelier-web-assets',apply:'build',
     async buildStart(){
-      if(downloads)await buildCli(asset=>this.emitFile(asset),process.env.HUMANOIT_EDITOR_ORIGIN)
+      if(downloads)await buildCli(asset=>this.emitFile(asset),process.env.ANIME_ATELIER_EDITOR_ORIGIN)
       const root=await realpath('public')
       const manifest=await readFile(new URL('./web-assets.txt',import.meta.url),'utf8')
       for(const fileName of manifest.trim().split(/\r?\n/)){

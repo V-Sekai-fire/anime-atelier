@@ -1,12 +1,12 @@
-<h1 align="center">Humanoit</h1>
+<h1 align="center">Anime Atelier</h1>
 
 <p align="center">Shape, dress and animate 3D characters in your browser.</p>
 
-[![A character’s eyes follow the cursor in Humanoit’s eye motion editor](docs/images/eye-motion.webp)][demo]
+[![A character’s eyes follow the cursor in Anime Atelier’s eye motion editor](docs/images/eye-motion.webp)][demo]
 
 <div align="center">
 
-**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://humanoit.dev/)
+**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://anime-atelier.chibifire.com/)
 
 [![Code license MIT](https://img.shields.io/badge/code-MIT-388160?style=flat-square)](LICENSE)
 [![Editor built with Three.js](https://img.shields.io/badge/editor-Three.js-c47352?style=flat-square)](#your-first-character)
@@ -14,7 +14,7 @@
 [![Node.js 22.12 or newer](https://img.shields.io/badge/Node.js-22.12%2B-567846?style=flat-square)](#run-locally)
 [![GLB and OBJ export](https://img.shields.io/badge/export-GLB_%C2%B7_OBJ-82609d?style=flat-square)](#save-and-export)
 
-[![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://humanoit.dev/donate)
+[![Donate any amount via Stripe](https://img.shields.io/badge/Donate-any_amount-46672f?style=for-the-badge)](https://anime-atelier.chibifire.com/donate)
 
 [Run locally](#run-locally) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Companion](docs/companion.md) · [Packages](docs/packages.md) · [Hair](docs/hair.md) · [Usage](docs/usage.md) · [Reference fit](docs/reference-fit.md) · [Browser and MCP](docs/browser-and-mcp.md) · [Contribute](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
 
@@ -24,7 +24,7 @@
 
 ## Three Creative Workflows. One Browser Tab.
 
-Think of the body and face controls in **MetaHuman Creator**, the strand grooming tools in **Ornatrix** and the pattern-based clothing design in **Marvelous Designer**. Humanoit brings these workflows together in one open-source 3D editor.
+Think of the body and face controls in **MetaHuman Creator**, the strand grooming tools in **Ornatrix** and the pattern-based clothing design in **Marvelous Designer**. Anime Atelier brings these workflows together in one open-source 3D editor.
 
 Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew the panels together and simulate how the fabric drapes. Then change the character’s proportions and check the fit again without moving files between apps.
 
@@ -37,7 +37,7 @@ Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew t
 <a href="docs/images/tiptoe.webp"><img src="docs/images/tiptoe.webp" width="17.2%" alt="Side view of a raised heel with the toes flexed against the floor"></a>
 </p>
 
-The editor runs in desktop Chrome or Edge. **Humanoit Companion is required**, even for the first character. It prepares the character files on your computer and runs optional tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers). You choose where to save your projects.
+The editor runs in desktop Chrome or Edge. **Anime Atelier Companion is required**, even for the first character. It prepares the character files on your computer and runs optional tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers). You choose where to save your projects.
 
 ## Run Locally
 
@@ -52,7 +52,7 @@ Open [localhost:5848/editor](http://localhost:5848/editor). The first setup down
 
 1. **Start Companion.** Review **Show command**, copy the Terminal or PowerShell command and run it in a second terminal. Leave it open. If Companion is already running, go straight to **Connect**.
 2. **Connect and download.** Verify the editor address in the approval window, choose **Allow connection**, review the listed packages and terms, then choose **Download**.
-3. Choose your Projects folder from **Open** or **Save As**. With **Remember this connection** enabled, Humanoit reconnects until you choose **Disconnect** in **Settings → Integrations → Companion**. If Companion stops, use the same command to start the installed copy.
+3. Choose your Projects folder from **Open** or **Save As**. With **Remember this connection** enabled, Anime Atelier reconnects until you choose **Disconnect** in **Settings → Integrations → Companion**. If Companion stops, use the same command to start the installed copy.
 
 [First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)
 
@@ -95,7 +95,7 @@ Save the editable project first. Then choose **Export** in the top bar.
 
 | Choose | Result |
 | --- | --- |
-| Editable project | A `.humanoit` file you can reopen with the wardrobe and character settings intact |
+| Editable project | A `.atelier` file you can reopen with the wardrobe and character settings intact |
 | Rigged model | A GLB in the current pose with the visible wardrobe |
 | Animation rig | A neutral GLB with clips selected in **Pose → Rigging** |
 | Surface model | An OBJ of the posed geometry |
@@ -114,6 +114,6 @@ See the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture ma
 
 ## License and Credits
 
-Created and maintained by [Avetis Zakharyan](AUTHORS). Humanoit’s original code, documentation and three Soft Porcelain v1 texture maps use the [MIT License](LICENSE). Keep the copyright and permission notices in copies or substantial portions of the software or maps. A visible credit such as “Based on Humanoit by Avetis Zakharyan” is welcome and optional.
+Anime Atelier is a V-Sekai fork of [ Humanoit](https://humanoit.dev/) by [Avetis Zakharyan](AUTHORS), retargeted at anime characters. Created and maintained by [Avetis Zakharyan](AUTHORS). Anime Atelier’s original code, documentation and three Soft Porcelain v1 texture maps use the [MIT License](LICENSE). Keep the copyright and permission notices in copies or substantial portions of the software or maps. A visible credit such as “Based on Anime Atelier by Avetis Zakharyan” is welcome and optional.
 
-[Third-party components and assets](LICENSES.md) have their own terms. The editor lists them under **About Humanoit → Licenses and credits**.
+[Third-party components and assets](LICENSES.md) have their own terms. The editor lists them under **About Anime Atelier → Licenses and credits**.

@@ -1,4 +1,4 @@
-"""Run with Companion's hair venv. Set HUMANOIT_SAFE_HAIR_HOME for a real probe."""
+"""Run with Companion's hair venv. Set ANIME_ATELIER_SAFE_HAIR_HOME for a real probe."""
 
 import importlib.util
 import json
@@ -19,8 +19,8 @@ SCRIPT = Path(__file__).resolve().parents[2] / "scripts/hair-studio/safe-hair.py
 SPEC = importlib.util.spec_from_file_location("hair_worker", SCRIPT)
 worker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(worker)
-HOME = os.environ.get("HUMANOIT_SAFE_HAIR_HOME")
-PORTRAIT = os.environ.get("HUMANOIT_SAFE_HAIR_TEST_PORTRAIT")
+HOME = os.environ.get("ANIME_ATELIER_SAFE_HAIR_HOME")
+PORTRAIT = os.environ.get("ANIME_ATELIER_SAFE_HAIR_TEST_PORTRAIT")
 
 
 class SafeHairWorkerTests(unittest.TestCase):
@@ -99,7 +99,7 @@ class SafeHairWorkerTests(unittest.TestCase):
                 path.read_bytes() if path.exists() else None,
             )
 
-    @unittest.skipUnless(HOME, "Set HUMANOIT_SAFE_HAIR_HOME to an installed runtime")
+    @unittest.skipUnless(HOME, "Set ANIME_ATELIER_SAFE_HAIR_HOME to an installed runtime")
     def test_installed_runtime_probe(self):
         job, messages, data = self.run_worker(HOME, "--probe")
         self.assertEqual(job.returncode, 0, job.stderr)
@@ -112,7 +112,7 @@ class SafeHairWorkerTests(unittest.TestCase):
         self.assertIsNone(data)
 
     @unittest.skipUnless(
-        HOME and PORTRAIT, "Set HUMANOIT_SAFE_HAIR_TEST_PORTRAIT to a local portrait"
+        HOME and PORTRAIT, "Set ANIME_ATELIER_SAFE_HAIR_TEST_PORTRAIT to a local portrait"
     )
     def test_full_portrait(self):
         job, messages, data = self.run_worker(HOME, portrait=PORTRAIT)

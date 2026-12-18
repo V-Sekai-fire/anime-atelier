@@ -1,5 +1,5 @@
 // ColorPicker and DraggableFloatingPanel are the unchanged NixieFX b93e26c
-// components. Keep Humanoit's edit transactions outside the donor code.
+// components. Keep Anime Atelier's edit transactions outside the donor code.
 import {createRoot} from 'react-dom/client'
 import {ColorPicker} from './vfx-editor/editor/components/ColorPicker'
 import {div,span} from '../ui.js'

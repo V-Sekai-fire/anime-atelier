@@ -157,7 +157,7 @@ export async function bake(ctx,type,{onProgress,signal,target='mobile',animation
     abcData(data,'render',studio.view.fibers.out,s,tint,studio.view.fibers.ids,studio.view.fibers.widths)
     return save(exportGroomAlembic(data),'.abc')
   }
-  const recipe={version:1,color:look.hairColor,groom:s,space:'Humanoit portrait-local meters, Y up',samples:N}
+  const recipe={version:1,color:look.hairColor,groom:s,space:'Anime Atelier portrait-local meters, Y up',samples:N}
   const files={}
   includeHairNotice(files,s,asset,studio.assetId)
   if(cut==='custom')files['wig.bin']=new Uint8Array(encodeAsset(asset))

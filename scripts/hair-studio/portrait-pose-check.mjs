@@ -1,4 +1,4 @@
-// From Humanoit run node scripts/hair-studio/portrait-pose-check.mjs [fixture-folder] [--shaders]
+// From Anime Atelier run node scripts/hair-studio/portrait-pose-check.mjs [fixture-folder] [--shaders]
 // The optional compiler check uses glslangValidator and spirv-val on PATH.
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'

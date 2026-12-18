@@ -16,12 +16,12 @@ function bundle(name,corrupt=false){
   return zipSync({'project.json':strToU8(JSON.stringify(doc)),['assets/'+id]:corrupt?strToU8('broken'):asset,'thumbnail.jpg':preview})
 }
 async function fixture(t){
-  const dir=await mkdtemp(join(tmpdir(),'humanoit-files-'))
+  const dir=await mkdtemp(join(tmpdir(),'atelier-files-'))
   const server=createServer(projectMiddleware(dir))
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   t.after(async()=>{server.close();await rm(dir,{recursive:true,force:true})})
   const base='http://127.0.0.1:'+server.address().port
-  const headers={'X-Humanoit':'projects',Origin:base}
+  const headers={'X-Atelier':'projects',Origin:base}
   const get=(file,extra='')=>fetch(base+(file?'/?file='+encodeURIComponent(file)+extra:'/'),{headers})
   const save=(file,body,version,options={})=>fetch(base+'/?file='+encodeURIComponent(file),{method:'POST',body,
     headers:{...headers,'Content-Type':'application/octet-stream',...(version?{'X-Project-Version':version}:{}),...options}})
@@ -29,7 +29,7 @@ async function fixture(t){
 }
 test('workspace supports legacy projects, embedded previews and exact portable bytes',async t=>{
   const {dir,get,save}=await fixture(t)
-  const file='Arpi 01 · Երևան.humanoit',body=bundle('Arpi')
+  const file='Arpi 01 · Երևան.atelier',body=bundle('Arpi')
   const saved=await (await save(file,body)).json()
   assert.equal(saved.file,file)
   assert.equal(saved.hasThumbnail,true)
@@ -50,7 +50,7 @@ test('workspace supports legacy projects, embedded previews and exact portable b
 })
 test('a stale tab, duplicate name or broken bundle cannot replace a project',async t=>{
   const {dir,get,save}=await fixture(t)
-  const file='Arpi.humanoit',first=bundle('first')
+  const file='Arpi.atelier',first=bundle('first')
   const {version}=await (await save(file,first)).json()
   assert.equal((await save(file,bundle('duplicate'))).status,409)
   assert.equal((await save(file,bundle('broken',true),version)).status,400)
@@ -71,17 +71,17 @@ test('workspace is local only and skips unrelated files, symlinks and invalid pa
   const body=bundle('test')
   assert.equal((await fetch(base)).status,403)
   for(const Origin of ['null','https://example.com',base+'1','']){
-    assert.equal((await save('test.humanoit',body,null,{Origin})).status,403)
+    assert.equal((await save('test.atelier',body,null,{Origin})).status,403)
   }
-  for(const file of ['../test.humanoit','a/b.humanoit','a\\b.humanoit','.hidden.humanoit','test.json','test.humanoit\0']){
+  for(const file of ['../test.atelier','a/b.atelier','a\\b.atelier','.hidden.atelier','test.json','test.atelier\0']){
     assert.equal((await get(file)).status,400)
     assert.equal((await save(file,body)).status,400)
   }
   if(process.platform!=='win32'){
     await writeFile(join(dir,'secret.txt'),'unrelated')
-    await symlink('secret.txt',join(dir,'link.humanoit'))
-    assert.equal((await get('link.humanoit')).status,404)
-    assert.equal((await save('link.humanoit',body,'bogus')).status,409)
+    await symlink('secret.txt',join(dir,'link.atelier'))
+    assert.equal((await get('link.atelier')).status,404)
+    assert.equal((await save('link.atelier',body,'bogus')).status,409)
     assert.deepEqual(await (await get()).json(),{projects:[]})
   }
 })
@@ -114,7 +114,7 @@ test('mesh fitting reads only a named OBJ or GLB in Projects',async t=>{
   assert.equal((await get('Target.OBJ')).status,400)
   assert.equal((await get('Target.OBJ','&mesh=1&thumbnail=1')).status,400)
   assert.equal((await get('Missing.glb','&mesh=1')).status,404)
-  for(const file of ['../Target.OBJ','.hidden.obj','Target.humanoit','https://site/path.glb','data.json'])
+  for(const file of ['../Target.OBJ','.hidden.obj','Target.atelier','https://site/path.glb','data.json'])
     assert.equal((await get(file,'&mesh=1')).status,400)
   if(process.platform!=='win32'){
     await symlink(join(dir,'Target.OBJ'),join(dir,'alias.obj'))

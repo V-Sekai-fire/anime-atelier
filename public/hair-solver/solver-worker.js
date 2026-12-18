@@ -1,4 +1,4 @@
-// Humanoit modification: use one worker where memory cannot be shared
+// Anime Atelier modification: use one worker where memory cannot be shared
 // between threads (e.g. the web editor with Companion pairing).
 const WASM_BUILD_TAG = 'v101_20261211_0001-h2';
 const singleThread = !self.crossOriginIsolated || typeof SharedArrayBuffer === 'undefined';

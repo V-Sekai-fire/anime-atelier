@@ -5,7 +5,7 @@ import {accessNotice} from './companion-access.js'
 import './companion-dialog.css'
 
 function setup(key,platform){
-  if(key==='voice')return 'Check the models, face mapping and .venv in Humanoit/PrivateAssets/Speech inside your home folder.'
+  if(key==='voice')return 'Check the models, face mapping and .venv in Anime Atelier/PrivateAssets/Speech inside your home folder.'
   if(key!=='garment'&&key!=='cloth')return ''
   if(platform==='windows')return 'In the installed Companion folder, run node companion/windows/setup.mjs from an x64 Visual Studio Developer PowerShell. Setup requires Git, uv and the C++ build tools.'
   return 'In the installed Companion folder, run sh scripts/cloth-bake/setup.sh. Setup requires Git, uv and C++ build tools.'+
@@ -70,7 +70,7 @@ export function showCompanion({feature,platform,install,connect,watch,signal,rem
   if(signal?.aborted)return Promise.resolve(false)
   return new Promise(resolve=>{
     let stop,done=false,busy=false,copied=false,showInstall=false,status={},failure='',instructions=''
-    const title='Humanoit Companion'
+    const title='Anime Atelier Companion'
     const id='companion-intro-'+(++serial)
     const dialog=attr(h('dialog','window companion-window'),{'aria-label':title,'aria-describedby':id})
     const header=div('modal-top',h('h2','',icon('Monitor'),title),!startup&&tool('X','Close dialog',cancel))
@@ -79,8 +79,8 @@ export function showCompanion({feature,platform,install,connect,watch,signal,rem
     const heading=h('h3',startup?'companion-required':'')
     const description=info('')
     const intro=attr(div('companion-intro',heading,description),{id})
-    const restartText=install?'Humanoit can’t reach Companion. Use either option below to start your installed copy.':
-      'Humanoit can’t reach Companion. Use the restart command from your original terminal window.'
+    const restartText=install?'Anime Atelier can’t reach Companion. Use either option below to start your installed copy.':
+      'Anime Atelier can’t reach Companion. Use the restart command from your original terminal window.'
     const builds=commandPanel(install,{onCopy(){
       copied=true
       failure=''

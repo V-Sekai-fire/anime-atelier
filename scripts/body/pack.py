@@ -1,4 +1,4 @@
-"""Build a browser-native Humanoit asset from Meta's official Momentum Human Rig.
+"""Build a browser-native Anime Atelier asset from Meta's official Momentum Human Rig.
 Only used during development. No Python or neural framework is needed at runtime.
 """
 
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = (
     Path(
         os.environ.get(
-            "HUMANOIT_EPIC_ROOT", Path.home() / "Humanoit/PrivateAssets/Epic"
+            "ANIME_ATELIER_EPIC_ROOT", Path.home() / "Anime Atelier/PrivateAssets/Epic"
         )
     )
     / "Addons/body"
@@ -24,7 +24,7 @@ SRC = (
     Path(
         os.environ.get(
             "MHR_ASSETS_DEST",
-            Path.home() / "Humanoit/PrivateAssets/Models/Momentum",
+            Path.home() / "Anime Atelier/PrivateAssets/Models/Momentum",
         )
     )
     / "assets"

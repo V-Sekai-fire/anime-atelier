@@ -38,7 +38,7 @@ try{
   // Corrupt a complete, valid-looking row. It must be replaced on read.
   await a.evaluate(async()=>{
     const db=await new Promise(resolve=>{
-      const request=indexedDB.open('humanoit.cloth')
+      const request=indexedDB.open('atelier.cloth')
       request.onsuccess=()=>resolve(request.result)
     })
     const tx=db.transaction('results','readwrite')

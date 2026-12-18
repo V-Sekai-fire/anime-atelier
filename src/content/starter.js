@@ -18,7 +18,7 @@ export const petite={
 }
 
 export const starter={
-  id:'humanoit-starter',revision:4,title:'Humanoit Starter',publisher:'Humanoit',
+  id:'atelier-starter',revision:4,title:'Anime Atelier Starter',publisher:'Anime Atelier',
   dependencies:['character'],
   bodies:[petite],
   hands:builtInHands,

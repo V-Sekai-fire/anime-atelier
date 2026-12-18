@@ -47,12 +47,12 @@ async function main(){
     catch(error){if(error.code!=='ENOENT')throw error}
   }
   // A local build must not inherit a deployment-specific remote editor grant.
-  process.env.HUMANOIT_EDITOR_ORIGIN=''
+  process.env.ANIME_ATELIER_EDITOR_ORIGIN=''
   // Use the web asset allowlist and verified downloads. Never mount public/
   // or serve the checkout, and remove stale files from the generated site.
   await build({mode:'web',build:{outDir:'output/web',emptyOutDir:true,copyPublicDir:false}})
   await serveEditor(port)
-  console.log('Humanoit Editor at http://localhost:'+port+'/editor')
+  console.log('Anime Atelier Editor at http://localhost:'+port+'/editor')
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

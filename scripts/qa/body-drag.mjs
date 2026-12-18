@@ -11,11 +11,11 @@ try{
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   let workers=0
   page.on('worker',w=>{if(w.url().includes('preview-worker'))workers++})
-  const url=new URL('?qa=1&preset=asian&tab=Body&tool=Params&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor')
+  const url=new URL('?qa=1&preset=asian&tab=Body&tool=Params&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor')
   await page.goto(url.href+'&chest=breasts&hips=glutes')
-  await page.waitForFunction(()=>window.humanoit&&!humanoit.loading)
+  await page.waitForFunction(()=>window.atelier&&!atelier.loading)
   const torso=await page.evaluate(()=>{
-    const ctx=window.humanoit,items=ctx.clothing.instances()
+    const ctx=window.atelier,items=ctx.clothing.instances()
     let fits=0,garments=0,previews=0
     function count(obj,key,inc){
       const fn=obj[key]

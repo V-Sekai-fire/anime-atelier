@@ -6,7 +6,7 @@ import {join} from 'node:path'
 // Optional playback assets for existing projects. Only the two fixed URLs
 // are handled here. Static builds and preview never load these files.
 const clips=['Dance.glb','Sitting.bin']
-const pathFor=name=>join(homedir(),'Humanoit','PrivateAssets','Motion',name)
+const pathFor=name=>join(homedir(),'Anime Atelier','PrivateAssets','Motion',name)
 
 export async function motionRequest(req,res,next){
   const name=clips.find(file=>req.url==='/motion/'+file)
@@ -38,11 +38,11 @@ export async function motionRequest(req,res,next){
 }
 
 export const localMotion={
-  name:'humanoit-local-motion',
+  name:'atelier-local-motion',
   config(_,env){
     const available=env.command==='serve'&&!env.isPreview
       ?clips.filter(name=>lstatSync(pathFor(name),{throwIfNoEntry:false})?.isFile()):[]
-    return {define:{__HUMANOIT_MOTION_DEMOS__:JSON.stringify(available)}}
+    return {define:{__ANIME_ATELIER_MOTION_DEMOS__:JSON.stringify(available)}}
   },
   configureServer(server){server.middlewares.use(motionRequest)}
 }

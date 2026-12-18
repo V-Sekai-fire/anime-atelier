@@ -12,7 +12,7 @@ try{
   page.on('pageerror',err=>errors.push(err.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   const ready=()=>page.waitForFunction(()=>window.forma&&!forma.loading&&!forma.pending)
-  await page.goto(new URL('?qa=1&preset=asian&tab=Body&tool=Blend&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/').href)
+  await page.goto(new URL('?qa=1&preset=asian&tab=Body&tool=Blend&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/').href)
   await ready()
   // Exercise all three input slots even in a single-design installation.
   // Repeat the available source in this disposable browser only.

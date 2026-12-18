@@ -7,7 +7,7 @@ import {usageLogin,usagePage} from './usage-page.mjs'
 const levels=['visit','ready','active']
 const dayMs=86400000
 const sessionMs=30*dayMs
-const cookieName='__Secure-humanoit-usage'
+const cookieName='__Secure-atelier-usage'
 const cookie=token=>cookieName+'='+token+'; Path=/usage/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(token?sessionMs/1000:0)
 const iso=day=>new Date(day*dayMs).toISOString().slice(0,10)
 const digest=value=>createHash('sha256').update(value).digest()
@@ -125,7 +125,7 @@ export function usageRoutes({file,password,now}={}){
     if(req.url==='/activity'){
       if(req.method==='HEAD')return done(204)
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://humanoit.dev')return done(403)
+      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
       if(req.headers.dnt==='1'||req.headers['sec-gpc']==='1')return done(204)
       if(req.headers['content-type']!=='application/json')return done(415)
       if(!take(req))return done(429)
@@ -143,7 +143,7 @@ export function usageRoutes({file,password,now}={}){
     const login=(status,message)=>res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'}).end(usageLogin(message))
     if(req.url==='/usage/login'||req.url==='/usage/logout'){
       if(req.method!=='POST')return done(405)
-      if(req.headers.origin!=='https://humanoit.dev')return done(403)
+      if(req.headers.origin!=='https://anime-atelier.chibifire.com')return done(403)
       if(req.url==='/usage/logout'){
         if(key)store.forget(key)
         res.setHeader('Set-Cookie',cookie(''))
@@ -166,7 +166,7 @@ export function usageRoutes({file,password,now}={}){
     if(!key||!store.valid(key))return req.url==='/usage/'?login(200):done(401)
     const report=store.report()
     if(req.url==='/usage/daily.csv'){
-      res.setHeader('Content-Disposition','attachment; filename="humanoit-daily.csv"')
+      res.setHeader('Content-Disposition','attachment; filename="atelier-daily.csv"')
       res.setHeader('Content-Type','text/csv; charset=utf-8')
       return res.end([Object.keys(report.daily[0]),...report.daily.map(Object.values)].join('\r\n')+'\r\n')
     }

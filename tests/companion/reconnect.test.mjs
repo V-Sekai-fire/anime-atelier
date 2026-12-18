@@ -41,7 +41,7 @@ async function setup(t,editor='https://editor.test'){
       const popup={document:{body:{}},close(){},location:{replace(url){
         const nonce=new URL(url).searchParams.get('nonce')
         sessionStorage.approval=new URL(url).searchParams.get('remember')||'temporary'
-        const data={nonce,type:'humanoit-connected',token:approved}
+        const data={nonce,type:'atelier-connected',token:approved}
         window.dispatchEvent(Object.assign(new Event('message'),{source:popup,data,origin:'http://127.0.0.1:5868'}))
       }}}
       return popup
@@ -61,14 +61,14 @@ async function setup(t,editor='https://editor.test'){
       if(pathname==='/v1/status'){
         const paired=authorized&&window.mode!=='restarted'
         const capabilities={[searchParams.get('feature')]:{available:true}}
-        return Response.json({service:'humanoit-companion',protocol:1,supportsRemember:window.mode!=='legacy',paired,capabilities:paired?capabilities:{}})
+        return Response.json({service:'atelier-companion',protocol:1,supportsRemember:window.mode!=='legacy',paired,capabilities:paired?capabilities:{}})
       }
       if(!authorized)throw Error('Unapproved request')
       return Response.json({present:['Runtime/epic/form-v1.bin']})
     }
     window.saved=async()=>{
       const db=await new Promise(resolve=>{
-        const open=indexedDB.open('humanoit.companion')
+        const open=indexedDB.open('atelier.companion')
         open.onsuccess=()=>resolve(open.result)
       })
       const record=await new Promise(resolve=>{
@@ -89,12 +89,12 @@ async function setup(t,editor='https://editor.test'){
       window.client=(await import('/src/platform/web/companion.js')).companion
       window.files=(await import('/src/platform/web/pack-bridge.js')).nativeFiles
       window.resume=()=>client.ensure('packages',{interactive:false})
-      window.install=()=>client.request('packages','/api/humanoit/packages/character/body',{method:'POST'})
+      window.install=()=>client.request('packages','/api/atelier/packages/character/body',{method:'POST'})
     })
   }
   async function pair(remember=true){
     await page.evaluate(()=>{window.result=client.ensure('packages')})
-    const dialog=page.getByRole('dialog',{name:'Humanoit Companion'})
+    const dialog=page.getByRole('dialog',{name:'Anime Atelier Companion'})
     await dialog.getByText('Companion is running').waitFor()
     const checkbox=dialog.getByRole('checkbox',{name:'Remember this connection'})
     assert.ok(await checkbox.isChecked())
@@ -125,7 +125,7 @@ if(process.env.COMPANION_BROWSER==='1')test('missed and blocked device access re
   await load()
   // A missed browser prompt must not be followed by a popup or a restart
   // diagnosis. The browser permission and Companion approval are separate.
-  const dialog=page.getByRole('dialog',{name:'Humanoit Companion'})
+  const dialog=page.getByRole('dialog',{name:'Anime Atelier Companion'})
   const guide=dialog.locator('.companion-access')
   await page.evaluate(()=>{window.result=client.ensure('packages',{startup:true})})
   await guide.getByText('Apps on device',{exact:true}).waitFor()
@@ -200,7 +200,7 @@ if(process.env.COMPANION_BROWSER==='1')test('refresh revalidates an encrypted ap
   assert.equal(await page.evaluate(()=>resume()),false)
   assert.deepEqual(await page.evaluate(()=>requests()),[])
   // A request from an open workspace must still be dismissible.
-  const dialog=page.getByRole('dialog',{name:'Humanoit Companion'})
+  const dialog=page.getByRole('dialog',{name:'Anime Atelier Companion'})
   for(const control of ['Cancel','Close dialog','Escape']){
     await page.evaluate(()=>{window.result=client.ensure('connection')})
     await dialog.getByText('Companion is running').waitFor()
@@ -253,7 +253,7 @@ if(process.env.COMPANION_BROWSER==='1')test('refresh revalidates an encrypted ap
   // before the browser contacts the local service.
   const before=await page.evaluate(async()=>{
     const db=await new Promise(resolve=>{
-      const open=indexedDB.open('humanoit.companion')
+      const open=indexedDB.open('atelier.companion')
       open.onsuccess=()=>resolve(open.result)
     })
     const tx=db.transaction('access','readwrite')

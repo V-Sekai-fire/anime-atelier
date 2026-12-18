@@ -1,4 +1,4 @@
-// Numerical domains of the material-space controls in humanoit.eyes/1.
+// Numerical domains of the material-space controls in atelier.eyes/1.
 // Slider normalization, validation and legacy project reads share these limits.
 export const eyeLimits={
   Iris:{

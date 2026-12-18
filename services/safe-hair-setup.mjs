@@ -24,7 +24,7 @@ const externalFiles=[
 export function managedHairHome(){
   const data=process.platform==='darwin'?join(homedir(),'Library','Application Support'):
     process.env.LOCALAPPDATA||join(homedir(),'AppData','Local')
-  return join(data,'Humanoit','safe-hair','v1-'+process.arch)
+  return join(data,'Anime Atelier','safe-hair','v1-'+process.arch)
 }
 
 function complete(path){
@@ -42,7 +42,7 @@ function installed(home,managed){
 // Both the source editor and Companion require an explicit opt-in before
 // running any interpreter outside the managed per-user installation.
 function externalHome(){
-  if(process.env.HUMANOIT_SAFE_HAIR_HOME)return resolve(process.env.HUMANOIT_SAFE_HAIR_HOME)
+  if(process.env.ANIME_ATELIER_SAFE_HAIR_HOME)return resolve(process.env.ANIME_ATELIER_SAFE_HAIR_HOME)
 }
 
 // Keep provider secrets out of child processes. Windows needs SystemRoot and
@@ -59,7 +59,7 @@ async function runCheck(home,progress,script,args,label,signal){
   // Node owns the scratch directory, including when the worker is killed.
   // Build on the destination volume for atomic file replacements on Windows.
   const root=script===builder?join(home,'assets'):tmpdir()
-  const cwd=await mkdtemp(join(root,'.humanoit-hair-check-'))
+  const cwd=await mkdtemp(join(root,'.atelier-hair-check-'))
   try{
     const child=execute(hairPython(home),['-IBu',script,...args,home],{
       ...hairWorkerOptions(cwd,hairPython(home)),signal,timeout:35*60*1000
@@ -129,7 +129,7 @@ export function hairSetup({external=externalHome(),home=external||managedHairHom
     if(running)return running
     if(!managed)return check(home,false)?
       {state:'ready',source:'external',message:'Using the configured SAFE-Hair runtime.'}:
-      {state:'unsupported',message:'Check HUMANOIT_SAFE_HAIR_HOME or remove the override and restart to run setup.'}
+      {state:'unsupported',message:'Check ANIME_ATELIER_SAFE_HAIR_HOME or remove the override and restart to run setup.'}
     if(unsupported)return {state:'unsupported',message:unsupported}
     if(readOwner(lock))return {state:'installing',message:'Another Companion is setting up hair on this computer…'}
     if(existsSync(receipt)){

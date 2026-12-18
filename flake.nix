@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
 #
-# Humanoit in Nix: a dev shell, the static editor, the Companion and the
+# Anime Atelier in Nix: a dev shell, the static editor, the Companion and the
 # desktop shell, plus a NixOS module that runs the editor and Companion as
 # services. Node.js matches the version CI tests on; the README only promises
 # 22.12 or newer, so the shell stays ahead of that floor.
 {
-  description = "Humanoit editor, Companion and desktop shell";
+  description = "Anime Atelier editor, Companion and desktop shell";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
 
@@ -34,7 +34,7 @@
     {
       devShells = forAllSystems (pkgs: system:
         let
-          humanoit = pkgs.callPackage ./nix/package.nix { inherit source; };
+          atelier = pkgs.callPackage ./nix/package.nix { inherit source; };
         in
         {
           default = pkgs.mkShell {
@@ -54,7 +54,7 @@
             shellHook = ''
               if [ -z "''${CI:-}" ]; then
                 {
-                  echo "Humanoit dev shell: $(node --version), npm $(npm --version)"
+                  echo "Anime Atelier dev shell: $(node --version), npm $(npm --version)"
                   echo "  npm ci            install dependencies"
                   echo "  npm run dev       editor at localhost:5848/editor"
                   echo "  npm run test:public, npm run build:web, npm run packages:audit"
@@ -71,13 +71,13 @@
       packages = forAllSystems (pkgs: system:
         {
           default = pkgs.callPackage ./nix/package.nix { inherit source; };
-          humanoit = self.packages.${system}.default;
+          atelier = self.packages.${system}.default;
         }
       );
 
       nixosModules = {
         default = import ./nix/module.nix;
-        humanoit = import ./nix/module.nix;
+        atelier = import ./nix/module.nix;
       };
     };
 }

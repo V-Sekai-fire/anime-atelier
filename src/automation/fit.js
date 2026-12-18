@@ -39,7 +39,7 @@ async function fit(ctx,args,store,signal,progress){
   progress('Checking surface distances…')
   const q=await measureScan(result.reconstructedPositionsCm,target,signal)
   check(ctx,item,store,signal)
-  const report=commands.humanoit_fit_mesh.outputSchema.parse({
+  const report=commands.atelier_fit_mesh.outputSchema.parse({
     fitId:crypto.randomUUID(),axis:target.up,units:mesh.format==='GLB'?'m':({1:'cm',100:'m',0.1:'mm'})[target.unit],
     heightCm:target.cm,faceFitted:!!result.face,
     initialRmsMm:d.initial.rmsMm,fittedRmsMm:d.fit.rmsMm,finalRmsMm:d.reconstructed.rmsMm,
@@ -70,7 +70,7 @@ export async function run(ctx,name,args,{signal,progress}){
   signal.throwIfAborted()
   if(!projectStore||projectStore.connected===false)
     throw new CommandError('Choose and authorize a Projects folder in Open or Save As.')
-  const preview=name==='humanoit_fit_mesh'
+  const preview=name==='atelier_fit_mesh'
   const result=await ctx.task(preview?'Reading custom mesh…':'Applying fitted identity…',async()=>{
     try{
       return await (preview?fit:apply)(ctx,args,projectStore,signal,message=>{

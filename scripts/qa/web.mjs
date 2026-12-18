@@ -16,8 +16,8 @@ import {once} from 'node:events'
 
 // Run the local server in its own process, using the trusted package's
 // executable when requested. Chrome stays on the host's native architecture.
-const runtimeDir=await realpath(resolve(process.env.HUMANOIT_QA_RUNTIME||'.'))
-const command=process.env.HUMANOIT_QA_RUNTIME?
+const runtimeDir=await realpath(resolve(process.env.ANIME_ATELIER_QA_RUNTIME||'.'))
+const command=process.env.ANIME_ATELIER_QA_RUNTIME?
   join(runtimeDir,'bin',process.platform==='win32'?'node.exe':'node'):process.execPath
 const server=webServer()
 server.listen(0,'127.0.0.1')
@@ -27,7 +27,7 @@ const local='http://127.0.0.1:5868'
 let companion
 async function startCompanion(){
   companion=spawn(command,['companion/main.mjs'],{cwd:runtimeDir,stdio:['ignore','pipe','inherit'],
-    env:{...process.env,HUMANOIT_EDITOR_ORIGIN:origin,HUMANOIT_EPIC_ROOT:epicRoot,HUMANOIT_PACKAGES_ROOT:modelRoot}})
+    env:{...process.env,ANIME_ATELIER_EDITOR_ORIGIN:origin,ANIME_ATELIER_EPIC_ROOT:epicRoot,ANIME_ATELIER_PACKAGES_ROOT:modelRoot}})
   await new Promise((ready,fail)=>{
     const timer=setTimeout(()=>fail(Error('Companion startup timed out.')),90000)
     let text=''
@@ -35,7 +35,7 @@ async function startCompanion(){
     companion.once('exit',()=>{clearTimeout(timer);fail(Error('Companion stopped before startup. Check port 5868.'))})
     companion.stdout.on('data',chunk=>{
       text+=chunk
-      if(text.includes('Humanoit Companion ready at '+local)){
+      if(text.includes('Anime Atelier Companion ready at '+local)){
         clearTimeout(timer)
         ready()
       }
@@ -52,7 +52,7 @@ server.on('request',req=>{
 const out='output/playwright/web/'
 await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})
-const embedded=process.env.HUMANOIT_QA_NO_SERVICE_WORKER==='1'
+const embedded=process.env.ANIME_ATELIER_QA_NO_SERVICE_WORKER==='1'
 const page=await browser.newPage({viewport:{width:1440,height:900},serviceWorkers:embedded?'block':'allow'})
 page.setDefaultTimeout(15000)
 const errors=[],unexpected=[]
@@ -85,7 +85,7 @@ async function ready(){
   assert.equal(await page.locator('#loading, #app[inert]').count(),0)
   assert.equal(await page.locator('.pg-nav-gizmo .pg-nav-axis[transform]').count(),6)
 }
-const setup=page.getByRole('dialog',{name:'Humanoit Companion'})
+const setup=page.getByRole('dialog',{name:'Anime Atelier Companion'})
 const launcher=page.getByRole('dialog',{name:'Project launcher'})
 const opening=page.locator('#app.opening .viewport')
 const settings=page.locator('dialog.settings-window')
@@ -141,13 +141,13 @@ try{
     // Catch even a transient prompt during an otherwise successful reload.
     window.companionPrompted=false
     new MutationObserver(changes=>{
-      if(changes.some(({target})=>target.matches('dialog[aria-label="Humanoit Companion"]')))
+      if(changes.some(({target})=>target.matches('dialog[aria-label="Anime Atelier Companion"]')))
         window.companionPrompted=true
     }).observe(document,{subtree:true,attributes:true,attributeFilter:['open']})
     window.folderRequests=0
     window.showDirectoryPicker=async({id,mode})=>{
       window.folderRequests++
-      if(id!=='humanoit-projects'||mode!=='readwrite')throw Error('Unexpected folder request')
+      if(id!=='atelier-projects'||mode!=='readwrite')throw Error('Unexpected folder request')
       return (await navigator.storage.getDirectory()).getDirectoryHandle('Projects',{create:true})
     }
   })
@@ -171,7 +171,7 @@ try{
   const ai=setup.getByRole('button',{name:'Copy AI instructions',exact:true})
   const preview=setup.getByLabel('Install command')
   const installText=await preview.inputValue()
-  const archive=installText.match(/'(https?:[^']+\/companion\/humanoit-companion-cli-[a-f0-9]{16}\.zip)'/)?.[1]
+  const archive=installText.match(/'(https?:[^']+\/companion\/atelier-companion-cli-[a-f0-9]{16}\.zip)'/)?.[1]
   assert.equal(new URL(archive).origin,origin)
   assert.match(installText,/curl/)
   const download=await page.request.head(archive)
@@ -218,7 +218,7 @@ try{
   await click('Settings')
   await click('Companion')
   assert(await remember.isChecked())
-  await page.evaluate(()=>window.addEventListener('humanoit-projects-changed',()=>{window.folderChosen=true},{once:true}))
+  await page.evaluate(()=>window.addEventListener('atelier-projects-changed',()=>{window.folderChosen=true},{once:true}))
   await click('Choose Projects folder')
   await page.waitForFunction(()=>window.folderChosen)
   await click('Cancel')
@@ -264,11 +264,11 @@ try{
   assert.equal(count('/v1/disconnect'),1)
   await click('Cancel')
   await page.locator('.top-save').click()
-  await page.getByText('Saved Web check.humanoit',{exact:true}).waitFor()
+  await page.getByText('Saved Web check.atelier',{exact:true}).waitFor()
   // Simulate a competing native save. Conflict recovery must keep its bytes.
   await page.evaluate(async()=>{
     const projects=await (await navigator.storage.getDirectory()).getDirectoryHandle('Projects')
-    const file=await projects.getFileHandle('Web check.humanoit')
+    const file=await projects.getFileHandle('Web check.atelier')
     window.savedProject=await (await file.getFile()).arrayBuffer()
     const writer=await file.createWritable()
     await writer.write('other editor')
@@ -278,7 +278,7 @@ try{
   await page.getByText(/project changed on disk/).waitFor()
   assert.equal(await page.evaluate(async()=>{
     const projects=await (await navigator.storage.getDirectory()).getDirectoryHandle('Projects')
-    const file=await projects.getFileHandle('Web check.humanoit')
+    const file=await projects.getFileHandle('Web check.atelier')
     const afterConflict=await (await file.getFile()).text()
     // Keep the next reload focused on the disconnected grant with a valid project.
     const writer=await file.createWritable()

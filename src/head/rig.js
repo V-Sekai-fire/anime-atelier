@@ -40,7 +40,7 @@ export function expressionMap(db,muscles){
 }
 
 // LOD 0 controls -> multiplicative pose-space correctives -> sparse linear
-// joint channels. Neck RBF inputs stay at zero because Humanoit poses the neck.
+// joint channels. Neck RBF inputs stay at zero because Anime Atelier poses the neck.
 export function evaluateChannels(db,raw,output=new Float32Array(JOINTS*9),anatomy){
   const values=new Float32Array(826)
   values.set(raw.subarray(0,263))

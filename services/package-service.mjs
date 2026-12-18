@@ -58,7 +58,7 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
     const id=ids.get(req.url)
     const group=builds.get(req.url)
     const content=req.url===libraryRoute
-    const [revision,index,...extra]=(req.headers['x-humanoit']||'').split(':')
+    const [revision,index,...extra]=(req.headers['x-atelier']||'').split(':')
     if(content||req.url===libraryStatusRoute){
       try{manifestRecord(revision)}
       catch{return json(400,{error:'Invalid library revision.'})}
@@ -99,7 +99,7 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
       }catch{return json(404,{error:'Missing or incompatible package file.'})}
     }
     const item=content?{revision}:group?characterPackages[group]:managed[id]
-    if(!item||origin!==expected||req.headers['x-humanoit']!==item.revision||
+    if(!item||origin!==expected||req.headers['x-atelier']!==item.revision||
        req.headers['transfer-encoding']||Number(req.headers['content-length']||0)!==0)
       return json(400,{error:'Review the current package terms first.'})
     // Serialize assembly across groups that share DNA and source bundles.
@@ -136,6 +136,6 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
   }
 }
 export const packageService={
-  name:'humanoit-packages',
+  name:'atelier-packages',
   configureServer(server){server.middlewares.use(packageHandler())}
 }

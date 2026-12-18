@@ -6,17 +6,17 @@ import {createBridge} from './bridge.mjs'
 
 const bridge=createBridge(process.argv[2])
 const guide=await readFile(new URL('./SKILL.md',import.meta.url),'utf8')
-const server=new McpServer({name:'humanoit',version:'0.1.0'},{instructions:guide})
-server.registerResource('guide','humanoit://guide',{mimeType:'text/markdown'},async uri=>({
+const server=new McpServer({name:'atelier',version:'0.1.0'},{instructions:guide})
+server.registerResource('guide','atelier://guide',{mimeType:'text/markdown'},async uri=>({
   contents:[{uri:uri.href,mimeType:'text/markdown',text:guide}]
 }))
-server.registerPrompt('humanoit',{description:'How to work with a paired editor'},()=>({
+server.registerPrompt('atelier',{description:'How to work with a paired editor'},()=>({
   messages:[{role:'user',content:{type:'text',text:guide}}]
 }))
 
 function register(name,config,run){
   server.registerTool(name,config,async(input,{signal,_meta,sendNotification})=>{
-    if(process.env.HUMANOIT_MCP_DEBUG==='1')console.error('[humanoit]',name)
+    if(process.env.ANIME_ATELIER_MCP_DEBUG==='1')console.error('[atelier]',name)
     try{
       const progressToken=_meta?.progressToken
       let progress=0
@@ -31,12 +31,12 @@ function register(name,config,run){
     }catch(e){return {isError:true,content:[{type:'text',text:e.message}]}}
   })
 }
-register('humanoit_pair',{description:'Pair this MCP client with one enabled Humanoit tab using its short-lived code.',inputSchema:pairInput},
+register('atelier_pair',{description:'Pair this MCP client with one enabled Anime Atelier tab using its short-lived code.',inputSchema:pairInput},
   async({code,port},signal)=>{await bridge.pair(code,signal,port);return {connected:true}})
 for(const [name,{description,inputSchema,outputSchema=state,readOnly=false}] of Object.entries(commands)){
   // Return PNG bytes once as native MCP image content, separate from metadata.
-  const schema=name==='humanoit_capture'?outputSchema.omit({image:true}):outputSchema
-  const annotations={readOnlyHint:readOnly,destructiveHint:name==='humanoit_save_project',openWorldHint:false}
+  const schema=name==='atelier_capture'?outputSchema.omit({image:true}):outputSchema
+  const annotations={readOnlyHint:readOnly,destructiveHint:name==='atelier_save_project',openWorldHint:false}
   register(name,{description,inputSchema,outputSchema:schema,annotations},
     (args,signal,notify)=>bridge.call(name,args,signal,notify))
 }

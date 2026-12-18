@@ -7,7 +7,7 @@ import {strFromU8, unzipSync} from 'fflate'
 import {buildWindows} from '../../companion/windows/build.mjs'
 
 async function fixture(t) {
-  const out = await mkdtemp(join(tmpdir(), 'Humanoit & tests! '))
+  const out = await mkdtemp(join(tmpdir(), 'Anime Atelier & tests! '))
   t.after(() => rm(out, {recursive: true, force: true}))
   const stage = join(out, 'stage')
   const node = Buffer.alloc(256)
@@ -35,15 +35,15 @@ async function fixture(t) {
 test('Windows ZIP keeps a single portable folder and an explicit, separate cloth setup', async t => {
   const options = await fixture(t)
   const zip = await buildWindows(options)
-  assert.equal(zip, join(options.out, 'humanoit-companion-windows-x64.zip'))
+  assert.equal(zip, join(options.out, 'atelier-companion-windows-x64.zip'))
   const files = unzipSync(await readFile(zip))
-  const prefix = 'Humanoit Companion/'
+  const prefix = 'Anime Atelier Companion/'
   const contents = name => strFromU8(files[prefix + name])
   assert.ok(Object.keys(files).every(name => name.startsWith(prefix) && !name.includes('\\')))
   for (const [name, data] of Object.entries(options.entries)) {
     assert.deepEqual(Buffer.from(files[prefix + name]), Buffer.from(data))
   }
-  const launch = contents('Start Humanoit Companion.cmd')
+  const launch = contents('Start Anime Atelier Companion.cmd')
   const setup = contents('Set Up Cloth Baking.cmd')
   for (const cmd of [launch, setup]) {
     assert.match(cmd, /pushd "%~dp0"/i)
@@ -56,7 +56,7 @@ test('Windows ZIP keeps a single portable folder and an explicit, separate cloth
   assert.match(setup, /"bin\\node\.exe" "companion\\windows\\setup\.mjs"/)
   assert.match(contents('companion/windows/setup.mjs'), /installCloth/)
   assert.match(contents('README.txt'), /Ctrl\+C/)
-  assert.deepEqual((await readdir(options.out)).sort(), ['humanoit-companion-windows-x64.zip', 'stage'])
+  assert.deepEqual((await readdir(options.out)).sort(), ['atelier-companion-windows-x64.zip', 'stage'])
 })
 
 test('Windows packaging refuses mislabeled runtimes and incomplete staging', async t => {

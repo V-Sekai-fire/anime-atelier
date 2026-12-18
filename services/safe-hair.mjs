@@ -13,12 +13,12 @@ class SolveError extends Error {}
 async function run(python,home,raw,job,signal){
   // Scratch files include the portrait and masks. Keep them outside Vite's
   // document root, discard on every exit, and cache only the strand export.
-  const cwd=await mkdtemp(join(tmpdir(),'humanoit-safe-hair-'))
+  const cwd=await mkdtemp(join(tmpdir(),'atelier-safe-hair-'))
   try{
     await writePortrait(cwd,raw,signal)
     // Older workers ignore this variable and still return plain SHF1.
     const options=hairWorkerOptions(cwd,python)
-    options.env.HUMANOIT_HAIR_PIGMENT='1'
+    options.env.ANIME_ATELIER_HAIR_PIGMENT='1'
     const proc=execute(python,['-IBu',hairWorker,home],{
       ...options,signal,timeout:20*60*1000,
     })
@@ -61,7 +61,7 @@ export function safeHairService(external){
       if(job.hash===hash&&!job.error)return {task}
     }
     if(active)throw Error('A SAFE-Hair solve is already running. Wait for it to finish.')
-    if(!available())throw Error('Install the local SAFE-Hair runtime or set HUMANOIT_SAFE_HAIR_HOME.')
+    if(!available())throw Error('Install the local SAFE-Hair runtime or set ANIME_ATELIER_SAFE_HAIR_HOME.')
     if(jobs.size>=4)jobs.delete(jobs.keys().next().value)
     const task=randomUUID()
     const job={hash,status:{stage:'loading',message:'Reading the portrait'}}

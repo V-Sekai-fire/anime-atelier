@@ -8,7 +8,7 @@ import {zipSync} from 'fflate'
 import {companionDownloads} from '../../services/web-downloads.mjs'
 
 test('the static build works alone and emits only verified companion packages',async t=>{
-  const root=await realpath(await mkdtemp(join(tmpdir(),'humanoit-downloads-')))
+  const root=await realpath(await mkdtemp(join(tmpdir(),'atelier-downloads-')))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const emitted=new Map()
   const build=()=>companionDownloads(({fileName,source})=>emitted.set(fileName,source),root)
@@ -17,7 +17,7 @@ test('the static build works alone and emits only verified companion packages',a
   await build()
   assert.deepEqual(manifest(),{protocol:1,downloads:[]})
   const sample=Buffer.from('sample archive')
-  const item={platform:'macos',arch:'arm64',label:'Mac',file:'humanoit-companion-macos-arm64.zip',
+  const item={platform:'macos',arch:'arm64',label:'Mac',file:'atelier-companion-macos-arm64.zip',
     size:sample.length,sha256:createHash('sha256').update(sample).digest('hex')}
   const save=(...downloads)=>writeFile(join(root,'manifest.json'),JSON.stringify({protocol:1,downloads}))
   await save({...item,private:'ignored'})
@@ -41,12 +41,12 @@ test('the static build works alone and emits only verified companion packages',a
 })
 
 test('the restart checksum in a release must match the installed entry point',async t=>{
-  const root=await realpath(await mkdtemp(join(tmpdir(),'humanoit-downloads-')))
+  const root=await realpath(await mkdtemp(join(tmpdir(),'atelier-downloads-')))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const installer=Buffer.from('test installer')
-  const bytes=zipSync({'Humanoit Companion/install.mjs':installer})
+  const bytes=zipSync({'Anime Atelier Companion/install.mjs':installer})
   const sha256=createHash('sha256').update(bytes).digest('hex')
-  const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+  const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
   await writeFile(join(root,file),bytes)
   const build=async installerSha256=>{
     const item={platform:'cli',arch:'any',label:'Node.js',size:bytes.length,file,sha256,installerSha256}

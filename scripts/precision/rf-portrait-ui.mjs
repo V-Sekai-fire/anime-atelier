@@ -12,7 +12,7 @@ try{
    await page.waitForTimeout(300)
    await page.screenshot({path:dir+name+'.png',clip:{x:410,y:265,width:450,height:565}})
  }
- const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+ const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
  await page.goto(url+'editor.html?preset=asian&tab=Face&tool=Shape&focus=head&balance=guides&motion=off')
  await page.waitForSelector('.rf-mask')
  if(await page.locator('.pg-nav-mode').innerText()==='Persp')await page.locator('.pg-nav-mode').click()

@@ -41,7 +41,7 @@ export function browserProjects(dir,id){
     return mesh
   }
   async function save(file,bytes,expected,signal){
-    if(!valid(file)||!file.endsWith('.humanoit'))throw problem(400,'Save as a .humanoit project.')
+    if(!valid(file)||!file.endsWith('.atelier'))throw problem(400,'Save as a .atelier project.')
     if(bytes.byteLength>limit)throw problem(413,'Project exceeds the 256 MB limit.')
     await validate(bytes,digest)
     return write(file,bytes,expected,signal)

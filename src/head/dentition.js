@@ -296,7 +296,7 @@ function crown(t,opt){
     const micro=.006*sin(23*xx+q*1.3+seed)*smooth(.18,.72,zz)*end
     let pos=point(s,y,z+micro)
     if(opt.irregularity&&i<3){
-      // Share Humanoit's continuous, seeded height and depth waves with
+      // Share Anime Atelier's continuous, seeded height and depth waves with
       // the native export path. The procedural surface owns its own falloff.
       // Evaluate the seeded wave on the centreline. Using the deformed
       // labial surface feeds each depth offset back into its own phase.

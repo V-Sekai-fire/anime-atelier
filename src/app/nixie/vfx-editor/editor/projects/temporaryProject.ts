@@ -1,2 +1,2 @@
-// Humanoit uses persistent browser storage for panel positions.
+// Anime Atelier uses persistent browser storage for panel positions.
 export const editorStorage = () => window.localStorage

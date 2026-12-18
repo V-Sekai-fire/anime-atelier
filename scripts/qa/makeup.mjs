@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import {makeupTypes,maskList,skinLinear,shiftFoundation,makeupFor,makeupDefaults} from '../../src/portrait/makeup.js'
 
 const port=process.env.PORT||5848
-const out=process.env.HUMANOIT_QA_MAKEUP_OUT||join(homedir(),'Humanoit','PrivateAssets','Review','makeup-'+port)
+const out=process.env.ANIME_ATELIER_QA_MAKEUP_OUT||join(homedir(),'Anime Atelier','PrivateAssets','Review','makeup-'+port)
 const url='http://127.0.0.1:'+port+'/editor?qa=1&preset=asian&tab=Style&tool=Makeup&motion=off'
 await mkdir(out,{recursive:true,mode:0o700})
 const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -186,13 +186,13 @@ try{
  assert.deepEqual(await bake('cleared'),plain)
  const other=await open();await other.goto(url);await wait(other);await studio(other)
  assert.equal(await other.evaluate(encoded=>forma.importDocument(
-   new File([Uint8Array.fromBase64(encoded)],'makeup.humanoit')),project),true)
+   new File([Uint8Array.fromBase64(encoded)],'makeup.atelier')),project),true)
  await wait(other)
  results.reopened=await state(other)
  assert.deepEqual(results.reopened,custom)
  assert.deepEqual(await bake('reopened',other),maps)
  assert.deepEqual(results.errors,[])
- if(process.env.HUMANOIT_QA_LEGACY_MAKEUP==='1')assert.equal(new Set(results.requests).size,16)
+ if(process.env.ANIME_ATELIER_QA_LEGACY_MAKEUP==='1')assert.equal(new Set(results.requests).size,16)
  else assert.deepEqual(results.requests,[])
  console.log('PASS · clean restoration, in-memory face maps and project round trip')
 }catch(e){

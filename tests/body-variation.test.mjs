@@ -55,7 +55,7 @@ test('patches are opt-in and stay independent of the pores, face map and skin fi
 })
 
 test('old skin files remain neutral and current ones retain the pattern',()=>{
-  const format='humanoit-skin-1'
+  const format='atelier-skin-1'
   const skin=skinValues({skin:'#906647',skinPatchTone:42,skinPatchFlush:23,skinPatchSize:9,skinPatchSeed:56})
   assert.deepEqual(readSkinFile({format,skin}),skin)
   assert.throws(()=>readSkinFile({format,skin:{...skin,skinPatchFlush:null}}))

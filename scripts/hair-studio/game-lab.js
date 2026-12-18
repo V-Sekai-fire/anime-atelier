@@ -9,7 +9,7 @@ const el=id=>document.getElementById(id)
 const compact=['near','mid','crowd'],full=['portrait',...compact],MB=1024*1024
 let levels=compact
 const decoder=new TextDecoder('utf-8',{fatal:true})
-const valid=(ok,msg='Invalid Humanoit game ZIP')=>{if(!ok)throw Error(msg)}
+const valid=(ok,msg='Invalid Anime Atelier game ZIP')=>{if(!ok)throw Error(msg)}
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max
 function json(bytes){
   return JSON.parse(decoder.decode(bytes),(key,value)=>{
@@ -28,7 +28,7 @@ function checkGlb(bytes,level,clip){
   const end=20+u(12),bin=end+8
   valid(u(16)===0x4e4f534a&&end<MB&&bin<bytes.length&&u(end+4)===0x004e4942&&u(end)===bytes.length-bin)
   const g=json(bytes.subarray(20,end)),skinned=level.id!=='crowd',portrait=level.id==='portrait'
-  valid(g.asset.generator==='Humanoit Hair Studio'&&g.asset.version==='2.0'&&g.buffers.length===1&&
+  valid(g.asset.generator==='Anime Atelier Hair Studio'&&g.asset.version==='2.0'&&g.buffers.length===1&&
     g.buffers[0].byteLength===u(end)&&g.scenes.length===1&&g.meshes.length===1&&g.scene===0&&
     !g.extensionsRequired&&!g.cameras&&
     (((!skinned||portrait)&&g.extensionsUsed===undefined)||g.extensionsUsed?.join(',')==='KHR_materials_anisotropy')&&

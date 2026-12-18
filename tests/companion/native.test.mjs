@@ -30,14 +30,14 @@ test('Windows probes the same isolated venv and dispatches only the working devi
   const job=bakeCommand(first.garment.backend)
   assert.deepEqual(job.args.slice(-2),['--backend','cuda'])
   assert.equal(job.program,command.program)
-  const root='C:\\Users\\Test Person\\AppData\\Local\\Humanoit\\cloth-bake'
+  const root='C:\\Users\\Test Person\\AppData\\Local\\Anime Atelier\\cloth-bake'
   assert.equal(job.program,root+'\\venv\\Scripts\\python.exe')
   assert.deepEqual(job.options,command.options)
   assert.equal(job.options.env.PYTHONPATH,root+'\\source;'+root+'\\metal\\src')
   assert.equal(job.options.env.SYSTEMROOT,'C:/Windows')
   assert.equal(job.options.env.GEMINI_API_KEY,undefined)
   assert.equal(job.options.windowsHide,true)
-  assert.equal(voiceCommand.program,'C:\\Users\\Test Person\\Humanoit\\PrivateAssets\\Speech\\.venv\\Scripts\\python.exe')
+  assert.equal(voiceCommand.program,'C:\\Users\\Test Person\\Anime Atelier\\PrivateAssets\\Speech\\.venv\\Scripts\\python.exe')
   assert.equal(voiceCommand.options.env.PYTHONPATH,undefined)
   assert.equal(bakeCommand(null,true).args.at(-1),'--progress')
 })
@@ -103,7 +103,7 @@ test('speech self-test runs silent PCM through the same local decoder and checks
 })
 
 test('missing native installations are isolated and do not expose local paths',async t=>{
-  const home=await mkdtemp(join(tmpdir(),'Humanoit native test '))
+  const home=await mkdtemp(join(tmpdir(),'Anime Atelier native test '))
   t.after(()=>rm(home,{recursive:true,force:true}))
   const {nativeCapabilities,root,voiceInstalled}=nativeRuntime({home,env:{FORMA_NEDO_HOME:join(home,'custom root')}})
   assert.equal(root,join(home,'custom root'))

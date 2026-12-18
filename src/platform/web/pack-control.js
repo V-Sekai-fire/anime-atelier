@@ -36,7 +36,7 @@ export async function controlPack(){
     }
     function check(){
       if(target.state==='redundant')return finish(Error('The local file service changed. Reload to retry.'))
-      if(target.state==='installed')target.postMessage('humanoit-activate-pack')
+      if(target.state==='installed')target.postMessage('atelier-activate-pack')
       if(target.state==='activated'&&sw.controller===target)finish()
     }
     target.addEventListener('statechange',check)

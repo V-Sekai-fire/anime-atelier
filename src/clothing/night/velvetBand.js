@@ -13,7 +13,7 @@ export const regions={
 // grazing angle let the existing velvet fibre highlights show through.
 export function finish(material){
   const base=material.onBeforeCompile
-  material.customProgramCacheKey=()=>'humanoit-velvet-ribbon'
+  material.customProgramCacheKey=()=>'atelier-velvet-ribbon'
   material.onBeforeCompile=shader=>{
     base(shader)
     shader.fragmentShader=shader.fragmentShader.replace('#include <lights_physical_fragment>',`

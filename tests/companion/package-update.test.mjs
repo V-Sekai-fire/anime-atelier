@@ -35,7 +35,7 @@ if(process.env.COMPANION_BROWSER==='1')test('only rejected face and rig revision
       if(url!=='/companion/manifest.json')throw Error('Unexpected request')
       manifests++
       return Response.json({protocol:1,downloads:[{platform:'cli',arch:'any',size:1000,
-        file:'humanoit-companion-cli-aaaaaaaaaaaaaaaa.zip',sha256:'a'.repeat(64),installerSha256:'b'.repeat(64)}]})
+        file:'atelier-companion-cli-aaaaaaaaaaaaaaaa.zip',sha256:'a'.repeat(64),installerSha256:'b'.repeat(64)}]})
     }
     Object.defineProperty(navigator,'clipboard',{value:{writeText(value){window.copied=value}}})
     setup.installCompanion({
@@ -45,11 +45,11 @@ if(process.env.COMPANION_BROWSER==='1')test('only rejected face and rig revision
         if(url===characterBase)return Response.json({installed:Object.keys(managed),
           present:groups.filter(item=>item.id!==window.missing).flatMap(item=>item.outputs)})
         if(url===libraryStatusRoute){
-          const item=libraryItems.find(item=>item.revision===options.headers['X-Humanoit'])
+          const item=libraryItems.find(item=>item.revision===options.headers['X-Atelier'])
           return Response.json({installed:true,bytes:item.bytes})
         }
         const item=characterPackages[window.missing]
-        if(url!==item.route||options.method!=='POST'||options.headers['X-Humanoit']!==item.revision)
+        if(url!==item.route||options.method!=='POST'||options.headers['X-Atelier']!==item.revision)
           throw Error('Unexpected transfer')
         posts.push(item.id)
         if(window.failure)return Response.json({error:failure},{status:400})
@@ -80,7 +80,7 @@ if(process.env.COMPANION_BROWSER==='1')test('only rejected face and rig revision
     await button('Download').click()
     await dialog.getByText('Companion update required').waitFor()
     await button('Copy update command').click()
-    assert.match(await page.evaluate(()=>copied),/https:\/\/editor\.test\/companion\/humanoit-companion-cli-a{16}\.zip/)
+    assert.match(await page.evaluate(()=>copied),/https:\/\/editor\.test\/companion\/atelier-companion-cli-a{16}\.zip/)
     assert.equal(await button('Download').isVisible(),false)
     const before=await page.evaluate(()=>{window.failure=null;return posts.length})
     await button('Check again').click()

@@ -9,7 +9,7 @@ import {companionCommand} from '../../src/platform/web/install-command.js'
 
 const bytes=Buffer.from('test package')
 const sha256=createHash('sha256').update(bytes).digest('hex')
-const file='humanoit-companion-cli-'+sha256.slice(0,16)+'.zip'
+const file='atelier-companion-cli-'+sha256.slice(0,16)+'.zip'
 const item={platform:'cli',arch:'any',size:bytes.length,sha256,file}
 const manifest={protocol:1,downloads:[item]}
 const config={bucketName:'test-bucket',region:'auto',endpoint:'https://t3.storageapi.dev',
@@ -48,7 +48,7 @@ test('Railway signs only the current CLI release and never puts a signed URL int
     lastSignature=signed
   }
   assert.equal((await fetch(route,{method:'POST'})).status,405)
-  for(const path of ['/companion/humanoit-companion-cli-0000000000000000.zip','/companion/other.zip','/deploy/web.mjs']){
+  for(const path of ['/companion/atelier-companion-cli-0000000000000000.zip','/companion/other.zip','/deploy/web.mjs']){
     const res=await fetch(origin+path,{redirect:'manual'})
     assert.equal(res.status,404)
     assert(!res.headers.has('location'))
@@ -59,7 +59,7 @@ test('reject incomplete bucket config, foreign endpoints and non-release paths',
   assert.throws(()=>hostedDownload({},manifest))
   for(const patch of [{endpoint:'https://unrelated.test'},{endpoint:'http://t3.storageapi.dev'},{bucketName:'../../x'},{urlStyle:'none'}])
     assert.throws(()=>companionObject({...config,...patch},file))
-  for(const patch of [{file:'../other'},{file:'humanoit-companion-cli-0123456789abcdef.zip'},{sha256:'bad'}])
+  for(const patch of [{file:'../other'},{file:'atelier-companion-cli-0123456789abcdef.zip'},{sha256:'bad'}])
     assert.throws(()=>hostedDownload(env,{...manifest,downloads:[{...item,...patch}]}))
   const object=companionObject({...config,urlStyle:'path'},file)
   assert.equal(new URL(await object.location('GET')).pathname,'/test-bucket/companion/'+file)

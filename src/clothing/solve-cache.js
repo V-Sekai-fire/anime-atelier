@@ -16,7 +16,7 @@ export async function solveKey(url,version,packet){
 
 function database(){
   return new Promise((resolve,reject)=>{
-    const request=indexedDB.open('humanoit.cloth',1)
+    const request=indexedDB.open('atelier.cloth',1)
     request.onupgradeneeded=()=>{
       request.result.createObjectStore('index')
       request.result.createObjectStore('results')

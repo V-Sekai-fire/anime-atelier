@@ -127,7 +127,7 @@ try{
  const other=await open()
  await other.goto(url);await wait(other);await studio(other)
  assert.equal(await other.evaluate(bytes=>forma.importDocument(
-   new File([new Uint8Array(bytes)],'eyes.humanoit')),project),true)
+   new File([new Uint8Array(bytes)],'eyes.atelier')),project),true)
  await wait(other)
  assert.deepEqual(await state(other),custom)
  assert.deepEqual(await digest(other),customHashes)

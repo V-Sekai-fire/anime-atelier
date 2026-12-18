@@ -1,4 +1,4 @@
-"""Convert pinned DNA 2.5 inputs to Humanoit's private interchange tables.
+"""Convert pinned DNA 2.5 inputs to Anime Atelier's private interchange tables.
 
 Only accept the exact input family in recipe.json. Mesh indices and record
 layouts below are version-specific. No Unreal runtime or native reader needed.

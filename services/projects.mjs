@@ -121,7 +121,7 @@ async function save(dir,file,expected,bytes){
   }finally{await unlink(tmp).catch(()=>{})}
 }
 
-export function projectMiddleware(dir=join(homedir(),'Humanoit','Projects')){
+export function projectMiddleware(dir=join(homedir(),'Anime Atelier','Projects')){
   return async(req,res)=>{
     res.setHeader('Cache-Control','no-store')
     res.setHeader('X-Content-Type-Options','nosniff')
@@ -138,9 +138,9 @@ export function projectMiddleware(dir=join(homedir(),'Humanoit','Projects')){
       const file=url.searchParams.get('file')
       const preview=url.searchParams.get('thumbnail')==='1'&&req.method==='GET'
       const image=url.pathname==='/'&&preview&&req.headers['sec-fetch-site']==='same-origin'&&req.headers['sec-fetch-dest']==='image'
-      if(!local||(!image&&req.headers['x-humanoit']!=='projects')||
+      if(!local||(!image&&req.headers['x-atelier']!=='projects')||
         ((origin!==undefined||req.method!=='GET')&&origin!==(req.socket.encrypted?'https://':'http://')+host))
-        throw problem(403,'Use the local Humanoit editor.')
+        throw problem(403,'Use the local Anime Atelier editor.')
       if(url.pathname==='/hairstyles'){
         if(req.method!=='GET')throw problem(405,'The Hairstyles folder is read-only.')
         const result=await hairstyles(dir,file,preview,req.headers['x-project-version'])
@@ -170,8 +170,8 @@ export function projectMiddleware(dir=join(homedir(),'Humanoit','Projects')){
         res.setHeader('Content-Type','application/octet-stream')
         return res.end(bytes)
       }
-      if(req.method!=='POST'||!exporting&&!file.endsWith('.humanoit')||req.headers['content-type']!=='application/octet-stream')
-        throw problem(400,'Save as a .humanoit project.')
+      if(req.method!=='POST'||!exporting&&!file.endsWith('.atelier')||req.headers['content-type']!=='application/octet-stream')
+        throw problem(400,'Save as a .atelier project.')
       const chunks=[]
       let size=0
       for await(const chunk of req){
@@ -185,9 +185,9 @@ export function projectMiddleware(dir=join(homedir(),'Humanoit','Projects')){
       if(e.status)return json({error:e.message},e.status)
       if(['ENOENT','ELOOP'].includes(e.code))return json({error:'Project not found.'},404)
       if(e.code==='ENOSPC')return json({error:'Not enough disk space to save this project.'},507)
-      json({error:'Could not access the Humanoit Projects folder.'},500)
+      json({error:'Could not access the Anime Atelier Projects folder.'},500)
     }
   }
 }
-function setup(server){server.middlewares.use('/api/humanoit/projects',projectMiddleware())}
-export const projects={name:'humanoit-projects',configureServer:setup,configurePreviewServer:setup}
+function setup(server){server.middlewares.use('/api/atelier/projects',projectMiddleware())}
+export const projects={name:'atelier-projects',configureServer:setup,configurePreviewServer:setup}

@@ -34,7 +34,7 @@ test('the bridge accepts one exact trusted origin and only a valid one-time proo
   // Reflecting the bridge proof cannot authenticate an editor.
   socket.send(message.toString())
   await rejected
-  assert.throws(()=>bridge.call('humanoit_inspect',{}),/pair/)
+  assert.throws(()=>bridge.call('atelier_inspect',{}),/pair/)
 })
 
 test('commands expose a bounded snapshot, reject hidden capabilities and respect access and modal state',t=>{
@@ -44,12 +44,12 @@ test('commands expose a bounded snapshot, reject hidden capabilities and respect
   t.after(()=>{if(original)globalThis.document=original;else delete globalThis.document})
   const ctx={s:{engine:'epic',name:'private',look:{hair:'studio',hairColor:'#ff0011'},attachments:{file:'secret'}},
     tab:'Body',edit:fn=>fn(ctx.s),switchTab:name=>{ctx.tab=name}}
-  const inspect=()=>runEditorCommand(ctx,'inspect','humanoit_inspect',{})
-  const change=args=>runEditorCommand(ctx,'control','humanoit_set_hair_color',args)
+  const inspect=()=>runEditorCommand(ctx,'inspect','atelier_inspect',{})
+  const change=args=>runEditorCommand(ctx,'control','atelier_set_hair_color',args)
   assert.deepEqual(inspect(),{access:'inspect',panel:'Body',busy:false,engine:'epic',hairColor:'#ff0011',garments:[]})
-  assert.throws(()=>runEditorCommand(ctx,'inspect','humanoit_open_panel',{panel:'Hair'}),/Inspect only/)
+  assert.throws(()=>runEditorCommand(ctx,'inspect','atelier_open_panel',{panel:'Hair'}),/Inspect only/)
   assert.throws(()=>runEditorCommand(ctx,'control','constructor',{}),/Unknown/)
-  assert.throws(()=>runEditorCommand(ctx,'control','humanoit_open_panel',{panel:'Settings'}),/Invalid/)
+  assert.throws(()=>runEditorCommand(ctx,'control','atelier_open_panel',{panel:'Settings'}),/Invalid/)
   assert.throws(()=>change({color:'#123456',extra:true}),/Invalid/)
   assert.throws(()=>change({color:'red'}),/Invalid/)
   modal=true
@@ -73,7 +73,7 @@ test('control, viewport capture and project permissions are independent of read-
   globalThis.document={querySelector:()=>modal}
   t.after(()=>{if(original)globalThis.document=original;else delete globalThis.document})
   const ctx={s:{engine:'epic',look:{}},tab:'Body'}
-  const call=(name,options={},args={},access='control')=>runEditorCommand(ctx,access,'humanoit_'+name,args,options)
+  const call=(name,options={},args={},access='control')=>runEditorCommand(ctx,access,'atelier_'+name,args,options)
   for(const name of ['list_controls','measurements','capture','list_projects'])
     assert.throws(()=>call(name,{files:true,capture:true},{},'inspect'),/Inspect only/)
   assert.throws(()=>call('capture',{files:true}),/allow viewport captures/)
@@ -107,15 +107,15 @@ test('the bridge relays long job progress, verifies large replies and rejects cr
   socket.send(JSON.stringify({signature:await sign(code,nonce,'editor')}))
   await pairing
   const updates=[]
-  const capture=bridge.call('humanoit_capture',{focus:'eyes'},null,label=>updates.push(label))
-  assert.throws(()=>bridge.call('humanoit_inspect',{}),/previous/)
+  const capture=bridge.call('atelier_capture',{focus:'eyes'},null,label=>updates.push(label))
+  assert.throws(()=>bridge.call('atelier_inspect',{}),/previous/)
   const {id,args}=JSON.parse((await once(socket,'message'))[0])
   socket.send(JSON.stringify({id,progress:'Rendering'}))
   const result={...args,image:{mimeType:'image/png',data:'A'.repeat(24000)}}
   socket.send(JSON.stringify({id,result}))
   assert.deepEqual(await capture,result)
   assert.deepEqual(updates,['Rendering'])
-  const wrong=assert.rejects(bridge.call('humanoit_measurements',{}),/Invalid/)
+  const wrong=assert.rejects(bridge.call('atelier_measurements',{}),/Invalid/)
   const next=JSON.parse((await once(socket,'message'))[0])
   socket.send(JSON.stringify({id:next.id,result}))
   await wrong

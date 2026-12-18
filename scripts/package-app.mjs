@@ -149,20 +149,20 @@ export async function packageApp({platform='linux',arch='x64',out=join(root,'out
   let bundle=extracted
   let resources
   if(platform==='darwin'){
-    bundle=join(work,'Humanoit.app')
+    bundle=join(work,'Anime Atelier.app')
     renameSync(join(extracted,' Electron.app'.trim()),bundle)
-    renameSync(join(bundle,'Contents','MacOS',' Electron'.trim()),join(bundle,'Contents','MacOS','Humanoit'))
+    renameSync(join(bundle,'Contents','MacOS',' Electron'.trim()),join(bundle,'Contents','MacOS','Anime Atelier'))
     resources=join(bundle,'Contents','Resources')
     const plist=join(bundle,'Contents','Info.plist')
     const text=readFileSync(plist,'utf8')
       .replace(/<key>CFBundleExecutable<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleExecutable</key>\n\t<string>humanoit</string>')
+               '<key>CFBundleExecutable</key>\n\t<string>atelier</string>')
       .replace(/<key>CFBundleName<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleName</key>\n\t<string>Humanoit</string>')
+               '<key>CFBundleName</key>\n\t<string>Anime Atelier</string>')
       .replace(/<key>CFBundleDisplayName<\/key>[\s\S]*?<string>[^<]*<\/string>/,
-               '<key>CFBundleDisplayName</key>\n\t<string>Humanoit</string>')
+               '<key>CFBundleDisplayName</key>\n\t<string>Anime Atelier</string>')
     writeFileSync(plist,text)
-    if(!text.includes('<string>Humanoit</string>'))throw Error('The macOS plist did not take the new name')
+    if(!text.includes('<string>Anime Atelier</string>'))throw Error('The macOS plist did not take the new name')
   }else{
     resources=join(extracted,'resources')
   }
@@ -191,18 +191,18 @@ export async function packageApp({platform='linux',arch='x64',out=join(root,'out
   // Electron reads resources/app/package.json for the entry point; the
   // repository's own manifest names the editor package, not the app.
   writeFileSync(join(resources,'app','package.json'),JSON.stringify({
-    name:'humanoit',version:'0.1.0',private:true,type:'module',
-    main:'electron/humanoit.mjs'
+    name:'atelier',version:'0.1.0',private:true,type:'module',
+    main:'electron/atelier.mjs'
   },null,2)+'\n')
 
-  const artifact=join(out,'humanoit-'+version+'-'+platform+'-'+target.arch[arch]+
+  const artifact=join(out,'atelier-'+version+'-'+platform+'-'+target.arch[arch]+
     (platform==='linux'?'.appimage':'.zip'))
   // Linux keeps its flat runtime inside the AppImage; Windows keeps it under
   // app/; macOS keeps its .app.
   if(platform!=='darwin')renameSync(join(work,'extracted'),join(work,'app'))
 
   if(platform==='darwin'){
-    execFileSync('zip',['-q','-r',artifact,'Humanoit.app'.replace(/^ /,'')],{cwd:work})
+    execFileSync('zip',['-q','-r',artifact,'Anime Atelier.app'.replace(/^ /,'')],{cwd:work})
   }else if(platform==='win32'){
     // The Windows runtime unpacks flat: the executables and DLLs are the root
     // of the archive, with resources/app inside them.

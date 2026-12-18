@@ -3,10 +3,10 @@ import {companionEnabled,ensureCompanion,localFetch} from '../platform/companion
 import {attr,button,div,h,info,span,toggle} from './ui.js'
 
 async function request(changes){
-  const response=await localFetch('keys','/api/humanoit/keys',{
+  const response=await localFetch('keys','/api/atelier/keys',{
     signal:AbortSignal.timeout(15000),
     method:changes?'POST':'GET',redirect:'error',cache:'no-store',mode:'same-origin',
-    headers:{'X-Humanoit':'settings','Content-Type':'application/json'},
+    headers:{'X-Atelier':'settings','Content-Type':'application/json'},
     body:changes?JSON.stringify(changes):undefined
   },{interactive:false})
   if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error()
@@ -21,7 +21,7 @@ export function integrationPages(changed){
   let loading=false,saved
   const lifetime=new AbortController()
   function provider(id,title,keyName,options,help){
-    const input=attr(h('input'),{type:'password',id:'humanoit-'+id,autocomplete:'off',spellcheck:false,maxlength:1024})
+    const input=attr(h('input'),{type:'password',id:'atelier-'+id,autocomplete:'off',spellcheck:false,maxlength:1024})
     const label=attr(h('label','',keyName+' API key'),{for:input.id})
     const status=span('key-status')
     const message=attr(info(''),{role:'status'})
@@ -84,19 +84,19 @@ export function integrationPages(changed){
     if(saved||loading)return
     const show=(...args)=>pages.forEach(p=>p.show(...args))
     if(!web&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
-      show('Open the local Humanoit editor to manage integrations.')
+      show('Open the local Anime Atelier editor to manage integrations.')
       return
     }
     loading=true
     try{
       if(!companionEnabled('keys')&&(!interactive||!await ensureCompanion('keys',{signal:lifetime.signal}))){
-        show(companionEnabled('connection')?'Load API key settings from Humanoit Companion.':'Connect Humanoit Companion to manage API keys on this computer.',true)
+        show(companionEnabled('connection')?'Load API key settings from Anime Atelier Companion.':'Connect Anime Atelier Companion to manage API keys on this computer.',true)
         return
       }
       show('Checking integration settings…')
       saved=await request()
       show('')
-    }catch{show(web?'Cannot read settings. Check Humanoit Companion and try again.':'Cannot read settings. Check that the local Humanoit server is running.',true)}
+    }catch{show(web?'Cannot read settings. Check Anime Atelier Companion and try again.':'Cannot read settings. Check that the local Anime Atelier server is running.',true)}
     finally{loading=false}
   }
   function clear(){
@@ -108,9 +108,9 @@ export function integrationPages(changed){
     try{
       if(!await ensureCompanion('keys',{signal:lifetime.signal}))throw Error()
       await request(changes)
-    }catch{throw Error(web?'Could not save integrations. Check Humanoit Companion and try again.':'Could not save integrations. Check the local server and try again.')}
+    }catch{throw Error(web?'Could not save integrations. Check Anime Atelier Companion and try again.':'Could not save integrations. Check the local server and try again.')}
     clear()
-    window.dispatchEvent(new Event('humanoit-keys-changed'))
+    window.dispatchEvent(new Event('atelier-keys-changed'))
   }
   return {pages,save,clear}
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {mkdirSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 
-const base=process.env.HUMANOIT_URL||'http://127.0.0.1:5848'
+const base=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848'
 const dir='output/eyes-tab'
 mkdirSync(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome'})

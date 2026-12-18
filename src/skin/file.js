@@ -22,7 +22,7 @@ export function skinValues(look){
 }
 
 export function readSkinFile({format,skin}){
-  if(!['humanoit-skin-1','forma-skin-1'].includes(format)||!skin||!validTone(skin.skin)||!skinControls.every(({id})=>
+  if(!['atelier-skin-1','forma-skin-1'].includes(format)||!skin||!validTone(skin.skin)||!skinControls.every(({id})=>
     Number.isFinite(skin[id])||!(id in skin)&&/^(skinTile|skinPatch|skinBodyDefinition|skinBodyTexture|skinMap|skinClusters|skinCheekOil|skinOilBreak|skinGrain|skinPoreZone)/.test(id)))
     throw Error('Invalid skin file')
   if(skin.faceMap!=null)unpackFaceMap(skin.faceMap)

@@ -13,7 +13,7 @@ test('Eye material records cover the two defaults, all eye pairs and the local f
     const pair=checkedPair(original)
     assert.ok(eyeMatches(pair,original))
     const file=eyePresetFile(pair,'A')
-    assert.equal(file.format,'humanoit.eyes/1')
+    assert.equal(file.format,'atelier.eyes/1')
     assert.deepEqual(readEyePreset(JSON.stringify(file)).eyes,pair)
     assert.deepEqual(readEyePreset({...file,format:'ultrahuman.eyes/1'}),file)
     for(const eye of Object.values(pair)){
@@ -66,7 +66,7 @@ test('Reading an asymmetric saved material leaves every control intact',()=>{
   eyes.EyeRight.Iris.IrisPattern='Iris009'
   eyes.EyeLeft.Sclera.bUseCustomTint=true
   eyes.EyeLeft.Sclera.Tint=[.1,.2,.3,1]
-  const text=JSON.stringify({format:'humanoit.eyes/1',name:'Asymmetric',eyes})
+  const text=JSON.stringify({format:'atelier.eyes/1',name:'Asymmetric',eyes})
   assert.equal(JSON.stringify(readEyePreset(text)),text)
 })
 test('The control intervals accept the endpoints and reject invalid or missing data',()=>{

@@ -9,7 +9,7 @@ try{
   page.on('pageerror',e=>{errors.push(e.message);console.error(e)})
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,400))})
   const button=name=>page.getByRole('button',{name,exact:true})
-  const url=new URL('?qa=1&preset=asian&pose=asianFitted&tab=Style&tool=Clothing&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+  const url=new URL('?qa=1&preset=asian&pose=asianFitted&tab=Style&tool=Clothing&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
   await page.goto(url.href,{waitUntil:'domcontentloaded'})
   const ready=()=>page.waitForFunction(()=>window.forma&&!forma.loading)
   await ready()

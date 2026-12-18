@@ -83,12 +83,12 @@ export function cameraSummary(views){
   return {joints,surfaces,faces,curves,unique:points.size,all:joints+surfaces+faces+curves}
 }
 export function saveViews(s){
-  return {format:'humanoit.views/1',variant:s.target.variant,matrix:s.target.matrix.toArray(),viewports:s.viewports}
+  return {format:'atelier.views/1',variant:s.target.variant,matrix:s.target.matrix.toArray(),viewports:s.viewports}
 }
 export function loadViews(input,target){
   const payload=typeof input==='string'?JSON.parse(input):input
   const valid=a=>Array.isArray(a)&&a.length===16&&a.every(x=>Number.isFinite(x)&&Math.abs(x)<1e8)&&Math.abs(matrix(a).determinant())>1e-20
-  check(['humanoit.views/1','ultrahuman.views/1'].includes(payload?.format)&&valid(payload.matrix),'Select a saved camera views file.')
+  check(['atelier.views/1','ultrahuman.views/1'].includes(payload?.format)&&valid(payload.matrix),'Select a saved camera views file.')
   check(payload.variant===target.variant,'These views use a different mesh layout.')
   check(Array.isArray(payload.viewports)&&payload.viewports.length>0&&payload.viewports.length<=32,'Use 1 to 32 views.')
   const views=payload.viewports.map(v=>{

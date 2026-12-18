@@ -1,9 +1,9 @@
 ---
-name: humanoit-clothing
-description: Create, coordinate or review editable Humanoit clothing, footwear and accessories. Judge photographic fidelity against references in the 3D editor and deliver through Clothing → Library and the appropriate package path.
+name: atelier-clothing
+description: Create, coordinate or review editable Anime Atelier clothing, footwear and accessories. Judge photographic fidelity against references in the 3D editor and deliver through Clothing → Library and the appropriate package path.
 ---
 
-# Make clothing for Humanoit
+# Make clothing for Anime Atelier
 
 ## Visual acceptance comes first
 
@@ -11,7 +11,7 @@ description: Create, coordinate or review editable Humanoit clothing, footwear a
 
 **Give every maker this brief, with the original images and the specific piece filled in.**
 
-> Make **[piece]** for **[wearer and look]** from **[reference or brief]**. Open every relevant original yourself. Identify what makes this particular piece unmistakable. Match **[defining features]** exactly. After each significant change, put the actual Humanoit render beside the original at the same angle and scale. Ask “Why isn't it exact?” Fix the largest difference, render again and check the other views. Keep going down to the smallest visible difference. Return the matched views and the least convincing close-up. A working implementation is only a candidate.
+> Make **[piece]** for **[wearer and look]** from **[reference or brief]**. Open every relevant original yourself. Identify what makes this particular piece unmistakable. Match **[defining features]** exactly. After each significant change, put the actual Anime Atelier render beside the original at the same angle and scale. Ask “Why isn't it exact?” Fix the largest difference, render again and check the other views. Keep going down to the smallest visible difference. Return the matched views and the least convincing close-up. A working implementation is only a candidate.
 
 Use Sand crop top and Sand track shorts as a benchmark for care. Choose construction and physics separately for each piece. Even a basic or a stylized design needs convincing real materials. For a text-only brief, define the intended fit, fabric and distinctive construction first. Label assumptions about unseen details.
 

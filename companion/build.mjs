@@ -44,7 +44,7 @@ const sources=[
   ...['lime','magenta'].flatMap(key=>['front','back','wearerLeft','wearerRight'].map(view=>'public/hair-bust/'+key+'-'+view+'.png')),
   'mcp/SKILL.md','AUTHORS','LICENSE','LICENSES.md','public/body/NOTICE.txt','public/body/LICENSE.txt',
   'public/hair-solver/NOTICE.txt','public/hair-solver/LICENSE',
-  ...['index.html','Humanoit.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
+  ...['index.html','Anime-Atelier.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
     'MediaPipe.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
 ]
 
@@ -74,7 +74,7 @@ async function bundleMcp(stage){
     else if(!bundledSources.has(path))throw Error('Unexpected Companion bundle input '+path)
   }
   const lock=JSON.parse(await read('package-lock.json'))
-  const notices=['Humanoit MCP and package converter dependencies']
+  const notices=['Anime Atelier MCP and package converter dependencies']
   for(const dir of [...packages].sort()){
     const {name,version}=JSON.parse(await read(dir+'/package.json'))
     if(lock.packages[dir]?.version!==version)throw Error('Unexpected version for '+name)
@@ -98,7 +98,7 @@ async function bundleMcp(stage){
 
 export async function stageShared(stage,origin){
   if(origin&&!origin.startsWith('https://'))
-    throw Error('HUMANOIT_EDITOR_ORIGIN must be one exact HTTPS origin without a trailing slash.')
+    throw Error('ANIME_ATELIER_EDITOR_ORIGIN must be one exact HTTPS origin without a trailing slash.')
   if(origin)editorOrigin(origin)
   await mkdir(stage)
   for(const name of sources){
@@ -130,7 +130,7 @@ async function packageCompanions(selected){
   const work=await mkdtemp(join(output,'.build-'))
   try{
     const shared=join(work,'shared')
-    await stageShared(shared,process.env.HUMANOIT_EDITOR_ORIGIN)
+    await stageShared(shared,process.env.ANIME_ATELIER_EDITOR_ORIGIN)
     const downloads=[]
     for(const target of selected){
       const {platform,arch,label}=target

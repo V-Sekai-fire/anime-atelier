@@ -10,7 +10,7 @@ try{
   const issues=[]
   page.on('pageerror',e=>issues.push(e.message))
   page.on('console',m=>{if(m.type()==='error')issues.push(m.text())})
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848')+'/editor.html?preset=asian&tab=Eyes&tool=Iris&focus=eyes&qa')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848')+'/editor.html?preset=asian&tab=Eyes&tool=Iris&focus=eyes&qa')
   await page.waitForFunction(()=>!!window.forma)
   const labels=['Limbal ring','Veins','Vessel reach','Iris depth','Wetness']
 

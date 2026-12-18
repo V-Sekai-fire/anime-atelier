@@ -1,4 +1,4 @@
-"""Build Humanoit's FACE v1 from a fixed set of locally verified data files.
+"""Build Anime Atelier's FACE v1 from a fixed set of locally verified data files.
 
 The two DNA layer directories and geometry are network byte order. PCA and
 generation records use little endian. Only the LOD 0 regions used by the

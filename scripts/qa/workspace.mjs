@@ -1,4 +1,4 @@
-// Run against npm run dev, or pass HUMANOIT_URL for a built preview.
+// Run against npm run dev, or pass ANIME_ATELIER_URL for a built preview.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
@@ -12,7 +12,7 @@ const errors=[]
 page.on('pageerror',err=>{errors.push(err.message);console.error(err)})
 const loc=s=>page.locator(s)
 const shot=name=>page.screenshot({path:out+name+'.png'})
-const ready=()=>page.waitForFunction(()=>window.humanoit&&!humanoit.loading&&document.documentElement.dataset.ready==='true',null,{timeout:30000})
+const ready=()=>page.waitForFunction(()=>window.atelier&&!atelier.loading&&document.documentElement.dataset.ready==='true',null,{timeout:30000})
 async function drag(selector,dx,dy=0){
   const {x,y,width,height}=await loc(selector).first().boundingBox()
   await page.mouse.move(x+width/2,y+height/2)
@@ -21,10 +21,10 @@ async function drag(selector,dx,dy=0){
   await page.mouse.up()
 }
 async function checkPan(){
-  const before=await page.evaluate(()=>humanoit.view.save())
+  const before=await page.evaluate(()=>atelier.view.save())
   await drag('.canvas-host canvas',48,-32)
   const {dx,dy,drift}=await page.evaluate(({position,target})=>{
-    const {camera,orbit,renderer}=humanoit.stage
+    const {camera,orbit,renderer}=atelier.stage
     const oldTarget=orbit.target.clone().fromArray(target)
     const oldOffset=camera.position.clone().fromArray(position).sub(oldTarget)
     const drift=camera.position.clone().sub(orbit.target).distanceTo(oldOffset)
@@ -66,12 +66,12 @@ async function checkLibrary(){
   await click('.mode[aria-label=Body]')
 }
 const state=()=>page.evaluate(()=>({
-  zoom:humanoit.stage.orbit.getDistance(),name:humanoit.view.name(),
-  ortho:!!humanoit.stage.camera.isOrthographicCamera,pivot:humanoit.stage.orbit.target.toArray(),
-  undo:humanoit.undo.length,pending:!!humanoit.pending,height:humanoit.s.targets[0],skin:humanoit.s.look.skin
+  zoom:atelier.stage.orbit.getDistance(),name:atelier.view.name(),
+  ortho:!!atelier.stage.camera.isOrthographicCamera,pivot:atelier.stage.orbit.target.toArray(),
+  undo:atelier.undo.length,pending:!!atelier.pending,height:atelier.s.targets[0],skin:atelier.s.look.skin
 }))
 try{
-  await page.goto((process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
+  await page.goto((process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')+'?qa=1&preset=asian')
   await ready()
   await page.evaluate(()=>document.fonts.ready)
   await shot('desktop')
@@ -103,16 +103,16 @@ try{
   const z=(await state()).zoom
   await page.mouse.move(600,400)
   await page.mouse.wheel(0,-200)
-  await page.waitForFunction(z=>humanoit.stage.orbit.getDistance()<z,z)
+  await page.waitForFunction(z=>atelier.stage.orbit.getDistance()<z,z)
   assert.equal(await loc('.inspector .property-title').textContent(),'Height')
   await click('.settings')
   assert.equal(await loc('dialog[open]').count(),0)
   const ruler=loc('.inspector').getByText('Height ruler',{exact:true})
   await ruler.click()
-  assert.equal(await page.evaluate(()=>humanoit.ruler),true)
+  assert.equal(await page.evaluate(()=>atelier.ruler),true)
   await loc('.inspector').getByRole('button',{name:'Save viewport settings'}).click()
   assert.equal(await loc('dialog[open]').count(),0)
-  assert.equal(await page.evaluate(()=>humanoit.ruler),false)
+  assert.equal(await page.evaluate(()=>atelier.ruler),false)
   await click('[aria-label=Face].mode')
   assert(await loc('.gallery [aria-label="Face tools"]').isVisible())
   assert(await ruler.isVisible())
@@ -137,7 +137,7 @@ try{
   // Keep this browser-only test independent of files in the user's workspace.
   await click('.mode[aria-label=Presets]')
   await page.getByRole('button',{name:'Save as preset',exact:true}).click()
-  await page.waitForFunction(()=>!humanoit.loading&&!!humanoit.saveId)
+  await page.waitForFunction(()=>!atelier.loading&&!!atelier.saveId)
   await page.reload()
   await ready()
   assert(await loc('.gallery .tool-panel').isVisible(),'Editor remembers the expanded state')
@@ -185,7 +185,7 @@ try{
   await click('.file-menu')
   // A new browser session requires explicit human acceptance for exports.
   // Exercise the cancel path without granting assent in automation.
-  if(process.env.HUMANOIT_WORKSPACE_ONLY==='1'){
+  if(process.env.ANIME_ATELIER_WORKSPACE_ONLY==='1'){
     await page.getByRole('menuitem',{name:'Download project'}).click()
     await loc('dialog.license-dialog').getByRole('button',{name:'Cancel'}).click()
     await ready()
@@ -194,7 +194,7 @@ try{
     const download=page.waitForEvent('download')
     await page.getByRole('menuitem',{name:'Download project'}).click()
     const project=await download
-    assert(project.suggestedFilename().endsWith('.humanoit'))
+    assert(project.suggestedFilename().endsWith('.atelier'))
     await ready()
     const chooser=page.waitForEvent('filechooser')
     await click('.library-bottom .link')

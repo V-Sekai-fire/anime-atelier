@@ -229,7 +229,7 @@ async function workspaceStyles(area,card,signal){
     previews.clear()
   }
   signal.addEventListener('abort',clear,{once:true})
-  window.addEventListener('humanoit-projects-changed',list,{signal})
+  window.addEventListener('atelier-projects-changed',list,{signal})
   let generation=0
   async function connectFolder(){
     if(signal.aborted||projectStore.connected)return
@@ -275,7 +275,7 @@ async function workspaceStyles(area,card,signal){
           area.hidden=false
           label.textContent=folder?'Allow access':'Choose Projects folder'
           description.textContent=folder?'Reconnect “'+folder+'” to see its hairstyles.':
-            'Choose your Humanoit projects folder to see its hairstyles.'
+            'Choose your Anime Atelier projects folder to see its hairstyles.'
           return
         }
       }

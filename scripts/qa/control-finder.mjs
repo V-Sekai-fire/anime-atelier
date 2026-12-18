@@ -1,11 +1,11 @@
-// Run against the dev server, or set HUMANOIT_URL for a built preview.
+// Run against the dev server, or set ANIME_ATELIER_URL for a built preview.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
 
 const browser=await chromium.launch({channel:'chrome'})
 const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',hasTouch:true})
-const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const out='output/playwright/'
 await mkdir(out,{recursive:true})
 const errors=[]

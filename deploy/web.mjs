@@ -81,7 +81,7 @@ export function webServer(download,coffeeOptions,usageOptions){
 // started as root, prepare just this directory and drop privileges before
 // opening the database or accepting HTTP requests.
 function hostedUsage(){
-  const password=process.env.HUMANOIT_USAGE_PASSWORD
+  const password=process.env.ANIME_ATELIER_USAGE_PASSWORD
   const root=process.getuid?.()===0
   try{
     if(!password)return
@@ -104,11 +104,11 @@ function hostedUsage(){
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const usage=hostedUsage()
-  const host=process.env.HUMANOIT_WEB_HOST||'127.0.0.1'
+  const host=process.env.ANIME_ATELIER_WEB_HOST||'127.0.0.1'
   const port=Number(process.env.PORT||5850)
-  const download=process.env.HUMANOIT_RAILWAY_DOWNLOADS==='1'
+  const download=process.env.ANIME_ATELIER_RAILWAY_DOWNLOADS==='1'
     ?(await import('./bucket.mjs')).hostedDownload(process.env,JSON.parse(await readFile(root+'companion/manifest.json','utf8')))
     :undefined
   const server=webServer(download,undefined,usage)
-  server.listen(port,host,()=>console.log('Humanoit static editor at http://'+host+':'+port+'/'))
+  server.listen(port,host,()=>console.log('Anime Atelier static editor at http://'+host+':'+port+'/'))
 }

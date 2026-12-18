@@ -16,7 +16,7 @@ src = (
     Path(
         os.environ.get(
             "MHR_ASSETS_DEST",
-            Path.home() / "Humanoit/PrivateAssets/Models/Momentum",
+            Path.home() / "Anime Atelier/PrivateAssets/Models/Momentum",
         )
     )
     / "assets"

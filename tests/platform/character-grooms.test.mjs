@@ -13,7 +13,7 @@ test('retired hairstyle packages are unavailable and existing private files stay
   assert.ok(!characterPackages.grooms)
   assert.ok(!pins.groups.grooms)
   assert.ok(!characterRoutes.has(characterRoute('grooms')))
-  const root=await mkdtemp(join(tmpdir(),'humanoit-retired-'))
+  const root=await mkdtemp(join(tmpdir(),'atelier-retired-'))
   t.after(()=>rm(root,{recursive:true,force:true}))
   const pack=join(root,'pack')
   const folder=join(root,managedFolder,'grooms')

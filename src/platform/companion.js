@@ -38,7 +38,7 @@ export async function localFetch(key,url,options={}, {interactive=true}={}){
 
 // The preview worker can only ask its own window for cloth jobs. Transfer
 // the progress stream back to the worker without buffering a whole bake.
-const tag='humanoit-companion'
+const tag='atelier-companion'
 if(worker)self.addEventListener('message',event=>{
   if(event.data?.type!==tag)return
   event.stopImmediatePropagation()
@@ -75,7 +75,7 @@ export function attachCompanionWorker(target,{interactive=()=>true,signal}={}){
   }]))
   const update=()=>target.postMessage({type:tag,state:snapshot()})
   update()
-  window.addEventListener('humanoit-companion-changed',update,{signal})
+  window.addEventListener('atelier-companion-changed',update,{signal})
   target.addEventListener('message',async event=>{
     if(event.data?.type!==tag)return
     event.stopImmediatePropagation()

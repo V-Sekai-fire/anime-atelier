@@ -57,7 +57,7 @@ async function verifyExisting(release,installerHash){
 
 async function install(root){
   const temp=dirname(source)
-  if(basename(source)!=='Humanoit Companion'||!/^humanoit\.[a-zA-Z0-9]{8,32}$/.test(basename(temp))||
+  if(basename(source)!=='Anime Atelier Companion'||!/^atelier\.[a-zA-Z0-9]{8,32}$/.test(basename(temp))||
     dirname(temp)!==await realpath(tmpdir()))throw Error('Use the install command from the editor.')
   const archive=join(temp,'companion.zip')
   const version=digest(await readFile(archive)).slice(0,16)
@@ -82,13 +82,13 @@ async function install(root){
 async function start(){
   const [major,minor]=process.versions.node.split('.').map(Number)
   if(major<22||major===22&&minor<12)throw Error('Install Node.js 22.12 or later and try again.')
-  const root=join(homedir(),'Humanoit','Companion')
+  const root=join(homedir(),'Anime Atelier','Companion')
   const restart=/^[a-f0-9]{16}$/.test(basename(source))&&dirname(source)===await realpath(root)
   const installerHash=digest(await readFile(entry))
   const release=restart?source:await install(root)
   await verifyExisting(release,installerHash)
   process.chdir(release)
-  console.log((restart?'Starting Humanoit Companion from ':'Humanoit Companion installed in ')+release)
+  console.log((restart?'Starting Anime Atelier Companion from ':'Anime Atelier Companion installed in ')+release)
   // The release can already be present if setup was interrupted. Only a
   // completed tools pass earns the marker, independent of the editor files.
   const marker=join(release,'.setup-complete')

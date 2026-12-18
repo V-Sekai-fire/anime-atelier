@@ -38,7 +38,7 @@ final class Companion: NSObject, NSApplicationDelegate {
     private let status = NSMenuItem()
     private let toggle = NSMenuItem(title: "Start", action: #selector(toggleServer), keyEquivalent: "")
     private let install = NSMenuItem(title: "Set Up Cloth Baking…", action: #selector(setUpCloth), keyEquivalent: "")
-    private let logURL = FileManager.default.homeDirectoryForCurrentUser.appending(path: "Library/Logs/Humanoit/Companion.log")
+    private let logURL = FileManager.default.homeDirectoryForCurrentUser.appending(path: "Library/Logs/atelier/Companion.log")
     private var children: [Command: Process] = [:]
     private var stopping = false
     private var quitting = false
@@ -57,13 +57,13 @@ final class Companion: NSObject, NSApplicationDelegate {
         }
         menu.addItem(withTitle: "Show Log", action: #selector(showLog), keyEquivalent: "l").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Humanoit Companion", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Anime Atelier Companion", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         start(.server)
     }
 
     private func update(_ text: String, symbol: String, busy: Bool = false) {
-        status.title = "Humanoit · \(text)"
+        status.title = "Anime Atelier · \(text)"
         item.button?.toolTip = status.title
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: status.title)
         toggle.title = children[.server] == nil ? "Start Companion" : "Stop Companion"
@@ -97,7 +97,7 @@ final class Companion: NSObject, NSApplicationDelegate {
         let fd = open(logURL.path, O_CREAT | O_APPEND | O_WRONLY | O_NOFOLLOW | O_CLOEXEC, 0o600)
         guard fd >= 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
         let log = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-        try log.write(contentsOf: Data("\n[\(Date())] Humanoit Companion\n".utf8))
+        try log.write(contentsOf: Data("\n[\(Date())] Anime Atelier Companion\n".utf8))
         return log
     }
 
@@ -129,7 +129,7 @@ final class Companion: NSObject, NSApplicationDelegate {
                 do {
                     for try await line in output.fileHandleForReading.bytes.lines {
                         try log.write(contentsOf: Data((line + "\n").utf8))
-                        if command == .server, line.hasPrefix("Humanoit Companion ready at "),
+                        if command == .server, line.hasPrefix("Anime Atelier Companion ready at "),
                            let self, self.children[.server] === task, !self.stopping {
                             self.update("Running", symbol: "person.crop.circle.fill")
                         }
@@ -161,7 +161,7 @@ final class Companion: NSObject, NSApplicationDelegate {
                 #if arch(x86_64)
                 alert.informativeText = "Tailored cloth is ready on the CPU. Pattern baking is unavailable on Intel Macs."
                 #else
-                alert.informativeText = "Return to Humanoit and try your cloth job again."
+                alert.informativeText = "Return to Anime Atelier and try your cloth job again."
                 #endif
                 alert.runModal()
             } else {

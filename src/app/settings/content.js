@@ -79,7 +79,7 @@ export function contentLibrary(signal,folder){
     info('Clothing · '+starter.garments.map(g=>g.name).join(', ')))
   const rows=libraryItems.map(item=>downloadRow(item,signal,folder))
   const guide=updateGuide(signal)
-  const element=div('content-library',h('h3','package-section','Humanoit Content Library'),
+  const element=div('content-library',h('h3','package-section','Anime Atelier Content Library'),
     contents,rows.map(row=>row.element),guide,accessorySettings(signal))
   async function load(data){
     guide.hidden=folder||librarySupport()!=='upgrade'

@@ -10,7 +10,7 @@ import {installCloth} from '../../companion/windows/setup.mjs'
 // Keep the real temp directory and command construction. Substitute only
 // subprocesses so testing a package cannot install dependencies on the host.
 async function setupFixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'Humanoit & cloth! '))
+  const root = await mkdtemp(join(tmpdir(), 'Anime Atelier & cloth! '))
   t.after(() => rm(root, {recursive: true, force: true}))
   const runtime = nativeRuntime({env: {FORMA_NEDO_HOME: root}})
   const calls = []

@@ -10,11 +10,11 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  const url=new URL('?qa=1&preset=asian&tab=Body&tool=Params&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor')
+  const url=new URL('?qa=1&preset=asian&tab=Body&tool=Params&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor')
   await page.goto(url.href)
-  await page.waitForFunction(()=>window.humanoit&&!humanoit.loading)
+  await page.waitForFunction(()=>window.atelier&&!atelier.loading)
   const result=await page.evaluate(()=>{
-    const ctx=window.humanoit
+    const ctx=window.atelier
     ctx.edit(s=>{s.head.smoothing={cheeks:84,chin:55}})
     const outfit=ctx.clothing.instances()
     let fits=0

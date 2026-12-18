@@ -5,7 +5,7 @@ import test from 'node:test'
 import {webServer} from '../../deploy/web.mjs'
 
 const checkoutURL='https://checkout.stripe.com/c/pay/synthetic'
-const site='https://humanoit.dev'
+const site='https://anime-atelier.chibifire.com'
 async function fixture(t,options={}){
   const calls=[]
   const server=webServer(undefined,{
@@ -36,11 +36,11 @@ test('coffee is optional, server-only and never handles other host routes',async
   assert.equal((await send('checkout')).status,405)
   assert.equal((await send('unknown')).status,404)
   assert.equal((await fetch(origin+'/deploy/coffee.mjs')).status,404)
-  assert.equal((await fetch(origin+'/api/humanoit/projects',{method:'POST'})).status,405)
+  assert.equal((await fetch(origin+'/api/atelier/projects',{method:'POST'})).status,405)
   assert.equal(calls.length,0)
 })
 
-test('Humanoit tiers, fixed USD prices and metadata on both Stripe objects',async t=>{
+test('Anime Atelier tiers, fixed USD prices and metadata on both Stripe objects',async t=>{
   const {checkout,calls,send,origin}=await fixture(t)
   const config=await (await send('config')).json()
   assert.equal(config.enabled,true)
@@ -64,11 +64,11 @@ test('Humanoit tiers, fixed USD prices and metadata on both Stripe objects',asyn
     assert.equal(form.submit_type,'donate')
     assert.equal(form['line_items[0][price_data][currency]'],'usd')
     assert.equal(form['line_items[0][price_data][unit_amount]'],String(amount))
-    assert.equal(form['line_items[0][price_data][product_data][name]'],'Humanoit coffee — '+label)
+    assert.equal(form['line_items[0][price_data][product_data][name]'],'Anime Atelier coffee — '+label)
     assert.equal(form.success_url,source+'/?coffee=thanks&tier='+id)
     assert.equal(form.cancel_url,source+'/?coffee=cancelled')
     for(const prefix of ['metadata','payment_intent_data[metadata]']){
-      assert.equal(form[prefix+'[app]'],'humanoit')
+      assert.equal(form[prefix+'[app]'],'atelier')
       assert.equal(form[prefix+'[kind]'],'coffee')
       assert.equal(form[prefix+'[tier]'],id)
       assert.equal(form[prefix+'[analytics_checkout_id]'],form['metadata[analytics_checkout_id]'])
@@ -79,7 +79,7 @@ test('Humanoit tiers, fixed USD prices and metadata on both Stripe objects',asyn
 test('reject forged origins, non-JSON, unknown sizes and oversized input before Stripe',async t=>{
   const {checkout,calls}=await fixture(t)
   const order={tier:'thanks'}
-  for(const Origin of ['null','https://humanoit.dev.other.invalid','http://localhost:1','https://nixiefx.com'])
+  for(const Origin of ['null','https://anime-atelier.chibifire.com.other.invalid','http://localhost:1','https://nixiefx.com'])
     assert.equal((await checkout(order,{Origin})).status,403)
   assert.equal((await checkout(order,{'Content-Type':'text/plain'})).status,415)
   for(const data of [{tier:'other'},'broken','x'.repeat(4097),{tier:['latte']}])
@@ -102,11 +102,11 @@ test('redact upstream failures, reject unexpected redirects and limit repeated a
   assert.equal(count,12)
 })
 
-test('signed paid Humanoit events only, with no payer data or duplicate event IDs on retries',async t=>{
+test('signed paid Anime Atelier events only, with no payer data or duplicate event IDs on retries',async t=>{
   const webhookSecret='synthetic-webhook'
   const {calls,send}=await fixture(t,{webhookSecret,token:'synthetic-token'})
   const id=randomUUID()
-  const coffee={app:'humanoit',kind:'coffee',tier:'latte',analytics_checkout_id:id}
+  const coffee={app:'atelier',kind:'coffee',tier:'latte',analytics_checkout_id:id}
   const paid={payment_status:'paid',amount_total:1000,currency:'usd',metadata:coffee,customer_details:{email:'private@example.org'}}
   const now=Math.floor(Date.now()/1000)
   async function webhook(change={},type='checkout.session.completed',time=now,secret=webhookSecret){
@@ -164,8 +164,8 @@ test('standalone donation form accepts exact USD amounts and redirects only to S
     const form=Object.fromEntries(calls.shift().body)
     assert.equal(form['line_items[0][price_data][unit_amount]'],cents)
     assert.equal(form['line_items[0][price_data][currency]'],'usd')
-    assert.equal(form['branding_settings[display_name]'],'Humanoit')
-    assert.equal(form['branding_settings[logo][url]'],site+'/humanoit.png')
+    assert.equal(form['branding_settings[display_name]'],'Anime Atelier')
+    assert.equal(form['branding_settings[logo][url]'],site+'/atelier.png')
     assert.equal(form['metadata[tier]'],'custom')
     assert.equal(form.cancel_url,origin+'/donate')
   }

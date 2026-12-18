@@ -9,7 +9,7 @@ import {
 } from '../../services/safe-hair-python.mjs'
 
 test('Hair setup uses only the private environment and supported OS and CPU combinations',()=>{
-  const home=join(tmpdir(),'Application Support','Humanoit Hair')
+  const home=join(tmpdir(),'Application Support','Anime Atelier Hair')
   assert.equal(hairPython(home,'darwin'),join(home,'env','.venv','bin','python'))
   assert.equal(hairPython(home,'win32'),join(home,'env','.venv','Scripts','python.exe'))
   for(const arch of ['arm64','x64']){

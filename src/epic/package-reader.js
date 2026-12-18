@@ -91,7 +91,7 @@ export async function readRuntime(name,{root,signal,onProgress}={}){
 export async function readAthletic(){
   if(typeof window==='undefined'&&globalThis.process?.versions?.node)
     return installed('BodySources/Athletic.body')
-  const response=await packFetch(base+'api/humanoit/athletic-body',local)
+  const response=await packFetch(base+'api/atelier/athletic-body',local)
   if(!response.ok)throw Error('Athletic body data unavailable')
   return new Uint8Array(await response.arrayBuffer())
 }
@@ -100,7 +100,7 @@ export async function readAthletic(){
 // The original compressed source never needs to enter the material loader.
 export async function readBodyTile(index){
   if(!Number.isInteger(index)||index<0||index>8)throw Error('Invalid body texture index')
-  const response=await packFetch(base+'api/humanoit/body-detail/'+index,local)
+  const response=await packFetch(base+'api/atelier/body-detail/'+index,local)
   if(!response.ok)throw Error('Body detail maps unavailable')
   return new Uint8Array(await response.arrayBuffer())
 }

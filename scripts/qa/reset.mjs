@@ -9,7 +9,7 @@ page.setDefaultTimeout(12000)
 const errors=[]
 page.on('pageerror',e=>errors.push(e.message))
 page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
-const url=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor.html')
+const url=new URL(process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor.html')
 url.searchParams.set('qa','1')
 const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.ready==='true'&&!window.ultrahuman.loading,null,{timeout:45000})
 const click=async selector=>{await page.locator(selector).click();await ready()}

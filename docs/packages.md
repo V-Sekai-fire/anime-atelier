@@ -1,4 +1,4 @@
-# Humanoit Packages
+# Anime Atelier Packages
 
 ## Download Editor Files
 
@@ -12,22 +12,22 @@ If **Companion update required** appears while installing **Face model** or **Ri
 
 Companion resolves tied eyelash coordinates by vertex ID, rounds accumulated bind rotations to nine decimal places and verifies the entire uncompressed face model before compressing it with the same library on all systems. The original, verified face archive still opens. Rig and DNA conversion use the same fixed order for floating-point projections. Publisher inputs retain their original SHA-256 checks.
 
-Humanoit generates the standing Idle animation locally. Retargeting uses the current character rig. The editor includes the eye controls, material slots and quality profiles.
+Anime Atelier generates the standing Idle animation locally. Retargeting uses the current character rig. The editor includes the eye controls, material slots and quality profiles.
 
 If a local compressor produces different bytes for a new rig or DNA archive, Companion tries the bundled encoder before checking the original digest again. Existing installations are unchanged. If setup still fails, include the exact error, file name and any SHA-256 or Python exit code in a report. Keep local paths and project files private.
 
-The editor includes 12 eye preset illustrations, 15 makeup previews, six eyelash previews and the bite diagram. It generates the sculpt handles, lash color picker, iris patterns, sclera, tear film and default lip relief locally. Humanoit also generates the foundation and concealer, eight eye looks, four blush shapes, three lipstick shapes and six eyelash coverage maps on the device. The local iris picker uses the existing color coordinates. Saved eyes can show a slight change in shade. The head model still supplies eyelash geometry. Older cached texture files can stay in place.
+The editor includes 12 eye preset illustrations, 15 makeup previews, six eyelash previews and the bite diagram. It generates the sculpt handles, lash color picker, iris patterns, sclera, tear film and default lip relief locally. Anime Atelier also generates the foundation and concealer, eight eye looks, four blush shapes, three lipstick shapes and six eyelash coverage maps on the device. The local iris picker uses the existing color coordinates. Saved eyes can show a slight change in shade. The head model still supplies eyelash geometry. Older cached texture files can stay in place.
 
-Humanoit generates both tooth arches, gums and enamel colors locally for the viewport and mesh exports. The shared face package still supplies the animated jaw attachments, tongue and throat. Native DNA export retains the fixed mouth topology required by that format. No separate tooth variants, inspection solver, dental material or enamel maps are needed.
+Anime Atelier generates both tooth arches, gums and enamel colors locally for the viewport and mesh exports. The shared face package still supplies the animated jaw attachments, tongue and throat. Native DNA export retains the fixed mouth topology required by that format. No separate tooth variants, inspection solver, dental material or enamel maps are needed.
 
 ### What a New Computer Still Needs
 
 Petite’s authored measurements and clothing designs remain in the source tree. Companion prepares the underlying mesh and rig.
 
-- The install command uses a compatible Node.js if available. Otherwise it downloads and verifies a private runtime under `~/Humanoit/Tools`. If character files are missing, Companion sets up its own Python 3.12 environment with NumPy and SciPy. The shading bake runs in JavaScript without a compiler.
+- The install command uses a compatible Node.js if available. Otherwise it downloads and verifies a private runtime under `~/atelier/Tools`. If character files are missing, Companion sets up its own Python 3.12 environment with NumPy and SciPy. The shading bake runs in JavaScript without a compiler.
 - Automatic character tool setup targets macOS 14 or newer on Apple silicon and Intel, Windows 10 or newer on x64, and Linux x64. The Linux Python wheels require glibc 2.27 or newer. The Node runtime has its own system requirements.
-- To check the conversion tools offline, use Companion’s Node executable and run `node services/character-tools/setup.mjs --check` from the installed release directory. Developers can set `HUMANOIT_CHARACTER_PYTHON` to the absolute path of a compatible interpreter before starting Companion.
-- `HUMANOIT_EPIC_ROOT` is an explicit developer override to mount a prepared pack directly for testing. The normal Companion launch uses its own folders.
+- To check the conversion tools offline, use Companion’s Node executable and run `node services/character-tools/setup.mjs --check` from the installed release directory. Developers can set `ANIME_ATELIER_CHARACTER_PYTHON` to the absolute path of a compatible interpreter before starting Companion.
+- `ANIME_ATELIER_EPIC_ROOT` is an explicit developer override to mount a prepared pack directly for testing. The normal Companion launch uses its own folders.
 
 ### Verify, Import or Recover a Pack
 
@@ -35,7 +35,7 @@ After `npm ci`, run `npm run packages:check` to verify the active Companion inst
 
 Use `npm run packages:import -- "/path/to/pack"` for a complete source pack or `npm run packages:import-parts -- "/path/to/pack"` for an authorized subset. Both copy verified files into a **new** Epic source directory. An optional second argument selects another new destination. They reject linked files and existing destinations. Preserve the original files and notices.
 
-Companion installs to `~/Humanoit/PrivateAssets/Companion/Imported` and `~/Humanoit/PrivateAssets/Companion/Packages`. The latter can be overridden with `HUMANOIT_PACKAGES_ROOT`. The verified input cache is `character-5.9/sources`. Each converter writes to private staging and verifies its results before replacing a group. Close the editor and Companion before moving installed data. The separate portrait hair folder is described in the [Companion guide](companion.md#optional-models-and-solvers).
+Companion installs to `~/atelier/PrivateAssets/Companion/Imported` and `~/atelier/PrivateAssets/Companion/Packages`. The latter can be overridden with `ANIME_ATELIER_PACKAGES_ROOT`. The verified input cache is `character-5.9/sources`. Each converter writes to private staging and verifies its results before replacing a group. Close the editor and Companion before moving installed data. The separate portrait hair folder is described in the [Companion guide](companion.md#optional-models-and-solvers).
 
 ## File Inventory
 
@@ -49,7 +49,7 @@ The [publisher manifest](../services/character-pins.json) identifies 23 inputs f
 | --- | --- |
 | Character editor | 15 required files including body and head models, rig, DNA, shading and four tables. Nine thumbnails are optional. |
 | Skin, Athletic | Epic. Nine high-resolution skin maps and one alternate shape are optional prepared files. |
-| Soft Porcelain v1 | Optional Humanoit skin, 16.9 MB. Download through **Settings → Integrations → Packages → Humanoit Content Library** and select **Style → Skin → Library**. Gray controls roughness and optionally bump detail. Skin JSON and projects save the selection and controls. Each computer needs the same verified maps. |
+| Soft Porcelain v1 | Optional Anime Atelier skin, 16.9 MB. Download through **Settings → Integrations → Packages → Anime Atelier Content Library** and select **Style → Skin → Library**. Gray controls roughness and optionally bump detail. Skin JSON and projects save the selection and controls. Each computer needs the same verified maps. |
 | Face and pose landmarks | [Google MediaPipe](../public/licenses/MediaPipe.txt). Direct downloads of 3.76 and 9.40 MB. Inference runs in the browser. |
 | Facial anatomy | [BodyParts3D](../public/licenses/BodyParts3D.txt). Fetch 15 pinned surfaces by HTTP range from the dated 20130619 archive, then weld, simplify and compress locally. Without the atlas, use the joint rig. |
 | Lip relief | The editor generates a 512 × 256 height field. A custom lip map takes precedence until you remove it. |
@@ -66,7 +66,7 @@ The [catalog](../services/package-catalog.mjs) describes groups and managed sour
 
 Open **Settings → Integrations → Packages → External packages → After Hours textile detail** to check this computer. The maps are private outputs of Google Nano Banana from user-supplied material swatches. Only use an authorized local copy. Keep the reference images, maps and previews made with them out of Git, static builds and installers. There is no public download.
 
-With the editor source checkout, run `node scripts/packages.mjs import-textiles /path/to/verified-maps`. The folder must contain `canvas.png`, `crepe.png`, `denim.png`, `flannel.png`, `fleece.png`, `jersey.png`, `leather.png`, `wool.png` and `woven.png` matching the byte counts and SHA-256 digests in [the inventory](../services/pack-files.json). Import checks every file and creates only `Addons/textiles` under the local pack (normally `~/Humanoit/PrivateAssets/Epic`). It refuses to replace an existing set. A Companion using a separate read-only pack can mount the same relative folder.
+With the editor source checkout, run `node scripts/packages.mjs import-textiles /path/to/verified-maps`. The folder must contain `canvas.png`, `crepe.png`, `denim.png`, `flannel.png`, `fleece.png`, `jersey.png`, `leather.png`, `wool.png` and `woven.png` matching the byte counts and SHA-256 digests in [the inventory](../services/pack-files.json). Import checks every file and creates only `Addons/textiles` under the local pack (normally `~/atelier/PrivateAssets/Epic`). It refuses to replace an existing set. A Companion using a separate read-only pack can mount the same relative folder.
 
 Save and reopen the workspace after import. Companion serves each verified map only when requested. A missing or invalid map leaves that material’s procedural surface available. Run `npm run packages:check` for a detailed integrity report. On older installations, update Companion to recognize this package.
 
@@ -79,14 +79,14 @@ Run `node scripts/qa/package-sources.mjs` to check the editor package and Python
 - **General use.** For a wider audience, replace the restricted hair inputs or secure permission covering that use. A broadly usable editor without an Epic dependency would also need an independently licensed base, rig, solver, materials and export path, with the corresponding source and derivatives reviewed. Accepting download terms alone cannot establish those rights.
 
 
-## Humanoit Content Library
+## Anime Atelier Content Library
 
-**Sora 05** and **Shadow Blonde · Layered Waves** are separate Humanoit downloads. New installs offer both during editor setup. Existing users can open **New content** or **Settings → Integrations → Packages**, then choose **Download** beside either item. Both work with Companion library protocol 1. No project import is needed.
+**Sora 05** and **Shadow Blonde · Layered Waves** are separate Anime Atelier downloads. New installs offer both during editor setup. Existing users can open **New content** or **Settings → Integrations → Packages**, then choose **Download** beside either item. Both work with Companion library protocol 1. No project import is needed.
 
 - **Face → Shape → Face presets → Sora 05** applies the editable face, brows, skin, lips, smoothing and neck fit. The editor includes finished portraits for Neutral and Sora 05. The picker displays these images without rendering the faces. The Sora 05 recipe still comes from Companion. Lighting is optional. The current hair, clothing and expression stay in place.
 - **Hair → Hairstyle → Library → Shadow Blonde · Layered Waves** applies the 20,000-strand cut with its painted roots and saved edits. The package includes a mannequin preview. Applying the style copies the editable source into the project. Existing workspace files and personal styles remain independent.
 
-**Humanoit Starter v4** is included with the editor. Expand it in Packages to see Petite, Neutral, one hand identity, three foot identities and the clothing presets. In **Clothing → Library**, pick a complete look from the [After Hours collection](../src/content/night.js) or add individual garments, shoes and accessories. Wearing a look replaces the clothing stack in a single undoable edit. The Onyx moto jacket is a separate outer layer that fits over the Black long sleeve. Six distinct looks share the existing tights and shoes where appropriate. Select Heather’s Slouch knit and adjust **Front tuck** to wear the alternate tuck. New Petite projects still start in Sand. Their IDs, labels and starter outfit live in [the starter catalog](../src/content/starter.js). The editor fits the recipes to the separately installed character. Optional stocking maps keep their own installation and terms.
+**Anime Atelier Starter v4** is included with the editor. Expand it in Packages to see Petite, Neutral, one hand identity, three foot identities and the clothing presets. In **Clothing → Library**, pick a complete look from the [After Hours collection](../src/content/night.js) or add individual garments, shoes and accessories. Wearing a look replaces the clothing stack in a single undoable edit. The Onyx moto jacket is a separate outer layer that fits over the Black long sleeve. Six distinct looks share the existing tights and shoes where appropriate. Select Heather’s Slouch knit and adjust **Front tuck** to wear the alternate tuck. New Petite projects still start in Sand. Their IDs, labels and starter outfit live in [the starter catalog](../src/content/starter.js). The editor fits the recipes to the separately installed character. Optional stocking maps keep their own installation and terms.
 
 Hover over an After Hours card or use **Tab** to see a second view. Moving away restores the three-quarter view. The editor prepares the fit and materials while you browse. Only a click or keyboard activation changes the outfit. A new item may show **Fitting…** while the editor fits it to your current body and pose. Automatic cloth settling runs separately.
 
@@ -116,7 +116,7 @@ Open **Settings → Integrations → Packages → Accessory packages** to export
 
 ### Package Format and Distribution
 
-[Silver jewelry](../src/content/silver-jewelry.json) is a complete source example. [The schema](../src/content/accessories.js) validates both imported collections and embedded project recipes. A `humanoit-accessories-1` collection has a stable ID, a positive integer version, a title and 1–32 designs with IDs unique within the collection. A package can occupy up to 128 KiB. It contains plain data only.
+[Silver jewelry](../src/content/silver-jewelry.json) is a complete source example. [The schema](../src/content/accessories.js) validates both imported collections and embedded project recipes. A `atelier-accessories-1` collection has a stable ID, a positive integer version, a title and 1–32 designs with IDs unique within the collection. A package can occupy up to 128 KiB. It contains plain data only.
 
 Each design supplies a name, default side, optional digit (omitting it means ankle), fit and finish. Combine full bands with open or closed polyline paths. Coordinates use a mandrel of radius 84. Horizontal distance runs from −84π to 84π and positive vertical distance runs up the axis. Band centers and path vertices use the same coordinates. Optional path lift raises one stroke over another. The editor generates the geometry, follows the skeleton and projects the contact shadow from this pattern. A new attachment region or a different simulation needs an editor implementation.
 
@@ -124,8 +124,8 @@ Local packages need no site or Companion change. For a reviewed catalog release,
 
 ### Maintaining a Release
 
-1. Confirm redistribution rights and update notices. Keep source images outside Git, the website build and installer. For Porcelain place only `color.png`, `gray.png` and `normal.png` in `~/Humanoit/PrivateAssets/Epic/Addons/skin/porcelain/`.
+1. Confirm redistribution rights and update notices. Keep source images outside Git, the website build and installer. For Porcelain place only `color.png`, `gray.png` and `normal.png` in `~/atelier/PrivateAssets/Epic/Addons/skin/porcelain/`.
 2. Pin sizes and SHA-256 in [pack-files.json](../services/pack-files.json). Register a stable ID, version, ordered keys, publisher, terms, dependencies and manifest revision in [content-catalog.mjs](../services/content-catalog.mjs). The revision is the UTF-8 length and SHA-256 of `contentManifest(item)`, joined with a hyphen. Keep old IDs, pins and object keys for existing projects. Mark only cleared entries distributable. A `skin` item with three 2048 × 2048 PNGs ordered color, grayscale, normal automatically supplies the two relief options in the skin selector. Reserve its ID and the same ID with the `-gray` suffix.
 3. Run `npm run library:import -- porcelain` for local Companion. Run `npm run library:publish -- porcelain --dry-run` to verify the complete package offline. Neither command publishes anything.
-4. For an approved release, `npm run library:publish -- porcelain` uploads only pinned files to the private Railway companion bucket under `library/`, verifies each by reading it back, then publishes the manifest. Release the site with its matching allowlist, and the updated Companion for the initial rollout. The server streams only listed objects from `https://humanoit.dev/library/<sha256>`. Each new catalog still needs a site release. Compatible data additions reuse the same Companion.
-5. Companion verifies files on download and on read under its private Packages/Library directory. Downloads are data only. New procedural behavior belongs in the editor. Never add a private reference or third-party model to a Humanoit package.
+4. For an approved release, `npm run library:publish -- porcelain` uploads only pinned files to the private Railway companion bucket under `library/`, verifies each by reading it back, then publishes the manifest. Release the site with its matching allowlist, and the updated Companion for the initial rollout. The server streams only listed objects from `https://anime-atelier.chibifire.com/library/<sha256>`. Each new catalog still needs a site release. Compatible data additions reuse the same Companion.
+5. Companion verifies files on download and on read under its private Packages/Library directory. Downloads are data only. New procedural behavior belongs in the editor. Never add a private reference or third-party model to an Anime Atelier package.

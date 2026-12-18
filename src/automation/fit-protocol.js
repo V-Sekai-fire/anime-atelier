@@ -7,8 +7,8 @@ const distance=z.number().nonnegative()
 const count=z.number().int().nonnegative()
 
 export const commands={
-  humanoit_fit_mesh:{
-    description:'Fit an OBJ or GLB in the Projects folder without changing the character. Requires control and file access. Use combined for a whole character, body for a headless scan. Axis and OBJ units default to auto. Turn is in degrees. Review RMS and unsigned surface gaps in mm, then call humanoit_apply_fit with the latest fitId.',
+  atelier_fit_mesh:{
+    description:'Fit an OBJ or GLB in the Projects folder without changing the character. Requires control and file access. Use combined for a whole character, body for a headless scan. Axis and OBJ units default to auto. Turn is in degrees. Review RMS and unsigned surface gaps in mm, then call atelier_apply_fit with the latest fitId.',
     inputSchema:z.strictObject({
       file:z.string().max(255).refine(validAsset).describe('OBJ or GLB filename in the Projects folder.'),
       axis:z.enum(['auto',...axis.options]).optional(),
@@ -24,7 +24,7 @@ export const commands={
       gaps:z.strictObject({rmsMm:distance,p95Mm:distance,maxMm:distance,over5mm:count,samples:count})
     })
   },
-  humanoit_apply_fit:{
+  atelier_apply_fit:{
     description:'Apply the latest reviewed fit to the unchanged character. Requires control and file access. Undo restores the previous shape.',
     inputSchema:z.strictObject({fitId}),
     outputSchema:z.strictObject({fitId,applied:z.literal(true),faceFitted:z.boolean()})

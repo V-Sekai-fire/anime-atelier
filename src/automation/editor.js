@@ -51,17 +51,17 @@ export function runEditorCommand(ctx,access,name,input,options={}){
   const items=()=>ctx.s.wardrobe?.items??[]
   const target=()=>items().find(item=>item.id===garment)
   switch(name){
-    case 'humanoit_open_panel':
+    case 'atelier_open_panel':
       if(panel==='Hair'&&ctx.s.engine!=='epic')throw new CommandError('Hair is unavailable for this character.')
       ctx.switchTab(panel,false,{Body:'Params',Hair:'Hairstyle',Clothing:'Outfit'}[panel])
       if(ctx.tab!==panel)throw new CommandError('Could not open this panel.')
       break
-    case 'humanoit_set_hair_color':
+    case 'atelier_set_hair_color':
       if(!hair())throw new CommandError('Apply a hairstyle before changing its color.')
       ctx.edit(s=>{s.look.hairColor=color},'commit',{panel:true})
       if(hair()!==color)throw new CommandError('The editor rejected this hair color.')
       break
-    case 'humanoit_set_garment_color':
+    case 'atelier_set_garment_color':
       if(!target())throw new CommandError('Unknown garment. Inspect the current outfit again.')
       ctx.edit(()=>editRegion(target(),'whole','material','color',color),'commit',{panel:true})
       if(target().regions.whole.material.color.toLowerCase()!==color.toLowerCase())throw new CommandError('The editor rejected this dye.')

@@ -44,8 +44,8 @@ if(process.env.COMPANION_BROWSER==='1')test('provider panels pair on demand and 
       services:{},
       disconnect(){
         connected.clear()
-        window.dispatchEvent(new Event('humanoit-companion-disconnected'))
-        window.dispatchEvent(new Event('humanoit-companion-changed'))
+        window.dispatchEvent(new Event('atelier-companion-disconnected'))
+        window.dispatchEvent(new Event('atelier-companion-changed'))
       },
       ensure(key,{interactive}){
         if(connected.has(key))return true
@@ -54,7 +54,7 @@ if(process.env.COMPANION_BROWSER==='1')test('provider panels pair on demand and 
         if(!window.allow||key==='voice')return false
         connected.add(key)
         connected.add('connection')
-        window.dispatchEvent(new Event('humanoit-companion-changed'))
+        window.dispatchEvent(new Event('atelier-companion-changed'))
         return true
       },
       request(key,url,options){
@@ -88,13 +88,13 @@ if(process.env.COMPANION_BROWSER==='1')test('provider panels pair on demand and 
   assert.ok(await page.getByLabel('Gemini API key').isDisabled())
   await page.evaluate(()=>window.allow=true)
   await connect.first().click()
-  await page.locator('#humanoit-gemini:enabled').waitFor()
+  await page.locator('#atelier-gemini:enabled').waitFor()
   await page.getByLabel('Gemini API key').fill('synthetic')
   await page.evaluate(()=>settings.save())
   assert.equal(await page.getByLabel('Gemini API key').inputValue(),'')
   await page.getByRole('button',{name:'Check services'}).click()
-  await page.getByText(/Update Humanoit Companion/).waitFor()
-  const expected=['connect keys','connect keys','GET /api/humanoit/keys','POST /api/humanoit/keys','connect hair','GET /api/forma-hair/status']
+  await page.getByText(/Update Anime Atelier Companion/).waitFor()
+  const expected=['connect keys','connect keys','GET /api/atelier/keys','POST /api/atelier/keys','connect hair','GET /api/forma-hair/status']
   assert.deepEqual(await calls(),expected)
   await page.getByLabel('Describe hairstyle').fill('Synthetic example')
   await page.getByRole('button',{name:'Generate 4 options'}).click()

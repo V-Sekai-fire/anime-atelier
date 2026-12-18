@@ -8,7 +8,7 @@ import {mkdtemp,rm} from 'node:fs/promises'
 import {webServer} from '../../deploy/web.mjs'
 import {usageRoutes,usageStore} from '../../deploy/usage.mjs'
 
-const site='https://humanoit.dev'
+const site='https://anime-atelier.chibifire.com'
 const password=randomBytes(32).toString('hex')
 const day=86400000
 const start=Date.parse('2026-12-15T23:59:59.000Z')
@@ -21,7 +21,7 @@ after(async()=>{
 })
 
 test('distinct browsers per stage, UTC rollover, quiet days, rolling windows and restart',async t=>{
-  const folder=await mkdtemp(join(tmpdir(),'humanoit-counts-'))
+  const folder=await mkdtemp(join(tmpdir(),'atelier-counts-'))
   folders.push(folder)
   const file=join(folder,'test.sqlite')
   let time=start
@@ -83,7 +83,7 @@ async function signedIn(request){
 }
 
 test('sessions persist across restart, expire after 30 days and can be revoked',async t=>{
-  const folder=await mkdtemp(join(tmpdir(),'humanoit-session-'))
+  const folder=await mkdtemp(join(tmpdir(),'atelier-session-'))
   folders.push(folder)
   let time=start
   const config={file:join(folder,'counts.sqlite'),password,now:()=>time}

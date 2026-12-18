@@ -182,9 +182,9 @@ if(process.env.HAIR_BROWSER==='1')test('hair creation panel',async t=>{
       mount();attach('paste')
     })
     await click('Use photo directly')
-    await page.getByText(/HUMANOIT_SAFE_HAIR_HOME/).waitFor()
+    await page.getByText(/ANIME_ATELIER_SAFE_HAIR_HOME/).waitFor()
     assert.ok(await button('Generate 3D Hair').isDisabled())
-    await page.evaluate(()=>{services.safeHair=true;dispatchEvent(new Event('humanoit-keys-changed'))})
+    await page.evaluate(()=>{services.safeHair=true;dispatchEvent(new Event('atelier-keys-changed'))})
     await click('Generate 3D Hair')
     await page.waitForFunction(()=>calls.at(-1)?.route==='safe-poll')
     await page.evaluate(()=>{mount();finish()})
@@ -269,7 +269,7 @@ if(process.env.HAIR_BROWSER==='1')test('hair creation panel',async t=>{
       services.safeHair=true
       services.safeHairSetup={state:'ready',notice:'Test package notice'}
     })
-    await page.evaluate(()=>dispatchEvent(new Event('humanoit-keys-changed')))
+    await page.evaluate(()=>dispatchEvent(new Event('atelier-keys-changed')))
     await page.getByText('SAFE-Hair is for internal, noncommercial research only.',{exact:false}).waitFor()
     assert.equal(await credits.count(),1)
   })

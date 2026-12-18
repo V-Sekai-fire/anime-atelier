@@ -9,8 +9,8 @@ try{
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,500))})
   page.setDefaultTimeout(12000)
-  const ready=()=>page.waitForFunction(()=>window.humanoit&&!humanoit.loading&&document.documentElement.dataset.ready==='true',null,{timeout:60000})
-  const url=new URL('?preset=asian&tab=Clothing&motion=off&qa=1',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+  const ready=()=>page.waitForFunction(()=>window.atelier&&!atelier.loading&&document.documentElement.dataset.ready==='true',null,{timeout:60000})
+  const url=new URL('?preset=asian&tab=Clothing&motion=off&qa=1',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
   await page.goto(url.href)
   await ready()
   const panel=page.locator('.garment-inspector')
@@ -21,13 +21,13 @@ try{
     assert.equal(await box.isDisabled(),disabled)
     assert.equal(await box.isChecked(),checked)
     const render=await page.evaluate(()=>{
-      const {stage}=humanoit,u=stage.figure.surface.uniforms
+      const {stage}=atelier,u=stage.figure.surface.uniforms
       return {base:u.baseLayer.value,training:'teeMode' in u||'shortHem' in u,clothing:stage.look.clothing}
     })
     assert.deepEqual(render,{base:!checked,training:false,clothing:checked})
     if(disabled)assert.equal(await panel.getByRole('button',{name:'Show clothing',exact:true}).count(),0)
   }
-  const pixels=()=>page.evaluate(()=>humanoit.stage.renderer.domElement.toDataURL())
+  const pixels=()=>page.evaluate(()=>atelier.stage.renderer.domElement.toDataURL())
   assert.equal(await panel.getByLabel('Base outfit').count(),0)
   await check(false,true)
   await toggle()
@@ -53,17 +53,17 @@ try{
   assert.equal(await panel.locator('.garment-layer').count(),0)
   assert.ok(await pixels()===off,'An empty outfit should match master visibility off')
   // A legacy file may still request Training with no garment data.
-  await page.evaluate(()=>humanoit.edit(s=>{
+  await page.evaluate(()=>atelier.edit(s=>{
     delete s.wardrobe
     Object.assign(s.look,{clothing:true,style:'sport',top:'#ff0000',shorts:'#00ff00'})
   },'commit',{panel:true}))
   await check(true,false)
   assert.ok(await pixels()===off,'Legacy Training colors leaked onto the body')
-  await page.evaluate(()=>humanoit.edit(s=>{s.look.head='scarf'},'commit',{panel:true}))
+  await page.evaluate(()=>atelier.edit(s=>{s.look.head='scarf'},'commit',{panel:true}))
   await check(false,true)
   await toggle()
   await check(false,false)
-  await page.evaluate(()=>humanoit.edit(s=>{s.look.head='none'},'commit',{panel:true}))
+  await page.evaluate(()=>atelier.edit(s=>{s.look.head='none'},'commit',{panel:true}))
   await check(true,false)
   await click('Add garment')
   await click('Add Satin garter')
@@ -71,7 +71,7 @@ try{
   await click('Remove garment')
   await check(true,false)
   for(const [dir,empty] of [[-1,false],[1,true]]){
-    await page.evaluate(d=>humanoit.travel(d),dir)
+    await page.evaluate(d=>atelier.travel(d),dir)
     await ready()
     await check(empty,!empty)
   }

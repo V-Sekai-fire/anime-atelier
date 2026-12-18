@@ -16,7 +16,7 @@ try{
   const weight=page.getByRole('slider',{name:'Weight',exact:true})
   const body=()=>page.locator('nav').getByRole('button',{name:'Body',exact:true}).click()
   const playing=()=>page.waitForFunction(()=>forma.motion.dynamic&&forma.motion.playing&&!forma.motion.baking&&!!forma.stage.model.preview)
-  const url=new URL('?qa=1&preset=asian&tab=Body&motion=off',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+  const url=new URL('?qa=1&preset=asian&tab=Body&motion=off',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
   await page.goto(url.href)
   await page.waitForFunction(()=>window.forma&&!forma.loading)
   await page.evaluate(async()=>{

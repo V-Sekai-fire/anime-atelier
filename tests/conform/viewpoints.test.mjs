@@ -19,7 +19,7 @@ test('View pixels survive unit conversion, axis rotation, offset, viewport resiz
  close(projectScanPoint(rebased,next.toArray()).position,base.position)
  close(next.clone().project(viewCamera(rebased)).toArray().slice(0,2),base.screenPosition)
  const json=JSON.stringify(saveViews({viewports:[rebased],target:{matrix:m,variant:'combined'}}))
- const legacy=json.replace('humanoit.views/1','ultrahuman.views/1')
+ const legacy=json.replace('atelier.views/1','ultrahuman.views/1')
  assert.notEqual(legacy,json)
  assert.deepEqual(loadViews(legacy,{matrix:m,variant:'combined'}),loadViews(json,{matrix:m,variant:'combined'}))
  const [original]=loadViews(json,{matrix:new Matrix4(),variant:'combined'})

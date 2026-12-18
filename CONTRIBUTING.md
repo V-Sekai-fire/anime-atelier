@@ -1,6 +1,6 @@
-# Contributing to Humanoit
+# Contributing to Anime Atelier
 
-[Avetis Zakharyan](AUTHORS) maintains Humanoit. Bug reports, documentation fixes and pull requests are welcome.
+[Avetis Zakharyan](AUTHORS) maintains Anime Atelier. Bug reports, documentation fixes and pull requests are welcome.
 
 Use the [private reporting process](SECURITY.md) for security issues.
 
@@ -18,7 +18,7 @@ Include the steps, expected result, actual result, browser and operating system.
 
 - `npm run dev` starts the browser editor. The separate `npm run dev:backend` profile gives the editor direct access to local packages and provider settings. Keep it on loopback.
 - With the development server running, use `node scripts/qa/settings.mjs` to check Settings with mock credentials or `node scripts/qa/cloth-cache.mjs` to exercise Dynamic previews in an isolated Chrome profile.
-- `npm run build` writes to `dist/`. To host the editor with Companion, set `HUMANOIT_EDITOR_ORIGIN` to the exact HTTPS origin, run `npm run build:web` and serve only `output/web/`. See [build and verification](docs/companion.md#build-and-verify) and the [release checklist](docs/packages.md#release-review). [Railway publishing](docs/companion.md#railway-releases) is a separate maintainer task.
+- `npm run build` writes to `dist/`. To host the editor with Companion, set `ANIME_ATELIER_EDITOR_ORIGIN` to the exact HTTPS origin, run `npm run build:web` and serve only `output/web/`. See [build and verification](docs/companion.md#build-and-verify) and the [release checklist](docs/packages.md#release-review). [Railway publishing](docs/companion.md#railway-releases) is a separate maintainer task.
 
 ## Code and Assets
 

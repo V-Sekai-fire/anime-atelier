@@ -1,4 +1,4 @@
-"""Humanoit pattern garments. Pinned, sewn meshes share one NeDO contact scene."""
+"""Anime Atelier pattern garments. Pinned, sewn meshes share one NeDO contact scene."""
 
 import argparse
 import base64

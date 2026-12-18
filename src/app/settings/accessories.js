@@ -11,7 +11,7 @@ export function accessorySettings(signal){
     try{
       status.textContent=action()
       refresh()
-      window.dispatchEvent(new Event('humanoit-accessories-changed'))
+      window.dispatchEvent(new Event('atelier-accessories-changed'))
     }catch(error){status.textContent=error.message}
   }
   const install=button('Import package',async()=>{

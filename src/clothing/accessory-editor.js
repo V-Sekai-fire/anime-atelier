@@ -142,7 +142,7 @@ export function accessoryEditor(ctx,item){
         {...destination,version:destination.version+1,designs:[...destination.designs,design()]}:
         {format:accessoryFormat,id:crypto.randomUUID(),version:1,title:title.value,designs:[design()]})
       close()
-      window.dispatchEvent(new Event('humanoit-accessories-changed'))
+      window.dispatchEvent(new Event('atelier-accessories-changed'))
       ctx.notify('Saved to '+pack.title+' in Clothing → Library.')
     }catch(error){status.textContent=error.message}
   },'Save','primary')

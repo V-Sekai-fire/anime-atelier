@@ -3,7 +3,7 @@
 import {z} from 'zod'
 import {fingers,toes} from '../extremities/controls.js'
 
-export const accessoryFormat='humanoit-accessories-1'
+export const accessoryFormat='atelier-accessories-1'
 export const maxAccessoryBytes=128*1024
 export const mandrelRadius=84
 export const isBandStack=design=>design.bands.length>1&&!design.paths.length

@@ -238,7 +238,7 @@ export function createPanel(ctx,ui,load,signal,onGroom){
     }
   }
   const connect=button('Connect companion',()=>refreshServices(true),'Link2','secondary fill')
-  const setup=div('stack',info('Connect Humanoit Companion to generate portraits or fit hair locally.'),connect)
+  const setup=div('stack',info('Connect Anime Atelier Companion to generate portraits or fit hair locally.'),connect)
   const installed=attr(info(''),{role:'status'})
   const hair=hairSetup(signal,status=>{
     terms.hidden=!hidden&&!hair.card.hidden
@@ -480,7 +480,7 @@ export function createPanel(ctx,ui,load,signal,onGroom){
   }
   if(companionEnabled('hair'))refreshServices()
   else connectionChanged()
-  if(web)window.addEventListener('humanoit-companion-changed',connectionChanged,{signal})
-  window.addEventListener('humanoit-keys-changed',()=>refreshServices(),{signal})
+  if(web)window.addEventListener('atelier-companion-changed',connectionChanged,{signal})
+  window.addEventListener('atelier-keys-changed',()=>refreshServices(),{signal})
   return panel
 }

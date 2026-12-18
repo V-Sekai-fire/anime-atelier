@@ -19,7 +19,7 @@ const slots=['outer','bottom','head']
 const creatorSource=(file,s)=>s.engine==='epic'&&(file?.kind==='preset'||file?.kind==='archive'||
   file?.kind==='blend'||s.attachments?.body?.format==='creator-body'||s.layers?.length>0)
 const adapt=(body,file)=>file?{...body,evaluate:file.evaluate}:body
-const missingAthletic='This project needs Athletic shape. Restore your licensed Athletic.body file in ~/Humanoit/PrivateAssets/Epic/BodySources/ and reload the editor.'
+const missingAthletic='This project needs Athletic shape. Restore your licensed Athletic.body file in ~/atelier/PrivateAssets/Epic/BodySources/ and reload the editor.'
 const engineData={}
 export async function engineFor(key,progress){
   if(!engineData[key])engineData[key]=(async()=>{

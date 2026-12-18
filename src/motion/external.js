@@ -1,4 +1,4 @@
-// Adapt local, self-contained skeletal clips to Humanoit's fitted joint frames.
+// Adapt local, self-contained skeletal clips to Anime Atelier's fitted joint frames.
 import {Matrix4,LoadingManager,AnimationMixer,LoopOnce,Quaternion,Vector3,Euler} from 'three'
 import {createPoser} from '../posing/index.js'
 const normalize=s=>s.replace(/^.*[:|]/,'').replace(/^mixamorig\d*_?/i,'').replace(/[^a-z0-9]/gi,'').toLowerCase()

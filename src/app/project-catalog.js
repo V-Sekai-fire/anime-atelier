@@ -4,13 +4,13 @@ import {presetPreview} from '../epic/package-reader.js'
 import {names,presetsFor,engines} from './studio-presets.js'
 import {listProjects} from './project-library.js'
 
-const base='/api/humanoit/projects'
+const base='/api/atelier/projects'
 const hairstyles=base+'/hairstyles'
 const url=(file,path=base)=>path+(file?'?file='+encodeURIComponent(file):'')
-const unavailable='Open Humanoit on its local server to use the Projects folder.'
+const unavailable='Open Anime Atelier on its local server to use the Projects folder.'
 
 async function request({file,bytes,version,path=base,preview=false,mesh=false}={}){
-  const headers={'X-Humanoit':'projects'}
+  const headers={'X-Atelier':'projects'}
   if(bytes)headers['Content-Type']='application/octet-stream'
   if(version)headers['X-Project-Version']=version
   const target=url(file,path)+(preview?'&thumbnail=1':mesh?'&mesh=1':'')
@@ -26,7 +26,7 @@ async function request({file,bytes,version,path=base,preview=false,mesh=false}={
 
 // One store per running editor. Hosted mode never falls back to HTTP.
 export let projectStore=web?null:{
-  folder:'~/Humanoit/Projects/',
+  folder:'~/atelier/Projects/',
   async list(){
     const {projects}=await (await request()).json()
     return projects.map(row=>({...row,thumb:row.hasThumbnail?url(row.file)+'&thumbnail=1':null}))
@@ -59,7 +59,7 @@ export function mountProjects(store){
   projectStore=store
 }
 
-const recentKey='humanoit.recent'
+const recentKey='atelier.recent'
 function visits(){
   try{return JSON.parse(localStorage.getItem(recentKey))||{}}catch{return {}}
 }
@@ -98,9 +98,9 @@ export async function catalog(source='recent'){
 export async function chooseFolder(){
   const files=[]
   if(window.showDirectoryPicker){
-    const dir=await window.showDirectoryPicker({id:'humanoit-import',mode:'read'})
+    const dir=await window.showDirectoryPicker({id:'atelier-import',mode:'read'})
     for await(const handle of dir.values()){
-      if(handle.kind==='file'&&/\.(humanoit|ultrahuman|forma)$/i.test(handle.name))
+      if(handle.kind==='file'&&/\.(atelier|ultrahuman|forma)$/i.test(handle.name))
         files.push({path:dir.name+'/'+handle.name,external:await handle.getFile()})
     }
   }else{
@@ -113,7 +113,7 @@ export async function chooseFolder(){
     })
     if(!picked)return null
     for(const external of picked){
-      if(/\.(humanoit|ultrahuman|forma)$/i.test(external.name))files.push({external,path:external.webkitRelativePath})
+      if(/\.(atelier|ultrahuman|forma)$/i.test(external.name))files.push({external,path:external.webkitRelativePath})
     }
   }
   return files.map(({external,path})=>({external,path,name:external.name.replace(/\.[^.]+$/,''),updated:external.lastModified}))

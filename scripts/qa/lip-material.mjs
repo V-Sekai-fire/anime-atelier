@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {studio} from './material-mode.mjs'
-const url=process.env.HUMANOIT_URL||'http://127.0.0.1:5848/'
+const url=process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/'
 const out=process.env.LIP_PROOF
 if(out)await mkdir(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})

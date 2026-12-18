@@ -16,7 +16,7 @@ function fromTab(client,present){
         else reject(Error('Companion unavailable.'))
       }
       port1.onmessage=event=>finish(event.data)
-      client.postMessage({type:'humanoit-pack-file',key},[port2])
+      client.postMessage({type:'atelier-pack-file',key},[port2])
     })
   }}
 }
@@ -26,8 +26,8 @@ function fromTab(client,present){
 // A Web Locks client ID need not be the service worker's WindowClient ID.
 self.addEventListener('message',event=>{
   if(event.source?.type!=='window')return
-  if(event.data==='humanoit-pack-client')event.ports[0]?.postMessage(event.source.id)
-  if(event.data==='humanoit-activate-pack')event.waitUntil(self.skipWaiting())
+  if(event.data==='atelier-pack-client')event.ports[0]?.postMessage(event.source.id)
+  if(event.data==='atelier-activate-pack')event.waitUntil(self.skipWaiting())
 })
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
 // Keep nested workers usable on isolated hosts serving static solver assets.

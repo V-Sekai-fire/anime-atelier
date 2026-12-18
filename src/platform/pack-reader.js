@@ -21,7 +21,7 @@ export function packImage(path,url){
 // The first message to a solver supplies verified tables for in-page mode.
 // Only the owner tab holds the grant. Workers request read-only routes over
 // one-shot reply channels, never receiving credentials or filesystem paths.
-const init='humanoit-pack-init',request='humanoit-pack-read'
+const init='atelier-pack-init',request='atelier-pack-read'
 export function attachPack(worker){
   if(!web)return worker
   if(local){

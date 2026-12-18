@@ -21,7 +21,7 @@ function baseColor({colors},{mask}){
 export async function cleanBust(file,key,signal,generated=false,radius){
   if(file.size>96e6)throw Error('Use a textured GLB under 96 MB.')
   const root=await readLocalGLB(file)
-  // P2 exports +X forward. Humanoit looks down -Z at the front of the head.
+  // P2 exports +X forward. Anime Atelier looks down -Z at the front of the head.
   if(generated)root.rotateY(-Math.PI/2)
   const dispose=o=>o.traverse(child=>{
     if(!child.isMesh)return

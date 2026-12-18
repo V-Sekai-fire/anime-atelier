@@ -1,9 +1,9 @@
-NixieFX editor components for Humanoit
+NixieFX editor components for Anime Atelier
 
-Humanoit shares its color picker, floating panels, viewport controls and
+Anime Atelier shares its color picker, floating panels, viewport controls and
 project dialogs with the NixieFX editor by Pileupp Solutions LLC.
 
-This grant covers the NixieFX UI code and styles included in Humanoit
+This grant covers the NixieFX UI code and styles included in Anime Atelier
 under src/app/nixie/ and their compiled forms. Other parts of the NixieFX
 editor, its branding and third-party dependencies are outside this grant.
 

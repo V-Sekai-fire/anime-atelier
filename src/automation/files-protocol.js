@@ -4,26 +4,26 @@ import {valid,validAsset,extensions} from '../platform/project-file.js'
 // All names are single path components in the editor's Projects folder.
 const project=z.string().max(255).refine(valid)
 const basename=z.string().min(1).max(80).refine(name=>name.trim()===name&&
-  !extensions.test(name)&&!name.toLowerCase().endsWith('.glb')&&valid(name+'.humanoit'))
+  !extensions.test(name)&&!name.toLowerCase().endsWith('.glb')&&valid(name+'.atelier'))
 const fileResult=z.strictObject({file:project})
 const preset=z.enum(['rigged','animation','game'])
 const textureSize=z.literal([512,1024,2048,4096])
 export const commands={
-  humanoit_list_projects:{
+  atelier_list_projects:{
     description:'List project filenames in the authorized Projects folder, 100 at a time. Requires project access.',
     inputSchema:z.strictObject({offset:z.int().nonnegative().optional()}),
     outputSchema:z.strictObject({files:z.array(project).max(100),nextOffset:z.int().nonnegative().nullable(),current:project.nullable()}),
     readOnly:true
   },
-  humanoit_open_project:{
+  atelier_open_project:{
     description:'Open a project or switch to its existing tab by filename including extension, in the authorized Projects folder. Leaves other tabs open.',
     inputSchema:z.strictObject({name:project}),outputSchema:fileResult
   },
-  humanoit_save_project:{
-    description:'Save the active .humanoit project in place, or supply a new name without extension for Save As. Requires project access. Existing copies are never replaced by Save As.',
+  atelier_save_project:{
+    description:'Save the active .atelier project in place, or supply a new name without extension for Save As. Requires project access. Existing copies are never replaced by Save As.',
     inputSchema:z.strictObject({name:basename.optional()}),outputSchema:fileResult
   },
-  humanoit_export:{
+  atelier_export:{
     description:'Export a new GLB to the authorized Projects folder. Supply a name without extension. Animation requires a built rig. Review any terms in the editor. Uses current editor texture size unless specified.',
     inputSchema:z.strictObject({preset,name:basename.optional(),textureSize:textureSize.optional()}),
     outputSchema:z.strictObject({file:z.string().refine(validAsset),bytes:z.int().positive(),preset,textureSize})

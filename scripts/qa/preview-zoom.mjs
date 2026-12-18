@@ -1,4 +1,4 @@
-// Run against npm run dev or set HUMANOIT_URL to a preview server.
+// Run against npm run dev or set ANIME_ATELIER_URL to a preview server.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 
@@ -8,7 +8,7 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  await page.goto(new URL('editor.html?qa=1',process.env.HUMANOIT_URL||'http://127.0.0.1:5848/').href)
+  await page.goto(new URL('editor.html?qa=1',process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/').href)
   await page.waitForFunction(()=>window.forma&&!forma.loading&&document.documentElement.dataset.ready==='true')
   const box=await page.evaluate(()=>forma.stage.renderer.domElement.getBoundingClientRect().toJSON())
   await page.mouse.move(box.x+box.width*.4,box.y+box.height*.45)
@@ -32,9 +32,9 @@ try{
   await page.getByRole('button',{name:'Eyes',exact:true}).click()
   await page.getByRole('button',{name:'Creator',exact:true}).click()
   await page.getByRole('button',{name:'Iris006'}).click()
-  await page.waitForFunction(()=>!humanoit.loading&&!document.querySelector('#app').inert)
+  await page.waitForFunction(()=>!atelier.loading&&!document.querySelector('#app').inert)
   await page.evaluate(()=>{
-    const {stage,view}=humanoit
+    const {stage,view}=atelier
     stage.setProjection(false)
     view.zoom(16.75*stage.orbit.getDistance()/stage.baseDistance,false)
     window.panTargets=[]
@@ -46,7 +46,7 @@ try{
   for(const dx of [1,2,1,0,32]){
     await page.evaluate(()=>panTargets.length=0)
     await page.mouse.move(x+dx,y)
-    const {targets,target}=await page.evaluate(()=>({targets:panTargets,target:humanoit.stage.orbit.target.toArray()}))
+    const {targets,target}=await page.evaluate(()=>({targets:panTargets,target:atelier.stage.orbit.target.toArray()}))
     assert.deepEqual(targets,[target],'Each pan should draw the new camera target once, even at 1675% zoom')
   }
   await page.mouse.up()

@@ -46,9 +46,9 @@ export function eyeMatches(a,b){
     return Array.isArray(x)?x.every((v,i)=>v===y[i]):x===y
   })))
 }
-export const eyePresetFile=(pair,name)=>({format:'humanoit.eyes/1',name:String(name).slice(0,72),eyes:checkedPair(pair)})
+export const eyePresetFile=(pair,name)=>({format:'atelier.eyes/1',name:String(name).slice(0,72),eyes:checkedPair(pair)})
 export function readEyePreset(value){
   const o=typeof value==='string'?JSON.parse(value):value
-  if(!['humanoit.eyes/1','ultrahuman.eyes/1'].includes(o?.format)||typeof o.name!=='string')bad('Choose an eye settings JSON file.')
+  if(!['atelier.eyes/1','ultrahuman.eyes/1'].includes(o?.format)||typeof o.name!=='string')bad('Choose an eye settings JSON file.')
   return eyePresetFile(o.eyes,o.name)
 }

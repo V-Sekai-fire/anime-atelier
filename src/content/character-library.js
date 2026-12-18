@@ -35,7 +35,7 @@ export async function readLibraryFile(key,signal){
 
 export function faceRecipe(item,bytes){
   const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
-  if(data?.format!=='humanoit-face-1'||data.id!==item.id||data.version!==item.version||data.head?.preset!=='neutral')
+  if(data?.format!=='atelier-face-1'||data.id!==item.id||data.version!==item.version||data.head?.preset!=='neutral')
     throw Error('Face preset does not match its package.')
   return {head:data.head,look:data.look,lighting:data.lighting}
 }

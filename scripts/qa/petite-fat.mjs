@@ -8,14 +8,14 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   const url=new URL('?qa=1&preset=asian&tab=Body&tool=Params&dynamic=0&sculpt=off',
-    process.env.HUMANOIT_URL||'http://127.0.0.1:5848/editor')
+    process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/editor')
   await page.goto(url.href)
-  await page.waitForFunction(()=>window.humanoit&&!humanoit.loading&&humanoit.model&&document.documentElement.dataset.ready==='true')
+  await page.waitForFunction(()=>window.atelier&&!atelier.loading&&atelier.model&&document.documentElement.dataset.ready==='true')
   const fat=page.getByRole('slider',{name:'Fat',exact:true})
   if(!await fat.isVisible())await page.getByText('Global',{exact:true}).click()
   await fat.scrollIntoViewIfNeeded()
   const read=()=>page.evaluate(()=>{
-    const {model,s,undo}=humanoit,v=model.values
+    const {model,s,undo}=atelier,v=model.values
     return {pins:Object.keys(s.targets),fat:model.creatorValues[27],waist:v[4],bicep:v[17],
       elbow:v[18],forearm:v[25],history:undo.length,raw:Array.from(model.raw)}
   })
@@ -26,7 +26,7 @@ try{
   await page.mouse.down()
   await page.mouse.move(x+box.width*1.2,y,{steps:1})
   await page.mouse.up()
-  await page.waitForFunction(()=>!humanoit.pending&&humanoit.model.creatorValues[27]>2.74)
+  await page.waitForFunction(()=>!atelier.pending&&atelier.model.creatorValues[27]>2.74)
   const full=await read()
   assert.deepEqual(full.pins,['27'])
   assert.equal(full.history,start.history+1)

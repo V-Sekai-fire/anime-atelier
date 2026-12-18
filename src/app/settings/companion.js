@@ -24,7 +24,7 @@ function projectFolder(signal){
     grant.hidden=!folder||projectStore.connected
     forget.hidden=!folder
   }
-  window.addEventListener('humanoit-projects-changed',refresh,{signal})
+  window.addEventListener('atelier-projects-changed',refresh,{signal})
   refresh()
   return div('mcp-pair',h('h3','','Projects folder'),name,actions,error)
 }
@@ -56,7 +56,7 @@ export function companionPage(session,change){
   const remember=toggle('Remember this connection',session.draft.rememberCompanion,value=>change('rememberCompanion',value))
   const hint=info('')
   const content=div('mcp-page',
-    div('setting-row',div('',h('h3','','Humanoit Companion'),status),action),
+    div('setting-row',div('',h('h3','','Anime Atelier Companion'),status),action),
     div('setting-check',remember,hint),
     projectFolder(signal),hair.card,results,info('Submitted AI jobs may still finish after disconnecting.'))
   let connected=false
@@ -83,7 +83,7 @@ export function companionPage(session,change){
       return div('setting-row',div('',h('h3','',title),result?.reason&&info(result.reason)),span('',label))
     }))
   }
-  window.addEventListener('humanoit-companion-changed',refresh,{signal})
+  window.addEventListener('atelier-companion-changed',refresh,{signal})
   refresh()
   return {id:'companion',title:'Companion',scope:'This browser',fields:['rememberCompanion'],content,
     aliases:'projects folder directory remember connection local server install connect hardware gpu metal cuda cpu solver safe-hair hair generation',load,dispose:()=>lifetime.abort()}

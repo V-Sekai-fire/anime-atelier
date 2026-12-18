@@ -1,4 +1,4 @@
-// Run in an isolated browser against a local Humanoit Vite server. Never connect
+// Run in an isolated browser against a local Anime Atelier Vite server. Never connect
 // to an existing profile. Set HAIR_FILE to exercise a private .hair archive.
 import {chromium} from 'playwright-core'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'

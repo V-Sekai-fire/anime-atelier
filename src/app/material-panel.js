@@ -62,7 +62,7 @@ function sourcePanel(ctx,key,item){
     download(await getAsset(file.id),file.name)
   }),'Download','link'))
   const local=source.parent===surfaces[key]?.parent
-  return section(ctx,local?'Humanoit source':'Unreal source',[summary],true)
+  return section(ctx,local?'Anime Atelier source':'Unreal source',[summary],true)
 }
 function editInstance(ctx,key,item){
   const get=s=>current(s,key)
@@ -197,7 +197,7 @@ export function materialPanel(ctx){
   },'commit',{panel:true})
   area.push(div('split',item?button('Frame slot',()=>ctx.focus(key==='Teeth'?'mouth':key==='Body'?'full':levels.includes(key)?'head':'eyes'),'Focus','secondary small'):
     button('New material',make,'Plus','secondary small'),button('Import material',()=>load(ctx,key),'Upload','secondary small')))
-  if(!item)area.push(info('Open a Humanoit material JSON file or a tagged UE 5.9 material instance (.uasset).'))
+  if(!item)area.push(info('Open an Anime Atelier material JSON file or a tagged UE 5.9 material instance (.uasset).'))
   if(!item&&Object.hasOwn(surfaces,key)){
     const label=!m.items.EyeShell&&!m.items.LacrimalFluid?'Use Creator eye surfaces':'Use Creator '+slotTitle[key].toLowerCase()
     area.push(button(label,()=>ctx.task('Fitting eye surfaces…',async()=>{

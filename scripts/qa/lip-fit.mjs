@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core'
 import {unzipSync} from 'fflate'
 import {readFile} from 'node:fs/promises'
 
-const base=new URL(process.env.HUMANOIT_URL||'http://127.0.0.1:5848/')
+const base=new URL(process.env.ANIME_ATELIER_URL||'http://127.0.0.1:5848/')
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
   const page=await browser.newPage({viewport:{width:1310,height:850},serviceWorkers:'block'})

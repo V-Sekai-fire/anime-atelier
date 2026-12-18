@@ -45,7 +45,7 @@ jobs:
         run: |
           shopt -s nullglob
           mkdir -p dist
-          mv out/humanoit-* dist/
+          mv out/atelier-* dist/
           ls -l dist
           test -n "$(ls -A dist)" || { echo 'no archives collected from out/' >&2; exit 1; }
       # A tag publishes the versioned release. A manual run publishes the same

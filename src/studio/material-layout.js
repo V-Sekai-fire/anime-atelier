@@ -32,6 +32,6 @@ function visible(key,i){
 }
 export const catalog=Object.fromEntries(slotKeys.map(key=>[key,{
   slot:binding(key),
-  material:'Humanoit/'+(key==='Teeth'?'Enamel and gums':slotTitle[key]),
+  material:'Anime Atelier/'+(key==='Teeth'?'Enamel and gums':slotTitle[key]),
   levels:levels.filter((_,i)=>visible(key,i))
 }]))

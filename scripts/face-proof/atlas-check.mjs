@@ -1,4 +1,4 @@
-// Run from Humanoit with node scripts/face-proof/atlas-check.mjs <PNG path> [original OBJ directory].
+// Run from Anime Atelier with node scripts/face-proof/atlas-check.mjs <PNG path> [original OBJ directory].
 // The second row, when supplied, compares our embedded mesh to the matching original files.
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright-core'
@@ -57,7 +57,7 @@ if(process.argv[3]){
   }
   models.push({title:'BodyParts3D 4.0 · Source',bones:original})
 }
-models.push({title:'Humanoit · Compact atlas',bones:Object.fromEntries(Object.entries(bits).map(([k,v])=>
+models.push({title:'Anime Atelier · Compact atlas',bones:Object.fromEntries(Object.entries(bits).map(([k,v])=>
   [k,{positions:Array.from(v.positions),triangles:Array.from(v.triangles)}]))})
 
 const browser=await chromium.launch({channel:'chrome',headless:true})

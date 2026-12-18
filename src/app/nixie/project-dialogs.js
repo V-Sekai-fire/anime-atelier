@@ -1,5 +1,5 @@
 // Adapted from NixieFX src/editor/projects/ProjectWorkspace.tsx.
-// Keep the launcher, project rows and forms native to Humanoit's dialog stack.
+// Keep the launcher, project rows and forms native to Anime Atelier's dialog stack.
 import {catalog,chooseFolder,projectStore} from '../project-catalog.js'
 import {h,span,div,icon,tool,button,attr,readFile} from '../ui.js'
 import {showAbout} from '../about.js'
@@ -58,8 +58,8 @@ function folderControls(dialog,error,onChange){
     label.textContent=name?'Change Projects folder':'Choose Projects folder'
   }
   const sync=()=>{update();onChange()}
-  window.addEventListener('humanoit-projects-changed',sync)
-  dialog.addEventListener('close',()=>window.removeEventListener('humanoit-projects-changed',sync))
+  window.addEventListener('atelier-projects-changed',sync)
+  dialog.addEventListener('close',()=>window.removeEventListener('atelier-projects-changed',sync))
   update()
   return panel
 }
@@ -85,10 +85,10 @@ export function saveAs(name,submit,message=''){
   const cancel=button('Cancel',()=>dialog.close(),'','pg-btn')
   save.type='submit'
   field.value=name
-  const basename=()=>field.value.trim().replace(/\.humanoit$/i,'').trim()
+  const basename=()=>field.value.trim().replace(/\.atelier$/i,'').trim()
   field.oninput=()=>{
     const filename=basename()
-    path.textContent=projectStore.folder?projectStore.folder+(filename||'Untitled')+'.humanoit':'Choose where to save this project.'
+    path.textContent=projectStore.folder?projectStore.folder+(filename||'Untitled')+'.atelier':'Choose where to save this project.'
     save.disabled=!filename||projectStore.connected===false
   }
   field.oninput()
@@ -123,7 +123,7 @@ export function saveAs(name,submit,message=''){
 export function launcher({closed=false,open}){
   const create=()=>open({fresh:true})
   async function importFile(){
-    const external=await readFile('.humanoit,.ultrahuman,.forma,.zip,.json')
+    const external=await readFile('.atelier,.ultrahuman,.forma,.zip,.json')
     return external&&open({external})
   }
   const dialog=attr(h('dialog','pg-project-launcher'),{'aria-label':'Project launcher'})
@@ -172,9 +172,9 @@ export function launcher({closed=false,open}){
   const library=button('Browser saves',()=>refresh('browser'),'Library','link')
   const actions={recent,templates,browser:library,folder:directory}
   const aside=h('aside','pg-welcome-aside',
-    div('pg-welcome-brand',attr(h('img'),{src:'./humanoit.png',alt:'',width:44,height:44}),
-      span('pg-welcome-brand-text',span('pg-welcome-brand-name','Humanoit'),span('pg-welcome-brand-sub','Character editor'))),
-    button('About Humanoit',showAbout,'Info','link about-link'),
+    div('pg-welcome-brand',attr(h('img'),{src:'./atelier.png',alt:'',width:44,height:44}),
+      span('pg-welcome-brand-text',span('pg-welcome-brand-name','Anime Atelier'),span('pg-welcome-brand-sub','Character editor'))),
+    button('About Anime Atelier',showAbout,'Info','link about-link'),
     div('pg-welcome-start',span('pg-welcome-section-label','Start'),
       start('New Project','Start with a fresh character','FilePlus2',()=>run(create),true),
       directory,templates,recent),
@@ -214,7 +214,7 @@ export function launcher({closed=false,open}){
     }
     if(!projects.length)body.replaceChildren(div('pg-welcome-empty',span('pg-welcome-empty-icon',icon('FolderOpen')),
       span('pg-welcome-empty-title',source==='browser'?'No browser saves':source==='folder'?'No projects in this folder':'No projects yet'),
-      span('pg-welcome-empty-desc',source==='folder'?'Choose a folder containing .humanoit, .ultrahuman or .forma files.':source==='browser'?'Save a preset in the editor to keep a copy here.':'Create a project or import a file, then save it to your workspace.')))
+      span('pg-welcome-empty-desc',source==='folder'?'Choose a folder containing .atelier, .ultrahuman or .forma files.':source==='browser'?'Save a preset in the editor to keep a copy here.':'Create a project or import a file, then save it to your workspace.')))
     else if(!selected)body.replaceChildren(div('pg-welcome-nomatch',icon('Search'),'No matching projects',
       button('Clear search',()=>clear.click(),'','pg-btn')))
     else body.replaceChildren(list)
