@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    name: ${{ matrix.platform }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            arch: x64
+            runner: ubuntu-latest
+          - platform: win32
+            arch: x64
+            runner: ubuntu-latest
+          - platform: darwin
+            arch: arm64
+            runner: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build:web
+      - name: Package the desktop application
+        run: node scripts/package-app.mjs --platform ${{ matrix.platform }} --arch ${{ matrix.arch }}
+      # The archives and the SHA-256 files the packer writes beside them both
+      # ship, so a download can be checked. An empty dist/ fails here rather
+      # than publishing a release with no files.
+      - name: Collect the archives
+        shell: bash
+        run: |
+          shopt -s nullglob
+          mkdir -p dist
+          mv out/humanoit-* dist/
+          ls -l dist
+          test -n "$(ls -A dist)" || { echo 'no archives collected from out/' >&2; exit 1; }
+      # A tag publishes the versioned release. A manual run publishes the same
+      # archives as a prerelease of the commit it built, instead of building
+      # files nobody can download.
+      - name: Publish the release
+        uses: softprops/action-gh-release@01570a1f39cb168c169c802c3bceb9e93fb10974 # v2.1.0
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('dev-{0}', github.sha) }}
+          name: ${{ github.ref_name }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/') }}
+          files: dist/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
