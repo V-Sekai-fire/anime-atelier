@@ -225,7 +225,7 @@ async function macos({ tree,version,work,out,arch}){
   }
   const source=signing.identity?bundle:tree
   rmSync(zip,{force:true})
-  execFileSync('zip',['-q','-r','--symlinks','--times',zip,basename(source)],{cwd:dirname(source)})
+  execFileSync('zip',['-q','-r','--symlinks',zip,basename(source)],{cwd:dirname(source)})
 
   // Notarise the ZIP Squirrel.Mac will download, then staple the ticket onto
   // the bundle so an updated app can be verified offline.
@@ -239,7 +239,7 @@ async function macos({ tree,version,work,out,arch}){
     execFileSync('xcrun',['stapler','staple',join(staple,basename(source))],{stdio:'inherit'})
     execFileSync('xcrun',['stapler','validate',join(staple,basename(source))],{stdio:'inherit'})
     rmSync(zip,{force:true})
-    execFileSync('zip',['-q','-r','--symlinks','--times',zip,basename(source)],{cwd:staple})
+    execFileSync('zip',['-q','-r','--symlinks',zip,basename(source)],{cwd:staple})
   }
   const rows=[await publish(out,basename(zip),'mac')]
   const entry={
