@@ -45,6 +45,15 @@ jobs:
           nix develop --command sh -c 'command -v uv' >/dev/null \
             || { echo "uv is declared in flake.nix but missing from the shell" >&2; exit 1; }
 
+      - name: Documentation and Python style
+        run: |
+          npm ci >/dev/null 2>&1 || true
+          nix develop --command node scripts/docs-check.mjs
+          nix develop --command bash -c '
+            black --check $(git ls-files "*.py")
+            flake8 $(git ls-files "*.py")
+          '
+
       # The same checks the standalone CI job used to run, from inside the
       # toolchain the flake declares: no second workflow, no second Node.
       - name: The checks in the dev shell
