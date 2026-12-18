@@ -1,6 +1,5 @@
 # SPDX-FileCopyrightText: 2026 chibifire
 # SPDX-License-Identifier: MIT
-# SPDX-License-Identifier: MIT
 #
 # Anime Atelier in Nix: a dev shell, the static editor, the Companion and the
 # desktop shell, plus a NixOS module that runs the editor and Companion as
