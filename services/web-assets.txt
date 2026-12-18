@@ -1,5 +1,3 @@
-# SPDX-FileCopyrightText: 2026 chibifire
-# SPDX-License-Identifier: MIT
 body/LICENSE.txt
 body/NOTICE.txt
 hair-bust/lime-back.png
