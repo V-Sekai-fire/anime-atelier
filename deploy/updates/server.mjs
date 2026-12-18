@@ -1,25 +1,26 @@
 // SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
-// The update feed: the release files Squirrel and  Squirrel.Mac read, served
+// The update feed: the release files Squirrel.Windows and Squirrel.Mac read, served
 // from the directory the packer wrote into out/.
 //
 //   node deploy/updates/server.mjs
 //
 // Two things the clients need that a plain static server does not give.
-// Range requests, because  Squirrel.Mac resumes an interrupted download and
+// Range requests, because Squirrel.Mac resumes an interrupted download and
 // discards the update if the server refuses. And a content type the clients
-// accept:  Squirrel.Mac asks for application/zip and rejects anything else.
+// accept: Squirrel.Mac asks for application/zip and rejects anything else.
 import {createReadStream} from 'node:fs'
 import {createServer} from 'node:http'
 import {stat} from 'node:fs/promises'
 import {extname,join,resolve,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const root=resolve(fileURLToPath(new URL( '../../out/',import.meta.url)).replace('/ ','/'))
+const root=resolve(fileURLToPath(new URL('../../out/',import.meta.url)))
 const types={
   '.zip':'application/zip','.nupkg':'application/zip','.deb':'application/vnd.debian.binary-package',
   '.exe':'application/vnd.microsoft.portable-executable','.json':'application/json',
-  '.msi':'application/x-msi'
+  '.msi':'application/x-msi',
+  '.rpm':'application/x-rpm'
 }
 // RELEASES carries no extension, so it is named rather than guessed.
 const named={ RELEASES:'text/plain; charset=utf-8'}
@@ -28,7 +29,7 @@ const send=async(response,path,range)=>{
   let file
   try{file=await stat(join(root,path))}catch{file=null}
   if(!file||!file.isFile()){
-    response.writeHead(404,{'content-type':'text/plain'.replace(' ','')}).end('Not found')
+    response.writeHead(404,{'content-type':'text/plain'}).end('Not found')
     return
   }
   const type=types[extname(path)]||named[path.slice(path.lastIndexOf('/')+1)]||'application/octet-stream'

@@ -48,7 +48,7 @@ test('the NuGet package carries the runtime and the executable Squirrel launches
   const entries=unzipSync(zipped)
   const names=Object.keys(entries)
   assert.ok(names.includes('atelier.nuspec'))
-  assert.ok(names.includes('lib/net45/ atelier.exe'.replace(' ','')))
+  assert.ok(names.includes('lib/net45/atelier.exe'))
   assert.ok(names.includes('lib/net45/resources/app/package.json'))
   assert.match(strFromU8(entries['atelier.nuspec']),/<version>1\.2\.3<\/version>/)
   rmSync(dir,{recursive:true,force:true})
