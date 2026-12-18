@@ -10,7 +10,7 @@
 import {createWriteStream} from 'node:fs'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
-import {chmodSync,mkdirSync,renameSync,rmSync,readFileSync,statSync,writeFileSync} from 'node:fs'
+import {chmodSync,mkdirSync,renameSync,rmSync,readFileSync,readdirSync,symlinkSync,statSync,writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {dirname,join,resolve} from 'node:path'
@@ -22,8 +22,18 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..')
 // Pinned: a new Electron is a change someone reviews, not a surprise in a release.
 const electron='45.8.2'
 
+// AppImage packaging runs through the pinned appimagetool, verified against the
+// SHA-256 the release publishes. A new appimagetool is a change someone reviews.
+const appimageTool={
+  version:'1.9.1',
+  x64:{file:'appimagetool-x86_64.AppImage',
+       sha256:'ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0'},
+  arm64:{file:'appimagetool-aarch64.AppImage',
+         sha256:'f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158'}
+}
+
 const targets={
-  linux:{os:'linux',arch:{x64:'x64',arm64:'arm64'},suffix:'linux',tool:'tar'},
+  linux:{os:'linux',arch:{x64:'x64',arm64:'arm64'},suffix:'linux',tool:'appimage'},
   win32:{os:'win32',arch:{x64:'x64',arm64:'arm64'},suffix:'win32',tool:'zip'},
   darwin:{os:'darwin',arch:{x64:'x64',arm64:'arm64'},suffix:'darwin',tool:'zip'}
 }
@@ -49,6 +59,58 @@ async function sha256(file){
 // The files the running application needs. node_modules is included because the
 // Companion's services and the MCP server import real packages.
 const carried=['package.json','vite.config.js','src','services','companion','deploy','mcp','electron','public','scripts','node_modules']
+
+// Linux ships an AppImage: the Electron runtime, the staged application and a
+// desktop entry in one file, which runs from anywhere without an installer.
+async function makeAppImage({work,runtime,artifact,arch}){
+  const app=join(work,'AppDir')
+  const lib=join(app,'usr','lib','humanoit')
+  mkdirSync(join(app,'usr','bin'),{recursive:true})
+  mkdirSync(lib,{recursive:true})
+  const entries=readdirSync(runtime)
+  // The flat runtime becomes usr/lib/humanoit. Electron looks for its resources
+  // and its shared libraries beside the executable, and the official build
+  // reaches them through an $ORIGIN runpath, so the two travel together.
+  for(const entry of entries)renameSync(join(runtime,entry),join(lib,entry))
+  // The launcher is named for Electron; the application is not.
+  renameSync(join(lib,'electron'),join(lib,'humanoit'))
+  chmodSync(join(lib,'humanoit'),0o755)
+  // Without the setuid bit the sandbox helper cannot start and Electron exits
+  // at launch on a system without unprivileged user namespaces.
+  if(entries.includes('chrome-sandbox'))chmodSync(join(lib,'chrome-sandbox'),0o4755)
+  // What the desktop entry runs. A relative link keeps the AppImage working
+  // from the mount point it is given at run time.
+  symlinkSync('../lib/humanoit/humanoit',join(app,'usr','bin','humanoit'))
+  const appRun=join(app,'AppRun')
+  writeFileSync(appRun,'#!/bin/sh\n'+
+    'HERE="$(dirname "$(readlink -f \"$0\")")"\n'+
+    'exec "$HERE/usr/lib/humanoit/humanoit" "$@"\n')
+  chmodSync(appRun,0o755)
+  writeFileSync(join(app,'humanoit.desktop'),
+    '[Desktop Entry]\n'+
+    'Type=Application\n'+
+    'Name=Humanoit\n'+
+    'Comment=Anime Atelier editor and Companion\n'+
+    'Exec=humanoit\n'+
+    'Icon=humanoit\n'+
+    'Categories=Graphics;\n'+
+    'Terminal=false\n')
+  const icon=join(root,'public','humanoit.png')
+  execFileSync('cp',[icon,join(app,'humanoit.png')])
+
+  const tool=appimageTool[arch]
+  if(!tool)throw Error('No appimagetool for '+arch)
+  const toolFile=join(work,tool.file)
+  await download('https://github.com/AppImage/appimagetool/releases/download/'+
+    appimageTool.version+'/'+tool.file,toolFile)
+  const digest=await sha256(toolFile)
+  if(digest!==tool.sha256)throw Error('appimagetool checksum mismatch: '+digest+' != '+tool.sha256)
+  chmodSync(toolFile,0o755)
+  // A build runner has no FUSE, so the tool unpacks itself and runs from there.
+  execFileSync(toolFile,['--appimage-extract-and-run',app,artifact],
+    {cwd:work,env:{...process.env,ARCH:arch==='arm64'?'aarch64':'x86_64'}})
+  if(!statSync(artifact).size)throw Error('The AppImage is empty: '+artifact)
+}
 
 export async function packageApp({platform='linux',arch='x64',out=join(root,'out')}={}){
   const target=targets[platform]
@@ -134,8 +196,9 @@ export async function packageApp({platform='linux',arch='x64',out=join(root,'out
   },null,2)+'\n')
 
   const artifact=join(out,'humanoit-'+version+'-'+platform+'-'+target.arch[arch]+
-    (platform==='darwin'?'.zip':platform==='win32'?'.zip':'.tar.gz'))
-  // Linux and Windows keep the flat runtime under app/; macOS keeps its .app.
+    (platform==='linux'?'.appimage':'.zip'))
+  // Linux keeps its flat runtime inside the AppImage; Windows keeps it under
+  // app/; macOS keeps its .app.
   if(platform!=='darwin')renameSync(join(work,'extracted'),join(work,'app'))
 
   if(platform==='darwin'){
@@ -145,7 +208,7 @@ export async function packageApp({platform='linux',arch='x64',out=join(root,'out
     // of the archive, with resources/app inside them.
     execFileSync('zip',['-q','-r',artifact,'.','-x','*.zip','SHASUMS256.txt'],{cwd:join(work,'app')})
   }else{
-    execFileSync('tar',['-czf',artifact,'-C',work,'app'],{cwd:work})
+    await makeAppImage({work,runtime:join(work,'app'),artifact,arch,target,version})
   }
   rmSync(work,{recursive:true,force:true})
   const bytes=statSync(artifact).size

@@ -64,3 +64,28 @@ jobs:
           nix develop --command npm run test:public
           nix develop --command npm run build:web
           nix develop --command npm run packages:audit
+
+  # The release workflow only runs on a tag, so the Linux package it publishes
+  # would first be built by whoever cuts the release. Building it here means the
+  # AppImage is proven on every pull request.
+  desktop-app:
+    name: Linux desktop application
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build:web
+      - name: Package the application
+        run: node scripts/package-app.mjs --platform linux --arch x64
+      # A directory or an error page packed as .appimage would pass the build
+      # above, so ask the file what it is.
+      - name: The result is an AppImage
+        run: |
+          ls -l out/*.appimage
+          file out/*.appimage | tee /dev/stderr | grep -q 'AppImage'
