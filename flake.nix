@@ -102,10 +102,12 @@
         {
           default = {
             type = "app";
-            program = pkgs.writeShellScript "atelier-installers" ''
+            # writeShellScript is a derivation; an app's program has to be a
+            # string path, so the script is named inside its bin directory.
+            program = "${pkgs.writeShellScriptBin "atelier-installers" ''
               export PATH="${tools}:$PATH"
               exec npm run package:installers -- "$@"
-            '';
+            ''}/bin/atelier-installers";
           };
           installers = self.apps.${system}.default;
         }
