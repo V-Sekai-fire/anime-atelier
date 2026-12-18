@@ -21,8 +21,11 @@ import {basename,dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {strToU8,zipSync} from 'fflate'
 
-import {appId,appVersion,feed,metadata,product,root,slug} from './identifiers.mjs'
+import {appId,appVersion,feed,maintainer,metadata,product,root,site,slug} from './identifiers.mjs'
 import {download,packageApp,sha256,stageApp} from './package-app.mjs'
+import {buildIcon} from './make-icon.mjs'
+import {buildRpm,writeRpm} from './make-rpm.mjs'
+import {stamp} from './stamp-pe.mjs'
 
 // The Squirrel toolchain ships inside this package: the release CLI, the Mono
 // build of the same CLI, the Setup.exe bootstrapper and rcedit. Pinned and
@@ -133,7 +136,7 @@ async function windows({tree,version,work,out,arch}){
   const exe=join(tree,slug+'.exe')
   // Squirrel launches the executable by name, so the runtime has to be named
   // for the product before the package is built.
-  if(!readdirSync(tree).includes(slug+'.exe'))throw Error(' The staged runtime has no '+slug+'.exe'.trim())
+  if(!readdirSync(tree).includes(slug+'.exe'))throw Error('The staged runtime has no '+slug+'.exe')
   // The icon and the version go into the executable itself, so the taskbar,
   // the shortcut and the Details tab all agree. This is a JavaScript PE edit,
   // so it runs the same way on every platform.
@@ -288,9 +291,9 @@ async function linux({tree,version,work,out,arch}){
     ' Section: graphics\n'+
     ' Priority: optional\n'+
     ' Architecture: '+arches.linux[arch]+'\n'+
-    ' Maintainer: '+metadata.owners+' <'+new URL(feed).hostname+'>\n'+
+    ' Maintainer: '+maintainer+'\n'+
     ' Installed-Size: '+installed+'\n'+
-    ' Homepage: '+new URL(feed).origin+'\n'+
+    ' Homepage: '+site+'\n'+
     ' Description: '+metadata.title+'\n'+
     ' '+metadata.description+'\n')
   // The sandbox helper has to be root-owned and setuid before Chromium will
@@ -300,6 +303,8 @@ async function linux({tree,version,work,out,arch}){
     'chown root:root /usr/lib/'+slug+'/chrome-sandbox\n'+
     'chmod 4755 /usr/lib/'+slug+'/chrome-sandbox\n')
   chmodSync(join(control,'postinst'),0o755)
+  // RPM takes the scriptlet as a header string, so the same file is read back.
+  writeFileSync(join(work,'postinst.sh'),readFileSync(join(control,'postinst')))
 
   const deb=join(out,slug+'-'+version+'-linux-'+targetArch(arch)+'.deb')
   // ar appends to an archive that already exists, so a rebuild would stack a
@@ -311,10 +316,28 @@ async function linux({tree,version,work,out,arch}){
   execFileSync('tar',['-cJf',controlTar,'-C',stage,'DEBIAN'])
   writeFileSync(join(work,'debian-binary'),'2.0\n')
   execFileSync('ar',['qc',deb,join(work,'debian-binary'),controlTar,data],{cwd:work})
-  return [await publish(out,basename(deb),'linux')]
+
+  // The .rpm is the same tree in the Fedora container: a lead, a signature
+  // header, a main header and a cpio payload. The DEBIAN control directory is
+  // not part of an RPM, so the staged tree loses it first.
+  rmSync(join(stage,'DEBIAN'),{recursive:true,force:true})
+  const built=buildRpm({stage,version,arch:rpmArch(arch),
+    product:metadata.id,
+    summary:metadata.title,description:metadata.description,
+    maintainer:maintainer,
+    license:metadata.license,
+    postin:readFileSync(join(work,'postinst.sh'),'utf8')})
+  const rpm=join(out,slug+'-'+version+'-1.'+rpmArch(arch)+'.rpm')
+  rmSync(rpm,{force:true})
+  writeRpm(rpm,built)
+  return [await publish(out,basename(deb),'linux'),
+          await publish(out,basename(rpm),'linux')]
 }
 
 function targetArch(arch){return arches.linux[arch]}
+
+// Debian and RPM name the same machines differently.
+function rpmArch(arch){return arch==='arm64'?'aarch64':'x86_64'}
 
 export async function packageSquirrel({platform='win32',arch='x64',out=join(root,'out'),version=appVersion()}={}){
   const {tree,work}=await stageApp({platform,arch,out,version})
