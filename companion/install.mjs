@@ -5,6 +5,7 @@ import {cp,lstat,mkdir,mkdtemp,readFile,realpath,rename,rm,rmdir} from 'node:fs/
 import {homedir,tmpdir} from 'node:os'
 import {basename,dirname,join} from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
+import {dataHome} from '../services/paths.mjs'
 
 const windows=process.platform==='win32'
 const quote=value=>"'"+value.replaceAll("'",windows?"''":"'\\''")+"'"
@@ -82,7 +83,7 @@ async function install(root){
 async function start(){
   const [major,minor]=process.versions.node.split('.').map(Number)
   if(major<22||major===22&&minor<12)throw Error('Install Node.js 22.12 or later and try again.')
-  const root=join(homedir(),'Anime Atelier','Companion')
+  const root=join(dataHome(),'Companion')
   const restart=/^[a-f0-9]{16}$/.test(basename(source))&&dirname(source)===await realpath(root)
   const installerHash=digest(await readFile(entry))
   const release=restart?source:await install(root)

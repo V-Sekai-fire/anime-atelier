@@ -24,7 +24,7 @@ Anime Atelier generates both tooth arches, gums and enamel colors locally for th
 
 Petite’s authored measurements and clothing designs remain in the source tree. Companion prepares the underlying mesh and rig.
 
-- The install command uses a compatible Node.js if available. Otherwise it downloads and verifies a private runtime under `~/atelier/Tools`. If character files are missing, Companion sets up its own Python 3.12 environment with NumPy and SciPy. The shading bake runs in JavaScript without a compiler.
+- The install command uses a compatible Node.js if available. Otherwise it downloads and verifies a private runtime under `~/anime atelier/Tools`. If character files are missing, Companion sets up its own Python 3.12 environment with NumPy and SciPy. The shading bake runs in JavaScript without a compiler.
 - Automatic character tool setup targets macOS 14 or newer on Apple silicon and Intel, Windows 10 or newer on x64, and Linux x64. The Linux Python wheels require glibc 2.27 or newer. The Node runtime has its own system requirements.
 - To check the conversion tools offline, use Companion’s Node executable and run `node services/character-tools/setup.mjs --check` from the installed release directory. Developers can set `ANIME_ATELIER_CHARACTER_PYTHON` to the absolute path of a compatible interpreter before starting Companion.
 - `ANIME_ATELIER_EPIC_ROOT` is an explicit developer override to mount a prepared pack directly for testing. The normal Companion launch uses its own folders.
@@ -35,7 +35,7 @@ After `npm ci`, run `npm run packages:check` to verify the active Companion inst
 
 Use `npm run packages:import -- "/path/to/pack"` for a complete source pack or `npm run packages:import-parts -- "/path/to/pack"` for an authorized subset. Both copy verified files into a **new** Epic source directory. An optional second argument selects another new destination. They reject linked files and existing destinations. Preserve the original files and notices.
 
-Companion installs to `~/atelier/PrivateAssets/Companion/Imported` and `~/atelier/PrivateAssets/Companion/Packages`. The latter can be overridden with `ANIME_ATELIER_PACKAGES_ROOT`. The verified input cache is `character-5.9/sources`. Each converter writes to private staging and verifies its results before replacing a group. Close the editor and Companion before moving installed data. The separate portrait hair folder is described in the [Companion guide](companion.md#optional-models-and-solvers).
+Companion installs to `~/anime Atelier/PrivateAssets/Companion/Imported` and `~/anime Atelier/PrivateAssets/Companion/Packages`. The latter can be overridden with `ANIME_ATELIER_PACKAGES_ROOT`. The verified input cache is `character-5.9/sources`. Each converter writes to private staging and verifies its results before replacing a group. Close the editor and Companion before moving installed data. The separate portrait hair folder is described in the [Companion guide](companion.md#optional-models-and-solvers).
 
 ## File Inventory
 
@@ -66,7 +66,7 @@ The [catalog](../services/package-catalog.mjs) describes groups and managed sour
 
 Open **Settings → Integrations → Packages → External packages → After Hours textile detail** to check this computer. The maps are private outputs of Google Nano Banana from user-supplied material swatches. Only use an authorized local copy. Keep the reference images, maps and previews made with them out of Git, static builds and installers. There is no public download.
 
-With the editor source checkout, run `node scripts/packages.mjs import-textiles /path/to/verified-maps`. The folder must contain `canvas.png`, `crepe.png`, `denim.png`, `flannel.png`, `fleece.png`, `jersey.png`, `leather.png`, `wool.png` and `woven.png` matching the byte counts and SHA-256 digests in [the inventory](../services/pack-files.json). Import checks every file and creates only `Addons/textiles` under the local pack (normally `~/atelier/PrivateAssets/Epic`). It refuses to replace an existing set. A Companion using a separate read-only pack can mount the same relative folder.
+With the editor source checkout, run `node scripts/packages.mjs import-textiles /path/to/verified-maps`. The folder must contain `canvas.png`, `crepe.png`, `denim.png`, `flannel.png`, `fleece.png`, `jersey.png`, `leather.png`, `wool.png` and `woven.png` matching the byte counts and SHA-256 digests in [the inventory](../services/pack-files.json). Import checks every file and creates only `Addons/textiles` under the local pack (normally `~/anime Atelier/PrivateAssets/Epic`). It refuses to replace an existing set. A Companion using a separate read-only pack can mount the same relative folder.
 
 Save and reopen the workspace after import. Companion serves each verified map only when requested. A missing or invalid map leaves that material’s procedural surface available. Run `npm run packages:check` for a detailed integrity report. On older installations, update Companion to recognize this package.
 
@@ -124,7 +124,7 @@ Local packages need no site or Companion change. For a reviewed catalog release,
 
 ### Maintaining a Release
 
-1. Confirm redistribution rights and update notices. Keep source images outside Git, the website build and installer. For Porcelain place only `color.png`, `gray.png` and `normal.png` in `~/atelier/PrivateAssets/Epic/Addons/skin/porcelain/`.
+1. Confirm redistribution rights and update notices. Keep source images outside Git, the website build and installer. For Porcelain place only `color.png`, `gray.png` and `normal.png` in `~/anime Atelier/PrivateAssets/Epic/Addons/skin/porcelain/`.
 2. Pin sizes and SHA-256 in [pack-files.json](../services/pack-files.json). Register a stable ID, version, ordered keys, publisher, terms, dependencies and manifest revision in [content-catalog.mjs](../services/content-catalog.mjs). The revision is the UTF-8 length and SHA-256 of `contentManifest(item)`, joined with a hyphen. Keep old IDs, pins and object keys for existing projects. Mark only cleared entries distributable. A `skin` item with three 2048 × 2048 PNGs ordered color, grayscale, normal automatically supplies the two relief options in the skin selector. Reserve its ID and the same ID with the `-gray` suffix.
 3. Run `npm run library:import -- porcelain` for local Companion. Run `npm run library:publish -- porcelain --dry-run` to verify the complete package offline. Neither command publishes anything.
 4. For an approved release, `npm run library:publish -- porcelain` uploads only pinned files to the private Railway companion bucket under `library/`, verifies each by reading it back, then publishes the manifest. Release the site with its matching allowlist, and the updated Companion for the initial rollout. The server streams only listed objects from `https://atelier.chibifire.com/library/<sha256>`. Each new catalog still needs a site release. Compatible data additions reuse the same Companion.

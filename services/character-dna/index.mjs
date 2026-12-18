@@ -10,6 +10,7 @@ import {conversionEnv,verifiedPython} from '../character-tools/python.mjs'
 import {pythonFailure,verifiedOutput} from '../character-tools/results.mjs'
 import pins from '../character-pins.json' with {type:'json'}
 import recipe from './recipe.json' with {type:'json'}
+import {dataHome} from '../services/paths.mjs'
 
 const script=fileURLToPath(new URL('./convert.py',import.meta.url))
 
@@ -18,7 +19,7 @@ function runDna(args,{cwd,signal,input}){
   const configured=verifiedPython()||process.env.ANIME_ATELIER_CHARACTER_PYTHON
   if(configured&&!isAbsolute(configured))throw Error('ANIME_ATELIER_CHARACTER_PYTHON requires an absolute path.')
   const win=process.platform==='win32'
-  const venv=join(homedir(),'Anime Atelier','PrivateAssets','Models','Momentum','venv',win?'Scripts/python.exe':'bin/python')
+  const venv=join(dataHome(),'PrivateAssets','Models','Momentum','venv',win?'Scripts/python.exe':'bin/python')
   const python=configured||(existsSync(venv)?venv:win?'python.exe':'python3')
   const env={PATH:process.env.PATH,HOME:cwd,TMPDIR:cwd,LANG:'en_US.UTF-8'}
   if(win)Object.assign(env,{SystemRoot:process.env.SystemRoot,USERPROFILE:cwd,TEMP:cwd,TMP:cwd})

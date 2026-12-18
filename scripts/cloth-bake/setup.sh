@@ -2,7 +2,7 @@
 # The source tree contains the Python modules and verified NeDO checkpoint.
 # pip builds only the native accelerator from the same pinned checkout.
 set -eu
-root=${FORMA_NEDO_HOME:-"$HOME/.local/share/ultrahuman/cloth-bake"}
+root=${FORMA_NEDO_HOME:-"${XDG_DATA_HOME:-$HOME/.local/share}/anime atelier/cloth-bake"}
 scripts=$(CDPATH='' cd "$(dirname "$0")" && pwd)
 machine=$(uname -s)-$(uname -m)
 export NEDO_PATH="$root/source" PYTHONNOUSERSITE=1
