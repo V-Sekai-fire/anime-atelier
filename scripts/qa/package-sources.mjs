@@ -6,21 +6,13 @@ import {characterSourceUrl} from '../../services/character-download.mjs'
 import {managed} from '../../services/package-catalog.mjs'
 import {anatomyArchive} from '../../services/anatomy-source.mjs'
 import pins from '../../services/character-pins.json' with {type:'json'}
-import {pythonTargets} from '../../services/managed-python.mjs'
+import {version,pythonTargets} from '../../services/managed-python.mjs'
 
 const sources=new Map()
 for(const item of Object.values(pins.inputs))
   sources.set(characterSourceUrl(item),item.compressed)
 for(const item of Object.values(managed))
   sources.set(item.url,item.url===anatomyArchive.url?anatomyArchive.bytes:item.bytes)
-for(const {wheels} of Object.values(pythonTargets)){
-  const spec=await readFile(new URL('../../services/character-tools/'+wheels+'.txt',import.meta.url),'utf8')
-  for(const line of spec.trim().split(/\r?\n/)){
-    const url=new URL(line.split(' ')[0])
-    if(url.origin!=='https://files.pythonhosted.org')throw Error('Unexpected wheel host')
-    sources.set(url.href,null)
-  }
-}
 
 async function check(url,expected){
   const response=await fetch(url,{method:'HEAD',redirect:'error',headers:{'accept-encoding':'identity'},
@@ -47,4 +39,44 @@ async function worker(){
   }
 }
 await Promise.all(Array.from({length:4},worker))
-console.log('Checked '+sources.size+' editor package and Python wheel URLs with HEAD.')
+console.log('Checked '+sources.size+' editor package URLs with HEAD.')
+
+// The pinned pixi installer: a GitHub release asset that redirects to a CDN, so
+// follow the redirect and confirm the exact byte count.
+let pixiChecked=0
+for(const target of Object.values(pythonTargets)){
+  const url='https://github.com/prefix-dev/pixi/releases/download/v'+version+'/'+target.archive
+  try{
+    const response=await fetch(url,{method:'HEAD',signal:AbortSignal.timeout(15000)})
+    const length=response.headers.get('content-length')
+    if(response.status!==200)throw Error('HTTP '+response.status)
+    if(length!==null&&Number(length)!==target.size)throw Error('Expected '+target.size+' bytes, received '+length)
+    pixiChecked++
+  }catch(error){console.error(url+' · '+error.message);process.exitCode=1}
+}
+console.log('Checked '+pixiChecked+' pixi installer archives with HEAD.')
+
+// The committed pixi locks: every package must come from a trusted host and
+// carry a sha256, so the installer verifies each download. The hashes are the
+// real integrity check; this proves the pins resolve to allowed sources.
+const hosts={conda:'https://conda.anaconda.org/conda-forge/',
+  pypi:['https://files.pythonhosted.org/','https://download.pytorch.org/','https://download-r2.pytorch.org/']}
+const locks=['services/character-tools/pixi.lock','services/hair-python/pixi.lock','services/hair-python/cuda/pixi.lock']
+let packages=0
+for(const path of locks){
+  const text=await readFile(new URL('../../'+path,import.meta.url),'utf8')
+  let kind=null
+  for(const raw of text.split(/\r?\n/)){
+    const m=raw.match(/^- (conda|pypi):\s+(\S+)/)  // top-level packages only
+    if(m){
+      kind=m[1]
+      const url=m[2],ok=kind==='conda'?url.startsWith(hosts.conda):hosts.pypi.some(h=>url.startsWith(h))
+      if(!ok){console.error(path+' · unexpected '+kind+' host '+url);process.exitCode=1}
+      packages++
+      continue
+    }
+    if(kind&&/^  sha256:\s+[0-9a-f]{64}$/.test(raw))kind=null  // paired its hash
+    else if(/^[^ -]/.test(raw))kind=null                       // left the package block
+  }
+}
+console.log('Checked '+packages+' locked conda and PyPI packages for trusted hosts.')

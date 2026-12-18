@@ -35,24 +35,20 @@ async function verify(python,signal){
   }catch{signal?.throwIfAborted();return false}
 }
 
-// These exact previous environments have identical Python, NumPy and SciPy
-// pins plus Pillow. Future tool revisions must not inherit this exception.
-const previousRevision={
-  b8b8db7e6becc76a:'592556faf3ec758b',
-  '868d2f8f3eab56ed':'f2ec91bde9f03a18',
-  bcf9b18031afa7a6:'3fcc7afd3cd62447',
-  '58d39ebdf2072bcd':'b67a9add07dc2860'
-}
+// Reuse of an environment built by an earlier tool revision. The move to a
+// pixi managed environment changes every revision, so nothing is inherited yet.
+const previousRevision={}
 
 async function plan(){
   const target=pythonTargets[process.platform+'-'+process.arch]
   if(!target)throw new SetupError('Automatic Python setup supports Apple silicon, Intel Mac, Windows x64 and Linux x64. '+overrideHelp)
   if(process.platform==='darwin'&&parseInt(release())<23)
     throw new SetupError('Automatic Python setup requires macOS 14 or newer. '+overrideHelp)
-  const requirements=fileURLToPath(new URL(target.wheels+'.txt',import.meta.url))
+  const manifest=fileURLToPath(new URL('./pixi.toml',import.meta.url))
+  const lock=fileURLToPath(new URL('./pixi.lock',import.meta.url))
   const revision=createHash('sha256').update(JSON.stringify([version,pythonVersion,target]))
-    .update(await readFile(requirements)).digest('hex').slice(0,16)
-  return {requirements,folder:'character-tools-'+revision,previous:previousRevision[revision]}
+    .update(await readFile(lock)).digest('hex').slice(0,16)
+  return {manifest,lock,folder:'character-tools-'+revision,previous:previousRevision[revision]}
 }
 
 // Virtual environments contain absolute paths. Publish only the name of a
@@ -77,7 +73,7 @@ async function pythonFor({install,progress,signal}){
     if(await verify(override,signal))return override
     throw new SetupError(overrideHelp)
   }
-  const {requirements,folder,previous}=await plan()
+  const {manifest,lock,folder,previous}=await plan()
   const {root}=companionPaths()
   const python=await current(root,folder)
   if(await verify(python,signal))return python
@@ -92,7 +88,7 @@ async function pythonFor({install,progress,signal}){
   const marker=home+'.ready'
   try{
     await installManagedPython(home,{signal,progress,
-      wheels:()=>({requirements,message:'Installing NumPy and SciPy'}),
+      project:()=>({manifest,lock,message:'Installing Python '+pythonVersion+' with NumPy and SciPy'}),
       check:({python,run})=>run(python,['-IB','-c',probe])
     })
     signal?.throwIfAborted()
