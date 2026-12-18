@@ -2,11 +2,12 @@ import {constants,lstatSync} from 'node:fs'
 import {open} from 'node:fs/promises'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
+import {dataHome} from './paths.mjs'
 
 // Optional playback assets for existing projects. Only the two fixed URLs
 // are handled here. Static builds and preview never load these files.
 const clips=['Dance.glb','Sitting.bin']
-const pathFor=name=>join(homedir(),'Anime Atelier','PrivateAssets','Motion',name)
+const pathFor=name=>join(dataHome(),'PrivateAssets','Motion',name)
 
 export async function motionRequest(req,res,next){
   const name=clips.find(file=>req.url==='/motion/'+file)

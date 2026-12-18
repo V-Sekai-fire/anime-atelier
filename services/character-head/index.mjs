@@ -12,6 +12,7 @@ import pins from '../character-pins.json' with {type:'json'}
 import {SetupError} from '../character-download.mjs'
 import {compressHead} from './archive.mjs'
 import {conversionEnv,verifiedPython} from '../character-tools/python.mjs'
+import {dataHome} from '../paths.mjs'
 
 const run=promisify(execFile)
 const windows=process.platform==='win32'
@@ -40,7 +41,7 @@ export async function checkPython({signal,modules=['numpy','scipy']}={}){
   const explicit=process.env.ANIME_ATELIER_CHARACTER_PYTHON
   if(explicit&&!isAbsolute(explicit))
     return {available:false,reason:'ANIME_ATELIER_CHARACTER_PYTHON requires an absolute path.'}
-  const momentum=process.env.MHR_ASSETS_DEST||join(homedir(),'Anime Atelier','PrivateAssets','Models','Momentum')
+  const momentum=process.env.MHR_ASSETS_DEST||join(dataHome(),'PrivateAssets','Models','Momentum')
   const candidates=explicit?[explicit]:[
     join(momentum,'venv',windows?'Scripts/python.exe':'bin/python'),windows?'python.exe':'python3'
   ]

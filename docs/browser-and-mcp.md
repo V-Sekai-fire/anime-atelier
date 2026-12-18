@@ -55,7 +55,7 @@ NixieFX uses a web build, a browser project gateway, stored handles, and a servi
 
 | Capability | Explicit developer backend | Localhost and hosted editor |
 | --- | --- | --- |
-| Project files | Loopback middleware for ~/atelier/Projects | User-selected read/write folder |
+| Project files | Loopback middleware for ~/anime atelier/Projects | User-selected read/write folder |
 | Character data | Private pack middleware | Paired Companion through the service worker |
 | Browser library, project format, undo | Existing editor | Same editor |
 | Native cloth and voice bakes | Local services | [Companion](companion.md) and separate dependencies |

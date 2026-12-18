@@ -4,6 +4,7 @@ import {link,lstat,mkdir,open,readdir,rename,unlink,writeFile} from 'node:fs/pro
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {unzipSync} from 'fflate'
+import {dataHome} from './paths.mjs'
 
 import {validateGlb,validAsset,valid,validate,thumbnail,limit,extensions,problem,conflict} from '../src/platform/project-file.js'
 import {hairstylesFolder,validHairstyle,hairstylePreview,hairstyleRows,hairstyleLimit,checkHairstyle,
@@ -121,7 +122,7 @@ async function save(dir,file,expected,bytes){
   }finally{await unlink(tmp).catch(()=>{})}
 }
 
-export function projectMiddleware(dir=join(homedir(),'Anime Atelier','Projects')){
+export function projectMiddleware(dir=join(dataHome(),'Projects')){
   return async(req,res)=>{
     res.setHeader('Cache-Control','no-store')
     res.setHeader('X-Content-Type-Options','nosniff')

@@ -82,7 +82,13 @@ async function install(root){
 async function start(){
   const [major,minor]=process.versions.node.split('.').map(Number)
   if(major<22||major===22&&minor<12)throw Error('Install Node.js 22.12 or later and try again.')
-  const root=join(homedir(),'Anime Atelier','Companion')
+  // Windows keeps the application's files with the application, in
+  // LOCALAPPDATA, where the API keys and the solver already were. Everywhere
+  // else the root stays in the home directory, as it has always been.
+  const home=process.env.ATELIER_HOME||(process.platform==='win32'
+    ?process.env.LOCALAPPDATA||join(homedir(),'AppData','Local')
+    :homedir())
+  const root=join(home,'Anime Atelier','Companion')
   const restart=/^[a-f0-9]{16}$/.test(basename(source))&&dirname(source)===await realpath(root)
   const installerHash=digest(await readFile(entry))
   const release=restart?source:await install(root)
