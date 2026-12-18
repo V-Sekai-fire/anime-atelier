@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+#
+# Humanoit in Nix: a dev shell, the static editor, the Companion and the
+# desktop shell, plus a NixOS module that runs the editor and Companion as
+# services. Node.js matches the version CI tests on; the README only promises
+# 22.12 or newer, so the shell stays ahead of that floor.
+{
+  description = "Humanoit editor, Companion and desktop shell";
+
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+
+  outputs = { self, nixpkgs }:
+    let
+      inherit (nixpkgs) lib;
+      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (
+        system: f nixpkgs.legacyPackages.${system} system
+      );
+
+      # The whole tree, minus what a build regenerates or a checkout carries:
+      # the web build writes output/, npm writes node_modules/, and the QA
+      # scripts' scratch dirs are not inputs. The build stages files by name
+      # (AUTHORS, LICENSES.md, the package notices), so a hand-picked list of
+      # directories drops more than it keeps.
+      source = lib.cleanSourceWith {
+        src = ./.;
+        filter = path: _type:
+          let base = baseNameOf path;
+          in !(lib.hasSuffix "/.git" path || lib.hasSuffix "/node_modules" path ||
+               lib.hasSuffix "/output" path || lib.hasSuffix "/dist" path ||
+               lib.hasSuffix "/tmp" path || base == "output" || base == "node_modules");
+      };
+    in
+    {
+      devShells = forAllSystems (pkgs: system:
+        let
+          humanoit = pkgs.callPackage ./nix/package.nix { inherit source; };
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              pkgs.nodejs_24
+              pkgs.git
+              pkgs.uv # npm run setup:cloth builds its solver venv with uv
+            ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.electron ];
+
+            # The banner goes to stderr: `nix develop --command cmd` captures
+            # stdout, and a greeting there would end up inside the command's
+            # own output.
+            shellHook = ''
+              if [ -z "''${CI:-}" ]; then
+                {
+                  echo "Humanoit dev shell: $(node --version), npm $(npm --version)"
+                  echo "  npm ci            install dependencies"
+                  echo "  npm run dev       editor at localhost:5848/editor"
+                  echo "  npm run test:public, npm run build:web, npm run packages:audit"
+                  echo "The Playwright QA scripts drive Chrome through its channel, so"
+                  echo "they need a Chrome installed on the host; nixpkgs Chromium is"
+                  echo "not in the paths Playwright probes."
+                } >&2
+              fi
+            '';
+          };
+        }
+      );
+    };
+}
