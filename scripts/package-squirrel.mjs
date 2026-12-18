@@ -375,7 +375,9 @@ async function writeFeed(out,version,rows){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const platform=arg('platform','win32')
   const arch=arg('arch','x64')
-  const out=arg('out',join(root,'out'))
+  // The installers write beside this path and zip runs from a working directory
+  // inside it, so a relative --out has to become absolute before either starts.
+  const out=resolve(arg('out',join(root,'out')))
   const version=arg('version',appVersion())
   const rows=[]
   if(platform==='all'){
