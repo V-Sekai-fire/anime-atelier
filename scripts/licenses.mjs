@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Produce redistributable text notices without shipping node_modules or local paths.
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import {join,resolve} from 'node:path'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {inheritTables} from '../epic/worker-tables.js'
 
 // Chrome can omit the service worker client ID for nested workers. Use

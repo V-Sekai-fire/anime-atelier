@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color,Vector3,Quaternion,BufferAttribute,BufferGeometry,Group,Mesh} from 'three'
 import {normals} from '../math/mesh.js'
 import {waistHeight} from './pattern-fit.js'

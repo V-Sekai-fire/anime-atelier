@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packFetch,workerPack,pageTables} from '../platform/pack-reader.js'
 import {inheritedTables} from './worker-tables.js'
 

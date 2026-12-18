@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .precision-panel .choose.precision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
 .precision-panel .precision-grid button{height:28px;padding:0 3px}
 .precision-panel>.pad+.pad{padding-top:0}

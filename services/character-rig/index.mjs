@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The caller supplies a pinned source cache and new staging destinations.
 // No interpreter, external command or output path comes from the editor.
 import {execFile} from 'node:child_process'

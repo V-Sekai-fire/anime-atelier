@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {blendProperties} from './selection-properties.js'
 import {pairedButton,defaultKeys} from './dual-blend.js'
 import {h,div,span,tool,button,toggle,select,choose,titleRow,section,slider,component,info,attr,clamp,fmt,pressed} from './ui.js'

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .motion-panel .motion-main{gap:11px;padding-top:15px}
 .motion-panel .sequence-choice{padding-bottom:0}
 .sequence-choice .choose,.sequence-panel .section .choose{display:flex;width:100%}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A dropped-shoulder tour jersey with a shallow front tuck. Measurements are
 // millimetres in the fitting pose, scaled to the neck-to-waist distance.
 import {plaidContour} from './plaidMini-waist.js'

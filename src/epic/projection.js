@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 function ungroundedHeight(body, raw) {
   const i = body.contours[0].vertex[0]
   let y = 0

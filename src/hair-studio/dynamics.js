@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {scalpOrigin} from './scalp-field.js'
 import {N} from './curves.js'
 export const dt=1/120

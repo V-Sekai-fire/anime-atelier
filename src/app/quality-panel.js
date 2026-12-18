@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,info,row,section,select,slider,span,toggle} from './ui.js'
 import {changeProfile,currentQuality,qualitySet,verifiedQuality,isBuiltIn,profileNames,postLimits,opticalLimits} from '../studio/quality.js'
 import {pref,setPref} from './preferences.js'

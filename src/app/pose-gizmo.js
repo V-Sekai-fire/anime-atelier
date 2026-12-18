@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {boneTwist,poseDrag,mirrorRotation} from '../posing/ik.js'
 import {Quaternion,Vector3} from 'three'
 import {clamp,div,pressed,span,tool} from './ui.js'

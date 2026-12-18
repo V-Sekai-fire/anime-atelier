@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {median,clamp} from './transfer.js'
 
 // Fix the sample grid in the photograph. A changing contour must not

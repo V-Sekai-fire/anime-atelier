@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {prepareLibrary} from './library-prepare.js'
 import {garmentTests} from './garment-tests.js'
 import {confirmResetTests} from './reset-dialog.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth,normals} from '../math/mesh.js'
 
 // Fit a tangent plane by weighting nearby vertices in the undeformed mesh.

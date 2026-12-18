@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // All positions in millimetres. Resistance is relative, not calibrated in Pa.
 // Six times the signed volume, with columns b-a, c-a, d-a.
 export function determinant(p,a,b,c,d){

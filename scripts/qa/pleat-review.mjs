@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Render the actual Metal samples from pleat-motion.mjs. Keep both sets
 // in world space so movement relative to the pinned waist remains visible.
 import {chromium} from 'playwright-core'

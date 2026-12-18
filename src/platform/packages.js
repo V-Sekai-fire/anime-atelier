@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {setPackageInventory} from './pack-reader.js'
 import {inventory,packageBase} from '../../services/package-catalog.mjs'
 import {web} from './host.js'

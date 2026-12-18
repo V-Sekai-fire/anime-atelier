@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute} from 'three'
 import {HEAD} from '../head/archive.js'
 

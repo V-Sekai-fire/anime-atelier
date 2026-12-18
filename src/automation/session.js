@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mcpPorts} from '../../companion/ports.mjs'
 import {commands,endpoint,maxInput,maxOutput,permission,port,proof,request,sign} from './protocol.js'
 import {clearPendingFit,CommandError,runEditorCommand} from './editor.js'

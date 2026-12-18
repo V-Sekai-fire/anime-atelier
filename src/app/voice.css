@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .voice-import{border-bottom:1px solid var(--line)}
 .voice-import.dragging{outline:2px dashed var(--accent);outline-offset:-5px;background:var(--soft)}
 .voice-title,.voice-take .motion-item{min-width:0}

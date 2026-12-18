@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {pinned} from '../fit-targets.js'
 import {neckSections} from '../../survey/neck.js'
 import {maskEdges,meshSpan,refineEdge} from './geometry.js'

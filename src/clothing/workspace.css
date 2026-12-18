@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .viewport.draft-open .canvas-host{right:var(--draft-width);width:auto}
 .viewport.draft-open .pg-nav-gizmo{right:calc(var(--draft-width) + 9px)}
 .clothing-tools{

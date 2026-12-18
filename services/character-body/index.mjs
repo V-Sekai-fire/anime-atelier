@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local converter for the single body_model.dna revision listed in the
 // character catalog. The caller owns staging and final installation.
 import {constants} from 'node:fs'

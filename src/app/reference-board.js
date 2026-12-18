@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fitPhoto} from '../lips/panel.js'
 import {drawMatches} from './auto-align/overlay.js'
 import {referenceOutline} from './reference-outline.js'

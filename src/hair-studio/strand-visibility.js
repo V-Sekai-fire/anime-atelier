@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Visibility is measured in the fitted hair frame. The grid covers the
 // entire groom, independent of pan, output resolution and temporal jitter.
 // Use a fixed portrait scale for the error bounds and store bends in metres.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One editor, one foreground playback request. A job owns its worker from
 // the first cache lookup through decoding. Leaving a view releases only its
 // connection. No DOM, scene objects or editor callbacks live on a parked job.

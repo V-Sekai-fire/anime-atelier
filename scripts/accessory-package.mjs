@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Produce reviewable catalog metadata for an exported package. Never install,
 // approve or publish a file just because its shape is valid.
 import {readFile,stat} from 'node:fs/promises'

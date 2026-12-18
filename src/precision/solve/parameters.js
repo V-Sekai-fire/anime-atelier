@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // All automatic fits write the same named values as the two inspectors.
 // Each variable is travel relative to a snapshot, including preset defaults.
 import {controls,allPresets} from '../../head/catalog.js'

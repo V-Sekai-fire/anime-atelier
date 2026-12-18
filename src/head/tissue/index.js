@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {browMuscles} from '../brow-muscles.js'
 import {folded} from '../../precision/solve/step.js'
 import {register,buildCage,plane} from './cage.js'

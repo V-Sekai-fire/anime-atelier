@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Construct world transforms and the sparse vertex deformation basis in
 // double precision, rounding once at the archive boundary. Use arithmetic
 // for trig so the final bytes don't depend on the runtime's libm version.

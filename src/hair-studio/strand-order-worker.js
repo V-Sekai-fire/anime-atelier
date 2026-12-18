@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewOrder} from './strand-preview-order.js'
 
 let order,slots

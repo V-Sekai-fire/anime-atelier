@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {toes as digitIds} from './controls.js'
 import {ankleNormalGLSL,fineContourGLSL} from './dorsal-contours.js'
 import {lateralGLSL} from './lateral-relief.js'

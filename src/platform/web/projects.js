@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {validateGlb,validAsset,valid,validate,limit,extensions,problem,conflict} from '../project-file.js'
 
 export async function digest(bytes){

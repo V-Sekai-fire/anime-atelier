@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createElement,PenTool,Spline,Tangent,MousePointer2,Scissors,Pin,FlipHorizontal2} from 'lucide'
 import {div,span,h,attr,tool,button,clamp,pressed} from '../app/ui.js'
 import {validatePattern,sampleEdge,edgeLength,mirrorPanel,splitEdge,removePoint,cutPanel} from './pattern.js'

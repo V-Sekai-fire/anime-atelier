@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {button,pressed,span,div,clamp,attr,h} from './ui.js'
 import {edgeSamples,outlineRows} from './auto-align/outline.js'
 import {fitProfile,profileControls,survey} from './auto-align/fit-profile.js'

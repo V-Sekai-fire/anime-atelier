@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 ## What changed and why?
 
 <!-- Link the issue if there is one. For visible changes, include a screenshot you can share. -->

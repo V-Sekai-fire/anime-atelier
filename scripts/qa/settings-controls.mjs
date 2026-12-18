@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Helpers shared by editor flows which previously edited inline preferences.
 export async function saveSettings(page){
   const dialog=page.getByRole('dialog',{name:'Settings',exact:true})

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 
 export const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x))

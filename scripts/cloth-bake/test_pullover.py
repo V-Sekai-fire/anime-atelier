@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Synthetic topology and contact checks. Uses the cloth-bake environment."""
 
 import unittest

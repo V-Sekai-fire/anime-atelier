@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {gluteControls,gluteSettings} from '../../epic/glutes.js'
 import {maskEdges,meshSpan,refineEdge} from './geometry.js'
 import {solve} from './solve.js'

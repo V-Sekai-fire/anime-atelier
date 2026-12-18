@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Built-in order is part of the project format. Start new profiles from the
 // lightest preview and serialize all flags so edits travel with the project.
 const resolution={Epic:100,High:70,Medium:50}

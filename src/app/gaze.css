@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .gaze-control {display:grid;gap:7px;margin:9px 0 13px}
 .gaze-caption {display:flex;align-items:center;gap:10px}
 .gaze-caption button {margin-left:auto;font-size:12px}

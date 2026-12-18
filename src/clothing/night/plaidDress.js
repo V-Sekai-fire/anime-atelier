@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A bias-cut sundress with a folded V neckline, a fitted midriff and two
 // offset handkerchief skirts. All pattern dimensions are in wearer's mm.
 import {CatmullRomCurve3,DataTexture,LinearFilter,LinearMipmapLinearFilter,RepeatWrapping,SRGBColorSpace,Vector3} from 'three'

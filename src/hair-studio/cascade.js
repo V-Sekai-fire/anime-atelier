@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {CatmullRomCurve3,Vector3} from 'three'
 import {random,smooth,lerp} from '../portrait/surface.js'
 

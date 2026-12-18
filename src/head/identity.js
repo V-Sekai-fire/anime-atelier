@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {blendPatch,projectRegions} from '../conform/face-projection.js'
 import {checkFaceSteps} from './operations.js'
 import {Euler,Quaternion,Matrix4} from 'three'

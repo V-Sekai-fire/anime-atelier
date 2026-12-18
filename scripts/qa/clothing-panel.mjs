@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the real inspector in an isolated local Chrome profile.
 // Set ZFAB to a local fabric file to check the optional import path.
 import {chromium} from 'playwright-core'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {enableFullSkin} from '../../src/rig/influences.js'
 // Standalone GLB readback. No editor, DNA or local skinning code linked.
 import * as T from 'three'

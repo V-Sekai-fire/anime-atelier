@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../math/mesh.js'
 
 export const earColliders=[[-.079,1.588,.002,.016,.035,.022],[.079,1.588,.002,.016,.035,.022]]

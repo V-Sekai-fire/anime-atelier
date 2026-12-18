@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Detached artist review. Supply an exported project and optionally its
 // fitted clothing snapshot. Keep the test profile separate from the editor.
 // No performance instrumentation. Every movie frame displays a decoded pose.

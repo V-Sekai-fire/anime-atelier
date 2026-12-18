@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {libraryItems} from '../../services/content-catalog.mjs'
 import files from '../../services/pack-files.json' with {type:'json'}
 import {libraryStatus,requestContentFile} from '../platform/content.js'

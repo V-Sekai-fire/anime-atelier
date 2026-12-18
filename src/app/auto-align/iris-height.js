@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {allExpressionPresets,faces} from '../../head/catalog.js'
 
 // The artist may have posed just one eye or used a raw rig channel. Do

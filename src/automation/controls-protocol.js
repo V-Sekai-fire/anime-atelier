@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {z} from 'zod'
 
 const id=z.string().min(1).max(128)

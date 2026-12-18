@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mkdir,mkdtemp,writeFile,rename,rm} from 'node:fs/promises'
 import {join} from 'node:path'
 import {availableMountedFiles,modelRoot,readMountedModel,readMountedFile,validate} from './package-store.mjs'

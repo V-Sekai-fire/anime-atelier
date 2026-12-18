@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Only run from the explicit Companion setup action. A private managed Python
 // keeps the user's Python, PATH, registry and other Companion features intact.
 import {execFile} from 'node:child_process'

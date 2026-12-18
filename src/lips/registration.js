@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {lipField} from '../portrait/vermilion.js'
 import {lipMapWidth as W,lipMapHeight as H} from './map.js'
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import { translatePose } from '../posing/translate.js'
 import { makeFairing } from './creases.js'
 import { readArchive } from './archive.js'

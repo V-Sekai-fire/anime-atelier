@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Synthetic input and synthetic provider. No photo fixtures or paid requests.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // The product's names, written down once. Each platform takes a different
 // shape of the same identity, and they have to agree: the folder Windows

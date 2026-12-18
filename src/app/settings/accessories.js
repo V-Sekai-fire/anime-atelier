@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {includedAccessories} from '../../clothing/definitions.js'
 import {maxAccessoryBytes,parseAccessories} from '../../content/accessories.js'
 import {browserAccessories} from '../../content/accessory-library.js'

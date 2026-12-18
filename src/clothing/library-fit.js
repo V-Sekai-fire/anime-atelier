@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {bodyColliders} from './cloth-contact.js'
 import {nightDesigns} from './night.js'
 import {cutPanels,project} from './stretch-fit.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A local preview owns its own pose buffers. The editable frame, DNA solve,
 // extractions and undo history remain available while it plays.
 import {airToes,keepAirToes} from '../dynamics/air-toes.js'

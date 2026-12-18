@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,div,h,icon,span} from './ui.js'
 import {researchHair} from '../hair-studio/export-terms.js'
 import {preference} from './preferences.js'

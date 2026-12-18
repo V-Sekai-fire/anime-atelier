@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {createPortraitSampler,evaluatePortrait} from '../app/auto-align/portrait-sampler.js'
 import {cameraForReference} from '../app/reference-camera.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Offline quality check. Build topology once, refit the AABBs after each pose,
 // then look for edges crossing non-adjacent triangles in the resulting mesh.
 function crosses(p, a, b, c, d, e) {

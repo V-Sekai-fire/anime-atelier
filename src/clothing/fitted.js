@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Group,Mesh,Sphere,Vector3,BufferAttribute,DynamicDrawUsage} from 'three'
 import {clamp,smooth,normals} from '../math/mesh.js'
 import {bandEdge,bandCoordinate} from './contact.js'

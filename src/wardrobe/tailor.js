@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {ClampToEdgeWrapping} from 'three'
 import {topology} from '../math/mesh.js'
 import {creaseNormals} from './ease.js'

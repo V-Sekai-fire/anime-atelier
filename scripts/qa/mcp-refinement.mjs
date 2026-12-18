@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against the local development editor with a verified character pack.
 import assert from 'node:assert/strict'
 import {fileURLToPath} from 'node:url'

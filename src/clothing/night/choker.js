@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {neckline,cord,cordSides,tau} from './choker-fit.js'
 import {adaptiveCords} from './choker-preview.js'
 

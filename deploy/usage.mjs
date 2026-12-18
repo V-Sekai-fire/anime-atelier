@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One record per browser with just the most recent day for each milestone.
 // Daily totals survive independently. No event log or individual timeline.
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addPleats,hemCoverage} from './pleat-physics.js'
 import {requestBake} from './bake-request.js'
 import {garmentURL,rememberBackend,supportedBackend} from './cloth-host.js'

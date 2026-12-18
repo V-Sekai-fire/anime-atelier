@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Pure request builder shared by the local server and offline preview.
 import {pathToFileURL} from 'node:url'
 

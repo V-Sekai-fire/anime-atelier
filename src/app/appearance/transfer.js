@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {mapSize as N,packFaceMap} from '../../skin/face-map.js'
 
 export const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x))

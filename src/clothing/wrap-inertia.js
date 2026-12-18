@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The wrapped layers are in frictional contact. Give nearby folds a shared
 // displacement field, just as in the gravity solve. Unlike a radial slide,
 // these degrees of freedom allow a loose edge to swing in all three axes.

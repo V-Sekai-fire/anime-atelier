@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,info,span,toggle} from '../ui.js'
 import {currentCompanion,ensureCompanion} from '../../platform/companion.js'
 import {hairSetup} from '../../hair-studio/setup.js'

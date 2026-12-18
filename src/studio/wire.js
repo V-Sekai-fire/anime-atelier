@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 export function createWire(body,mesh){
   const {quads,baseIndex,indices}=body

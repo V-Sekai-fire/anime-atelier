@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // UI controls drive the player. Inspecting positions and inter-frame timing
 // does not write to the editor or drive its clock.
 import {chromium} from 'playwright-core'

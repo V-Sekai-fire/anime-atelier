@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Character archives use little-endian numbers.
 // Matrix data is Eigen column-major. File-facing functions accept only
 // the pinned template dimensions, never an allocation requested by a file.

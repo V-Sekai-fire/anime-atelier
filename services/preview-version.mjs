@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {resolveTable} from './epic-paths.mjs'
 import tables from './epic-tables.json' with {type:'json'}
 import {createHash} from 'node:crypto'

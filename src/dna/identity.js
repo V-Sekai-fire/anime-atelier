@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {restoreHeadFrame} from '../head/projection.js'
 import {poseTorso,shapeTorso} from '../epic/torso.js'
 import {activeDetail} from '../epic/breasts.js'

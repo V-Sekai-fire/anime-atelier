@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A display interval may contain many Three.js passes (shadows, post effects,
 // reference cameras), or none at all when the on-demand preview is idle.
 export function watchPreview(renderer,report){

@@ -1,4 +1,18 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 # The source tree contains the Python modules and verified NeDO checkpoint.
 # pip builds only the native accelerator from the same pinned checkout.
 set -eu

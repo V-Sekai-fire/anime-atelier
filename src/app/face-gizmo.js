@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion,Raycaster,Vector3} from 'three'
 import {prepareHandle} from '../head/handle-math.js'
 import {clamp} from './ui.js'

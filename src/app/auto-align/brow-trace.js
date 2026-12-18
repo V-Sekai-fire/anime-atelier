@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Detector points only seed the search. Measure a dark narrow ridge flanked
 // by skin on both sides, in a frame that follows the roll of the eyes.
 const chains=[

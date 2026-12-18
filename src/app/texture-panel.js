@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {channels,tiles,textureSlots,bitmap} from '../studio/overrides.js'
 import {chestKeys,fabricKeys} from '../skin/texture-layers.js'
 import {saveAsset} from './storage.js'

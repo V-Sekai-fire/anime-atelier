@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Use a per-material uniform for the cut piece. Compiling the entire cloth
 // and lighting shader for every kind of trim stalls the first wear.
 const piece={whole:0,pockets:1,seams:2,stitches:3,waistband:4}

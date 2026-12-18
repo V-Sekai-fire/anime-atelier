@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {ShaderChunk} from 'three'
 import {keyDiameterLimit} from './close-light.js'
 import {keyFlagReceiver} from './key-flag.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Hybrid keys optionally carry one unsigned spread byte per xyzt station.
 // The whole track must agree on the layout, including all-zero poses.
 export function validFan(fan,width){

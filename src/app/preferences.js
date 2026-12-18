@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Preserve existing local preferences across the rebrand.
 const prefix='forma.ui.'
 export function pref(key,initial){try{return JSON.parse(localStorage.getItem(prefix+key))??initial}catch{return initial}}

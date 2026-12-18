@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The manifest supplies digests and size only. Never paste a server-provided
 // command, arbitrary URL, label or path into a user's terminal.
 export const maxCompanionBytes=20000000

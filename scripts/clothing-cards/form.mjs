@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A measurement stand for offline photographs of sewn products.
 // Deliberately independent of character packages, face models and the editor.
 // No imported data, UVs, materials, weights or skin are needed or produced.

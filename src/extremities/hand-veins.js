@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {veinPath} from './foot-veins.js'
 
 // The dorsal chart runs from the wrist (0) to the MCP row (75).

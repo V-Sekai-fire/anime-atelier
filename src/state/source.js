@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from '../epic/package-reader.js'
 // Only load a lossless source record if an export can use it. The lighter
 // library snapshots quantize face detail and omit a few archive-only fields.

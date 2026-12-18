@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {catalog,levels,slotKeys,slotFile,slotTitle,materialFiles,newSlotSet,localMaterial,resolveInstance,materialDocument,readMaterialDocument,allowRough,allowMetal,allowSpec} from '../studio/material-slots.js'
 import {readInstance,materialFileLimit} from '../studio/material-instance.js'
 import {graphFields} from '../portrait/eye-graph.js'

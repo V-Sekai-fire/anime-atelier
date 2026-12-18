@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {button,div,info,section,slider,span,tool} from '../app/ui.js'
 import {refinementRows,setRefinement} from './lock-refine.js'
 import {setGuideWidth} from './guide-width.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Patterns in millimetres in the upright fitting frame. The y coordinates
 // of the belt and head are registered to the fitted spine and cranium.
 import {drapeShawl,longWrapLayout,shawlCourses} from './shawl.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD,JOINTS} from './archive.js'
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))

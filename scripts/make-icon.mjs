@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // The Windows icon, built from the product mark rather than kept as a binary.
 //

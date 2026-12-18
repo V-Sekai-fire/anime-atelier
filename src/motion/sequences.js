@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {clips as catalog,loadClip} from './clip.js'
 export const sequenceCatalog=catalog
 export const templateIds=Object.keys(catalog)

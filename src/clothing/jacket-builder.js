@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {waistHeight} from './pattern-fit.js'
 
 // Author seams with independent vertices so sharp turns retain a crease.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {button,info,section,select} from '../app/ui.js'
 import {regions,stride} from './curves.js'
 import {setGuideWidth} from './guide-width.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A knit spans the outer envelope of all five moving toes. Re-evaluate
 // support planes on the current skin. Sampling the same material rays in
 // a frame attached to the ball keeps the stitch order and UVs continuous.

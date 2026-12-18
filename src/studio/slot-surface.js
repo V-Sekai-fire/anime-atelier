@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector4} from 'three'
 import {materialSlot,setSlot,slotUniforms} from './material-slots.js'
 

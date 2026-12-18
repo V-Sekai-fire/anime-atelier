@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A normalized chart is a temporary input to material estimation. Only the
 // four scalar channels and two artist-editable colors enter the document.
 import {registerChart} from './registration.js'

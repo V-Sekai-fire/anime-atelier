@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Vector3} from 'three'
 import {HEAD} from '../../head/archive.js'
 import {headFrame} from '../../head/projection.js'

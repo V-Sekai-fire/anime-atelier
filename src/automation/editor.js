@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {commands,permission,state} from './protocol.js'
 import {editRegion} from '../clothing/wardrobe.js'
 import {CommandError} from './errors.js'

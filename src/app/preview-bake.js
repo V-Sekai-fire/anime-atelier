@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../platform/pack-reader.js'
 import {motionOutfit} from '../motion/preview-outfit.js'
 import {captureTake} from '../motion/take.js'

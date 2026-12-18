@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .companion-access{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 20px;
   padding:14px 16px;background:#392b24;color:var(--ink);border:1px solid #966249;border-radius:8px;

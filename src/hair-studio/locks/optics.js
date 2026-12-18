@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N,stride} from '../curves.js'
 import {bakeSheen} from './optics-sheen.js'
 export {neutralSheen} from './optics-sheen.js'

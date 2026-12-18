@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute,Color,Vector3,Vector4} from 'three'
 import {cuticleShader} from './finger-cuticle.js'
 import {clamp,smooth} from '../math/mesh.js'

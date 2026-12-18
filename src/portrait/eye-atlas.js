@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local two-target bake. Albedo survives a glTF export, unlike view-dependent
 // corneal reflections and the dynamic tear line in cornea.js.
 import {irisNumber,materialConstants as mc,creatorEyesOn} from './creator-eyes.js'

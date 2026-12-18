@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {exportCreatorBody} from './body.js'
 import {exportCreatorFace} from './face.js'
 import {neutralState} from '../rig/schema.js'

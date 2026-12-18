@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewSurfaceMesh} from './preview-geometry.js'
 import {nightDesigns} from './night.js'
 import {templates,usesPulloverGrid} from './definitions.js'

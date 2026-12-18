@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,icon,info,span} from '../ui.js'
 import {integrationPages} from '../api-keys.js'
 import {settingsSession} from './session.js'

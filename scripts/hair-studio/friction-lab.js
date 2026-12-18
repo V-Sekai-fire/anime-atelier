@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createLockSolver,lockDt} from '../../src/hair-studio/locks/motion.js'
 import {buildFrames} from '../../src/hair-studio/locks/frames.js'
 import {followCurlAxes} from '../../src/hair-studio/locks/friction.js'

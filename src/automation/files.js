@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {CommandError} from './errors.js'
 import {projectStore} from '../app/project-catalog.js'
 import {isRigged} from '../rig/modes.js'

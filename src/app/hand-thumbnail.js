@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {applyHands} from '../extremities/hand-presets.js'
 import {createHandDetail} from '../extremities/hand-detail.js'

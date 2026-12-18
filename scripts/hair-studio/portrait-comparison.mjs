@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Package the four-way review as a single local HTML file.
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Invoked by TARGETS=1 in the detached contact-review fixture. Export
 // through the actual Bake controls and compare the three real game packs.
 import {unzipSync,strFromU8} from 'fflate'

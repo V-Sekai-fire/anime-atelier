@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Reporting a Security Issue
 
 If a website can access Companion without approval, a project can read unrelated files, or an integration exposes credentials, please report it privately. The same applies to installation, package verification and update issues.

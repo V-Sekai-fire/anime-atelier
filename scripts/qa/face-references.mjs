@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

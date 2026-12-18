@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Shared deterministic projection for the rig and DNA converters."""
 
 import numpy as np

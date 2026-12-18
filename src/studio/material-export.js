@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {epicExportNotice} from '../epic/export-terms.js'
 import {zipSync,strToU8} from 'fflate'
 import {catalog,materialSlot} from './material-slots.js'

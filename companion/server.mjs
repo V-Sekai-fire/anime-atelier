@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packageRoutes} from '../services/package-catalog.mjs'
 import {createServer} from 'node:http'
 import {connectPage,pairing,readyPage} from './pairing.mjs'

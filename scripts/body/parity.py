@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Compare the JS port with v1.2.2 MHR.forward for all vertices and joints."""
 
 import json

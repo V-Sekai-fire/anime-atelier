@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {createPoser} from '../posing/index.js'
 import {createExtremities} from '../extremities/index.js'

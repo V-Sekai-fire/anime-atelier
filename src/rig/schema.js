@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The generated rig owns its DNA and optional expression archive. Source
 // files from the user are kept separately and survive removing the rig.
 import {clips} from '../motion/clip.js'

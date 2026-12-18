@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {captureHands} from '../extremities/hand-presets.js'
 
 // Local editor controls in the mirrored joint frames. Keep the arm pose,

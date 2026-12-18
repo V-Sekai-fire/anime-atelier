@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 dialog.limits-window[open]{display:grid;grid-template-rows:auto auto minmax(100px,1fr) auto;max-width:96vw;width:1030px;overflow:hidden;padding:0;color:var(--pg-text,#302e38);background:var(--pg-panel,#fff)}
 .limits-window .modal-top,.limits-window .modal-bottom{margin:0;display:flex;gap:12px;padding:13px 20px;align-items:center;background:inherit}
 .limits-window .modal-top{justify-content:space-between}

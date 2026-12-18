@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,icon,info,span} from '../app/ui.js'
 
 export function confirmResetTests(ctx){

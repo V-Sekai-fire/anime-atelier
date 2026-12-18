@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The static build uses Node built-ins. Only the Railway target bundles a
 // download signer. Neither build includes local middleware or MCP.
 import {createServer} from 'node:http'

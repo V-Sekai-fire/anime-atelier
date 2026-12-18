@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Color} from 'three'
 import {div,h,span,button,tool,toggle,row,slider,section,pressed,attr} from './ui.js'
 import {makeupTypes,makeupFor,checkedMakeup,namedMakeup,skinLinear,shiftFoundation,hasMakeup} from '../portrait/makeup.js'

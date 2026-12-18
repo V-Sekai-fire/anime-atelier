@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {dentalFrames,jawMatrix} from './dental-frame.js'
 import {pinnedVertices} from './sculpt.js'
 import {createCoupling} from './coupling.js'

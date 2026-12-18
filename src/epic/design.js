@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import asian from '../survey/asian.identity.json' with {type:'json'}
 
 // A studio design may carry named symmetric channels in addition

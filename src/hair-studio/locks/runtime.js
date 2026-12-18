@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The live viewport still owns the atlas, motion rig and dense buffers.
 // Structured clone keeps the shared views of a backing buffer together.
 export async function runtimeZip(files,bake,fibers,{signal,scalp}={}){

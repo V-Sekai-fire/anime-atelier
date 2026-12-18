@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addNailControls} from './nail-controls.js'
 // Left and right DNA joints have mirrored local frames. The same signed
 // local rotation therefore creates a visually mirrored gesture.

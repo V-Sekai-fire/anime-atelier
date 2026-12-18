@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {scanDistance} from './scan-error.js'
 self.onmessage=({data})=>{
   try{

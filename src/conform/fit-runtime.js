@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 const V=54412,B=342
 export function packModel(b){
   if(b?.engine!=='epic'||b.vertexCount!==V||b.jointNames.length!==B||b.rawNames.length!==429||

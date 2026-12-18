@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD,JOINTS,LIDS} from './archive.js'
 
 // Bind each branch to its nearest shared ancestor. Names are authoritative

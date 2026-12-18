@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {div,h,button,info,titleRow,choose,slider,picker,select,row,toggle,section,readFile,attr} from '../app/ui.js'
 import {saveAsset} from '../app/storage.js'
 import {settings,regions,stride,defaultAccent} from './curves.js'

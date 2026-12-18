@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // HAIR_BROWSER=1 node --test tests/hair-studio/create.test.mjs
 // Isolated browser with synthetic images, an in-memory asset store and no network.
 import test from 'node:test'

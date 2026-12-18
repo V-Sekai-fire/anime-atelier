@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {motionToeInputs} from '../dynamics/air-toes.js'
 import {surfaceFamily,isPullover} from '../clothing/definitions.js'
 import {packVersion} from '../platform/host.js'

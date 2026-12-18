@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {starter} from '../content/starter.js'
 // Keep the saved ID stable. The launcher reads this without loading either rig.
 export const names=Object.freeze(Object.fromEntries(starter.bodies.map(({id,name})=>[id,name])))

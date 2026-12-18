@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {component} from './ui.js'
 
 // Shared by the Params and Blend tools. Only snapshots, imported geometry and

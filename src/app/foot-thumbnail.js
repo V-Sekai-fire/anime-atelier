@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {applyFeet} from '../extremities/foot-presets.js'
 import {createFootDetail} from '../extremities/foot-detail.js'

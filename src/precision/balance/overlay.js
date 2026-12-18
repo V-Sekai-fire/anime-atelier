@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {rfMarks} from './rf.js'
 import {landmarks,links} from './geometry.js'
 

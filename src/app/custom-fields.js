@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {customDefaults,refinementDefaults,scheduleKeys,faceDefaults,faceScheduleKeys} from '../conform/custom/index.js'
 import {h,div,span,select,attr,button,toggle,info,fmt} from './ui.js'
 

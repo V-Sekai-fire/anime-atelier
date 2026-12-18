@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,OrthographicCamera,PerspectiveCamera,Vector3} from 'three'
 import {packViews,cameraForScan,projectScanPoint} from './custom/camera.js'
 import {customFaceLandmarks,customKeypoints} from './custom/presets.js'

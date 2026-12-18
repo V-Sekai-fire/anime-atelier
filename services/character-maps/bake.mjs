@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Both thickness and occlusion are quantized after single-precision ray
 // tracing. Round intermediate operations too, including tangent transforms.
 import {Worker,workerData} from 'node:worker_threads'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Quaternion,Vector3} from 'three'
 import {scalpOrigin} from '../scalp-field.js'
 import {createLockSolver,lockDt} from './motion.js'

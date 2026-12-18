@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {surfaceFamily} from '../clothing/definitions.js'
 import {fullFitKey} from '../clothing/drape.js'
 import {createLayer} from '../clothing/layers.js'

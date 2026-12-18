@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {button,choose,div,info,readFile,section,slider,titleRow,toggle} from './ui.js'
 import {faceAngles,facePlacement,photoRotation} from './reference-data.js'
 import {faceDocument} from '../precision/document.js'

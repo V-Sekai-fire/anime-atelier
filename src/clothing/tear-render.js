@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {packFetch} from '../platform/pack-reader.js'
 import {tearMip} from './tear-mip.js'
 import {Frustum,Matrix4,DataArrayTexture,DataTexture,FloatType,RGBAFormat,LinearFilter,LinearMipmapLinearFilter} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 const names=['right','left']
 const keys=['hairStart','hairEnd','hairHead','hairDip','hairBodyY','hairPeak','hairTail','hairApex',
   'hairInnerWidth','hairMidWidth','hairOuterWidth','hairBrush','hairTuft','hairGauge','hairFan','hairSpread']

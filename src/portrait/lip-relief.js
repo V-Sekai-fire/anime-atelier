@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Two strips in neutral lip coordinates. The first runs from the upper rim
 // to the mouth opening, the second from the opening to the lower rim.
 import {lipMapWidth as width,lipMapHeight as height} from '../lips/map.js'

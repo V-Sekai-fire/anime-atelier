@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {folded} from '../precision/solve/step.js'
 import {HEAD} from './archive.js'
 

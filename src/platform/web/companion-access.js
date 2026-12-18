@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Chrome calls access to 127.0.0.1 “Apps on device”. The separate
 // local-network permission covers other devices and cannot tell us this.
 export function companionAccess(probe){

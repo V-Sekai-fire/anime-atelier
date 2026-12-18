@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 const f=Math.fround
 const lerp=(value,target,alpha)=>f(value+f(f(alpha)*f(f(target)-value)))
 

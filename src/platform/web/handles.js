@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Both contexts use the same origin. Only the page ever asks for permission.
 export const workspaceLock='atelier.active-workspace'
 let database

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // These are preview materials. Their controls have no effect on the mechanical
 // fabric, its rest length, or its contacts.
 const presets={

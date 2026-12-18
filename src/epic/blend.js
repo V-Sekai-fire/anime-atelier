@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {clamp} from '../math/mesh.js'
 import {solveDesign} from './design.js'
 

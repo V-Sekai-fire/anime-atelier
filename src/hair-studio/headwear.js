@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The knit cuff in clothing/night/beanie.js, expressed in the fitted
 // portrait's local frame. The head joint frame tilts another 3.25 degrees.
 export function fitHeadwear(target,fit){

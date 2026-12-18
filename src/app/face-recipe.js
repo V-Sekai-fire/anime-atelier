@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {localLights} from '../studio/rig-light.js'
 import {keyFlagControls} from '../studio/key-flag.js'
 import {eyeKeys} from '../portrait/eye-settings.js'

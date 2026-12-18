@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {makeFit,basis} from '../skirt/fit.js'
 import {sin,cos,min,max,abs,tau,clamp,smooth,mix,grid,finish,draw,release,mode,colors,tint,textile} from './core.js'
 

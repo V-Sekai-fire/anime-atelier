@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A shape fit can squeeze the two sides of an existing narrow fold into
 // each other. Filter the fitted displacement in anchor space so both sides
 // follow the local fit together, preserving the original crease topology.

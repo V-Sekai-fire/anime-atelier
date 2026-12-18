@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Launch the real CLI in synthetic release trees. Never use a developer's
 // models, private directories, Git history or built downloads as fixtures.
 import test from 'node:test'

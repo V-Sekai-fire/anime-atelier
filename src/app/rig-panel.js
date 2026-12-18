@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {rigTypes,isRigged,rigSlots} from '../rig/schema.js'
 import {poses} from '../rig/morphs.js'
 import {clips,labelOfClip} from '../motion/clip.js'

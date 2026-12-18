@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // DNA generation 2, version 5. All lengths, offsets, indices and floats
 // in a DNA file are big endian. Never trust an imported vector's length.
 const encode=new TextEncoder()

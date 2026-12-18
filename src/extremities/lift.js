@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Preview only. Work in the already posed frame so a fitted or imported
 // character keeps its own sculpt, knee pole and authored toe rotations.
 import {Matrix4,Quaternion,Vector3} from 'three'

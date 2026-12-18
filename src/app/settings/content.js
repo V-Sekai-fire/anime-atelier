@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {libraryItems} from '../../../services/content-catalog.mjs'
 import {accessorySettings} from './accessories.js'
 import {loadAccessories} from '../../content/accessory-library.js'

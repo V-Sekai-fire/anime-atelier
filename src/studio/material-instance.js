@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Data-only reader for tagged, editor-side MaterialInstanceConstant
 // packages. The browser never loads a referenced package, shader or URL.
 const invalid=()=>{throw Error('Choose an uncooked UE 5.9 material instance with tagged parameters.')}

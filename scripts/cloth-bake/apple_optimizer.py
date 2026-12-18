@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Run the learned update on Metal with the tailored solver's native contacts."""
 
 import os

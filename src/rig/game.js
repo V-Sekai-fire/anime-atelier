@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep the fitted A-pose. Mixamo names identify homologous joints for
 // retargeting, while the local bind frames still belong to this character.
 const names={pelvis:'Hips',spine_01:'Spine',spine_03:'Spine1',spine_05:'Spine2',neck_01:'Neck',head:'Head'}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One closed density surface feeds the opaque interior at every game LOD.
 // Sample the final cut fibers, including bends between the knots. Building
 // this from a scalp ellipsoid would fill the part and lose long silhouettes.

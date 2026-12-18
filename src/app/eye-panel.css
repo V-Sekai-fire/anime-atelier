@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .creator-eye-panel .eye-toolbar,.creator-eye-panel .eye-line,.creator-eye-panel .eye-color,.creator-eye-panel .eye-coord,.eye-coord label{display:flex;align-items:center;gap:6px;min-width:0}
 .creator-eye-panel .eye-toolbar{padding:12px var(--gap) 9px}
 .eye-toolbar .choose,.eye-line .eye-preset-name,.eye-line .eye-saved{flex:1;min-width:0}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 /** Offline head-only checks. Arguments select the names of scenarios below. */
 const scenarios={
   ExpressionA:[{preset:'ue:Aera',hfVariant:25,hfStrength:.76,expression:'laugh',lashes:'LongCurl'},'.31,bun,-.72,head'],

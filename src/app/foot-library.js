@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {starter} from '../content/starter.js'
 import {applyFeet,captureFeet,sameFeet} from '../extremities/foot-presets.js'
 import {deleteFeet,listFeet,renameFeet,saveFeet} from '../platform/foot-library.js'

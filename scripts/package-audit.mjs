@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Check exactly what the source snapshot, static builds and Companion ZIPs
 // can expose. This guards known bytes and paths. It cannot establish rights.
 import {execFileSync} from 'node:child_process'

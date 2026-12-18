@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonPath} from '../../services/addon-path.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'

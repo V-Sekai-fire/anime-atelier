@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {alignFlow} from './line-field.js'
 import {N,stride,guides,sampleFibers,region,smoothLongLocks} from './curves.js'
 import {smooth} from '../portrait/surface.js'

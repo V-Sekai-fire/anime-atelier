@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {hasPackageFile} from '../platform/pack-reader.js'
 import {readAthletic} from './package-reader.js'
 import {poseDelta,surfacePreview} from './surface-preview.js'

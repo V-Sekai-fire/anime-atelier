@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {neckSections} from '../survey/neck.js'
 // Look up controls on the neutral surface. Triangle indices follow the same
 // points through morphing, posing, camera changes and UV splits.

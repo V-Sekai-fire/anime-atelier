@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 
 // Grow GPU buffers in blocks. Moving a tool changes the active triangle

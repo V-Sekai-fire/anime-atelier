@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createToeRefinement} from '../extremities/toe-refinement.js'
 import {createFootDetail} from '../extremities/foot-detail.js'
 import {createHandDetail,raisedFingernails} from '../extremities/hand-detail.js'

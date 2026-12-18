@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep testing older projects without surfacing the procedural cuts in the library.
 export async function legacyCut(page,name){
   await page.waitForFunction(()=>window.forma?.stage)

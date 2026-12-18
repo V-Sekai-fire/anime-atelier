@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,icon,span} from './ui.js'
 
 // The same instructions stay available inside a modal and above an open

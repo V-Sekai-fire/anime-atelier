@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .window.settings-window{
   width:min(810px,96vw);height:min(620px,92dvh);max-height:96dvh;overflow:hidden;
   border:1px solid var(--pg-border-3);border-radius:11px;box-shadow:0 24px 90px #0008,0 6px 18px #0004

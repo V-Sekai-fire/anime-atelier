@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Two-colour poster for a fictional act. Draw in ink space, then break up
 // both passes together so the same worn fibres show through every colour.
 import {CanvasTexture,SRGBColorSpace} from 'three'

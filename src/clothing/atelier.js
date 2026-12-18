@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {nightDesigns} from './night.js'
 import {includedAccessories,conflicts,garmentSlot} from './definitions.js'
 import {starter} from '../content/starter.js'

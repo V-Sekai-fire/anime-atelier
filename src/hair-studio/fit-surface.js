@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {origin,cell,size} from './contact.js'
 
 // Fitted body buffers are mutable. Compare to the last accepted rest shape,

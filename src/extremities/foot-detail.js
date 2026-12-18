@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Surface controls use the reference mesh as a material coordinate system.
 // Distances in these profiles are millimetres on that mesh, independent of pose.
 import {toes,toeLabels} from './controls.js'

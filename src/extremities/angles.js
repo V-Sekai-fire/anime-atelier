@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {templateFor} from '../posing/templates.js'
 import {smooth,clamp} from '../math/mesh.js'
 import {controlsFor,fingers,toes} from './controls.js'

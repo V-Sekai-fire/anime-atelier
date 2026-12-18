@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Brightness increases vertically. The horizontal axis transitions from
 // slate blue through sage and hazel to a warm brown.
 // These tints are offsets from neutral sRGB. Chroma peaks in the midtones.

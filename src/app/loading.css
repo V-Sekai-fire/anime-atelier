@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 /* Paint the editor theme and loader before the launcher or engine modules arrive. */
 :root{
   color-scheme:dark;background:var(--pg-app);color:var(--pg-text);

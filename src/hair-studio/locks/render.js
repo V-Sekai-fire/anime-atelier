@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {keyVector} from '../../studio/rig-light.js'
 import {origin,size} from '../contact.js'

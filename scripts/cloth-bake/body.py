@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Native triangle BVH for surface contacts and noncoplanar crossings."""
 
 import ctypes as c

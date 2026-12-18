@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import test from 'node:test'

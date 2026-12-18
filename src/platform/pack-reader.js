@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {web} from './host.js'
 
 // The inventory is a hint for optional assets only. Every actual read still

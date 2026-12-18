@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Catalog-only nylon for the synthetic block. New hollow courses follow
 // three fitting pins. The matting underneath open stitches is the studio
 // backdrop, never geometry taken from a character.

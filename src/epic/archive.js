@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from './package-reader.js'
 import {applySkin4,topology} from '../math/mesh.js'
 

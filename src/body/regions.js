@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // These masks live in model space and follow all poses. Hem distances use
 // smooth scalar coordinates so that interpolated pixels meet at a clean edge.
 export function smooth(a, b, x) {

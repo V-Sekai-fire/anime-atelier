@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 @import '@fontsource-variable/geist';
 @import '@fontsource/ibm-plex-mono/400.css';
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#20242b;font:13px 'Geist Variable',system-ui,sans-serif;--ink:#242a34;--accent:#4255d6;--edge:#e0e3e9;--wash:#eef0ff}

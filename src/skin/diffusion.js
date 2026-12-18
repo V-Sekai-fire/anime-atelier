@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 
 // d'Eon et al., GPU Gems 3 ch. 14, six radial Gaussians. After projection

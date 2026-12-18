@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Package writers produce bytes in memory. The caller controls the local save,
 // download gate and filename. None of these paths writes to the installed pack.
 export async function writeDNA(root,kind,model,state,{includeMetadata=true}={}){

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import characters from './creator-character-data.json' with {type:'json'}
 import {nativeTeeth} from '../head/teeth.js'
 

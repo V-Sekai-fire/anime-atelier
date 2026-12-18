@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Damped least squares on normalized control coordinates.
 export function minimize(size,sample,iterations,progress){
   const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0)

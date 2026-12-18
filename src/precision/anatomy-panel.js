@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {anatomy} from '../head/anatomy.js'
 import {regionalPresets} from './region-presets.js'
 import {button,div,pressed,h,clamp} from '../app/ui.js'

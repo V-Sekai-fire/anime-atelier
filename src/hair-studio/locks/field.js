@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {cell,origin,size} from '../contact.js'
 import {packSupport} from './support.js'
 

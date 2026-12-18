@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../platform/pack-reader.js'
 // One native solver per editor. Keep at most one running sample and the
 // latest requested targets. The main solver owns releases, undo and saves.

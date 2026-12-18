@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the actual UI with an isolated in-memory service. No traffic to
 // publishers, changes to user data or real acceptance of package terms.
 import assert from 'node:assert/strict'

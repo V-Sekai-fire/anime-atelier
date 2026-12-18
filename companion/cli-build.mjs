@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The editor ships the allowlisted service, without a native launcher or bundled Node.
 import {createHash} from 'node:crypto'
 import {copyFile,mkdir,mkdtemp,readdir,readFile,realpath,rm} from 'node:fs/promises'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Paint in the skin atlas with x increasing from the bridge to the temple.
 // Red is the base powder, green is the second pigment (usually the liner).
 import {bell,smooth,sat,sq} from './surface.js'

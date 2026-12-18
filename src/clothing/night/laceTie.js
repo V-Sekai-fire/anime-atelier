@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {CatmullRomCurve3,Vector3} from 'three'
 import {grid,mix,smooth,bell,crease,settle,tape} from '../sand-finish.js'
 import {shoulderHeight} from '../jacket-builder.js'

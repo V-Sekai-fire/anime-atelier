@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Registration lives in model metres, with (0, 0) on the centre of the
 // floor. Changing the character's height must not stretch the reference.
 export const angles=['Front','Side','Back']

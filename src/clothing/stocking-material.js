@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {normalizeMaterial,shaderDefaults} from './shader-settings.js'
 
 // Keep the same thread and dye through the ankle, with a denser heel and a

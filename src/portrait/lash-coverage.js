@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {random,smooth} from './surface.js'
 
 // Each style has a stable seed and two profiles (upper, lower).

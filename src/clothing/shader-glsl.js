@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {pullContourGLSL} from './pull-contour.js'
 import {tearGLSL,applyTearsGLSL} from './shader-tears.js'
 import {stockingFoldsGLSL} from './shader-folds.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A persistent worker owns one fitted actor and outfit. Only its current
 // interval is in flight. The first key beyond each interval permits smooth
 // interpolation without requiring a second worker to finish first.

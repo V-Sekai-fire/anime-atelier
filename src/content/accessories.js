@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Packages describe geometry, never executable code, URLs or filesystem paths.
 // Validate embedded project copies through the same boundary as new installs.
 import {z} from 'zod'

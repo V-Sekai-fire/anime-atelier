@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {configure} from '../posing/poses.js'
 import {digitAngles} from '../extremities/angles.js'
 import {digitPose} from '../extremities/captured-toes.js'

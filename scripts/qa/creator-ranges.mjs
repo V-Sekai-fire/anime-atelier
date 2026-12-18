@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {saveSettings} from './settings-controls.mjs'
 // Exercises the real Ctrl/stepper bindings through browser input. Queries of
 // internal state here are observations only. Run with dev or a built preview.

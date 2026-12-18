@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {controls,expressions,allExpressionPresets,allPresets} from '../head/catalog.js'
 import {anatomy} from '../head/anatomy.js'
 import {accents} from '../portrait/accents.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Uses the local procedural bob on a dev server. Count scene
 // draws independently of monitor refresh, then report a warmed orbit.
 import assert from 'node:assert/strict'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Old projects have no provenance. Treat every existing target as an artist pin.
 // Keep estimates in targets for the native solver and for backwards compatibility.
 export const estimated=(s,id)=>s.targets[id]!=null&&s.fitTargets?.[id]===s.targets[id]

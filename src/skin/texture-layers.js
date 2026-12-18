@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Share one array sampler between chest and garment maps.
 import * as T from 'three'
 export const chestKeys=['BaseColor','Normal','Cavity']

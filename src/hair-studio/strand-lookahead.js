@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // These views belong to the decoder's full outfit buffer. Transfer only
 // the two channels needed for sorting and recycle them with the result.
 function copyChannel(source,spare){

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Motion addresses articulated joints by name. Geometry and local axes come
 // from the loaded body, so the same graph works in the editor and workers.
 const chains=[],pins=[],source=[['root',''],['pelvis','root']]

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import runtime from '../../../services/epic-runtime.json' with {type:'json'}
 import tables from '../../../services/epic-tables.json' with {type:'json'}
 import sources from '../../../services/body-sources.json' with {type:'json'}

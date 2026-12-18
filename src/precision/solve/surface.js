@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferGeometry,BufferAttribute,Box3,Vector3,Matrix4,Ray,DoubleSide,Triangle} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 import {solveAlignment} from '../../conform/alignment.js'

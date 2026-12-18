@@ -1,0 +1,36 @@
+Format: https://www.debian.org/doc/packaging-manuals/dep5.html
+Upstream-Name: anime-atelier
+Upstream-Contact: chibifire <https://atelier.chibifire.com/>
+Source: https://atelier.chibifire.com/
+
+Files: public/thumbs/**
+Copyright: 2026 chibifire
+License: MIT
+
+Files: public/hair-bust/** public/body/**
+Copyright: 2026 chibifire
+License: MIT
+
+Files: public/hair-solver/**
+Copyright: AnyHair and DSH Studio contributors
+License: Apache-2.0
+
+Files: src/app/nixie/**
+Copyright: NixieFX contributors
+License: MIT
+
+Files: public/licenses/**
+Copyright: their respective publishers
+License: MIT
+
+Files: public/studio/**
+Copyright: 2026 chibifire
+License: MIT
+
+Files: *.webp *.png *.ico *.jpg
+Copyright: 2026 chibifire
+License: MIT
+
+Files: out/** output/** dist/**
+Copyright: 2026 chibifire
+License: MIT

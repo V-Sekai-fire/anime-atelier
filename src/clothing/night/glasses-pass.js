@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewPart,regions} from './glasses.js'
 
 // Even a slightly transmissive rim makes Three redraw the opaque scene

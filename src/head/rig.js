@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Euler,Matrix4,Quaternion,Vector3} from 'three'
 import {HEAD,JOINTS} from './archive.js'
 import {faces,allExpressionPresets} from './catalog.js'

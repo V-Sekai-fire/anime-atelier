@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Read generated data without executing code from the local workspace.
 import {readFileSync,realpathSync,statSync} from 'node:fs'
 import {join} from 'node:path'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // node pack-swatch.mjs private-atlas.jpg private-tile.png
 // ImageMagick 7. Use only with inspected 2×2 atlases (height, OpenGL
 // normal / perceptual roughness, ambient occlusion) in that order.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep the source arrays attached. Artists can orbit the head while the
 // packer reduces the meshes, binds joints and compresses the ZIP.
 export async function packageHair(ctx,name,onProgress,signal,{target='mobile',animation='auto'}={}){

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../platform/pack-reader.js'
 // Matching-topology body conformation. Input and results use Y-up centimetres,
 // before any heel correction. Only the packed rig defines basis or skin data.

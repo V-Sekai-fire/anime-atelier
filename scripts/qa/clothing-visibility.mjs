@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Use a fresh profile. Optionally pass a local project URL to exercise a saved outfit.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

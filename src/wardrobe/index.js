@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Group} from 'three'
 import {createTailored} from './tailor.js'
 import {contactLimit} from './ease.js'

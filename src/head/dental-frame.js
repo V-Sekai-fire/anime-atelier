@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Three rigid attachment points on each jaw supply its moving coordinate
 // system. Find them on the shared face binding, independent of crown shapes.
 // The native mouth topology is otherwise needed only for tongue and throat.

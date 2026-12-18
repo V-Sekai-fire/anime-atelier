@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Author static pose controls from direction targets. Rig lengths remain free."""
 
 import json

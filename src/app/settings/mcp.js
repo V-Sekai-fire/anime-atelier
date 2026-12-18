@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {web} from '../../platform/host.js'
 import {currentCompanion,ensureCompanion} from '../../platform/companion.js'
 import {attr,button,div,h,icon,info,span,toggle} from '../ui.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Numeric head-only stress sweep. No renderer, server or external I/O.
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'

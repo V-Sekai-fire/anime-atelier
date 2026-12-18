@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {projectScanPoint} from '../conform/custom/camera.js'
 import {moveCurve,curveLabel,markId,markKey,markType,viewPoints,viewCamera,viewportRect,indexedMarks,targetPixel} from '../conform/viewpoints.js'
 import {attr,div,clamp} from './ui.js'

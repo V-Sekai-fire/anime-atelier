@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {cell} from '../contact.js'
 import {headwearGLSL} from '../headwear.js'
 import {scalpProjectionGLSL} from '../scalp-field.js'

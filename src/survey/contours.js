@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../math/mesh.js'
 
 // In neutral model space, a given distance along the chest is not the same

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {div,span,button,h,fmt,download,slug,info,tool,attr} from './ui.js'
 import './range-report.css'
 

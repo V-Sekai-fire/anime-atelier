@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // First-party counts only. No URLs, file names, event targets or key values.
 const key='atelier.usage'
 const hosted=()=>location.origin==='https://atelier.chibifire.com'

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Offline tests for optional portrait colors, using only generated numeric fields."""
 
 import contextlib

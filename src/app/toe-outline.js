@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {digitControls,toes} from '../extremities/controls.js'
 import {toeLine} from '../extremities/outline.js'
 import {restoreKeys} from './reset.js'

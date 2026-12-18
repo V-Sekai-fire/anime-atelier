@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .window.custom-window{width:min(1130px,96vw);height:min(820px,94dvh);max-height:96dvh;overflow:hidden;overscroll-behavior:contain;background:var(--paper)}
 .custom-window[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .custom-window .modal-top{padding:9px 13px 9px 19px}

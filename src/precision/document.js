@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {checkNeckFit} from '../survey/neck.js'
 import {checkDentalIdentity} from '../head/dental-identity.js'
 import {materialPreset,readMaterialPreset,applyMaterialPreset} from '../portrait/eye-settings.js'

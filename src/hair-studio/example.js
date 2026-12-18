@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A closed, layered bob blockout for trying the actual mesh converter offline.
 export function example(){
   const positions=[],indices=[],cols=144,rows=49

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import { smooth } from './regions.js'
 
 const bell = (x, c, r) => smooth(r, 0, Math.abs(x - c))

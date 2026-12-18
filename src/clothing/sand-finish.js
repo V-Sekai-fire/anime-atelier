@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Folded tape and hardware in the same local frame as the cut. Dimensions
 // are metres. The profile rolls around the edge and returns on the inside.
 import {Vector3} from 'three'

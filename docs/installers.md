@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Installers
 
 Anime Atelier ships as one file per platform. Each one puts the application under the user's own account, needs no administrator rights and replaces itself in place.

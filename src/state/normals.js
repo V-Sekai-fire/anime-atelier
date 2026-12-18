@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from '../epic/package-reader.js'
 // The PCA rig defines the LOD 0 diagonals. Combined DNA defines the three
 // lower levels. Triangulation never depends on the current sculpt.

@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Photographic material review
 
 The target is a garment a viewer could mistake for a photograph, including at close range. A stylized reference can establish the design while a real textile establishes the surface. Judge the actual moving, lit editor asset. A convincing flat texture or a successful fit test proves only part of the result.

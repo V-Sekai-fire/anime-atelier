@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // In mesh order, one dense mean absolute strain and then only the signed
 // values on the rest ankle support. A bare or non-knit layout costs no keys.
 export function knitLength(layout){

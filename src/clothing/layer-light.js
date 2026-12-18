@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,BufferAttribute,DynamicDrawUsage,Vector3} from 'three'
 import {normals as vertexNormals} from '../math/mesh.js'
 import {nightPresets} from '../content/night.js'

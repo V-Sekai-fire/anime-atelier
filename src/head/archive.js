@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from '../epic/package-reader.js'
 export const HEAD=24049,JOINTS=870,TEETH=4246,EYE=770,LASH=2144
 export const LEFT=HEAD+TEETH,RIGHT=LEFT+EYE,LIDS=RIGHT+EYE

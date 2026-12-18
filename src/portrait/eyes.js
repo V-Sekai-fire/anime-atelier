@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {diameter,irisCentre} from './iris.js'
 import {cornea} from './cornea.js'

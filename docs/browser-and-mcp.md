@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 chibifire -->
+<!-- SPDX-License-Identifier: MIT -->
 # Browser Hosting and Local MCP
 
 This is a working architecture preview. The browser can load a separately installed character pack, open and save projects, and pair with a local assistant. A [shared Mac and Windows companion](companion.md) provides optional native services and a bundled MCP server. Procedural grooming and garment construction through MCP remain future work. Publication is still pending the review described in [LICENSES.md](../LICENSES.md).

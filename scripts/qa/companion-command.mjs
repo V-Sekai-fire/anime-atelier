@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise the actual Mac copy/paste flow on the local editor. Do not run
 // untrusted clipboard text. Reconstruct it independently from a clean build.
 import assert from 'node:assert/strict'

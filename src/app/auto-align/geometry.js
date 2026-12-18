@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Both sets of points use y up. Fit camera-plane translation and scale as
 // nuisance variables, so a smaller photo cannot make a person shorter.
 export function register(rows,face){

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 /**
  * Head-only preview, with no network listener or duplicate model files.
  * Run EXPORT=1 node scripts/portrait/review.mjs to verify the GLB round trip.

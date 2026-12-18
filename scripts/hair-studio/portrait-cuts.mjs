@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run with node scripts/hair-studio/portrait-cuts.mjs. No project or device
 // timing needed. This checks data, draws and bounds for all built-in cuts.
 // A small synthetic two-key bend exercises playback independent of clothing.

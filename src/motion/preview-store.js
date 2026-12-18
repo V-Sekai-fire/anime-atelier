@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {motionOutfit,beforePatternSolve} from './preview-outfit.js'
 import {bodySurface} from '../head/body-surface.js'
 import {motionSettings} from './preview-rest-settings.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {bakeExposure} from './exposure.js'
 import {clusterLocks} from './cluster.js'
 import {buildFrames} from './frames.js'

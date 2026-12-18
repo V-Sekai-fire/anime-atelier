@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Matrix4,Triangle} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 

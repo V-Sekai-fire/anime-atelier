@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createPoser} from '../posing/index.js'
 import {createRetargeter} from '../motion/retarget.js'
 import {loadClip} from '../motion/clip.js'

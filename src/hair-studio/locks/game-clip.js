@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createLockSolver,lockDt} from './motion.js'
 import {packFan} from './friction.js'
 import {shakeForce} from '../dynamics.js'

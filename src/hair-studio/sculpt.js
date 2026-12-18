@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Vector3} from 'three'
 import {N,stride} from './curves.js'
 

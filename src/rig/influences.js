@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Call enableFullSkin(gltf.scene) immediately after GLTFLoader.parseAsync.
 // The file itself is standard glTF with multiple JOINTS_n / WEIGHTS_n sets.
 // This optional adapter teaches Three's WebGLRenderer about the extra sets.

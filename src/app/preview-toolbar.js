@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {views,crops} from '../studio/view.js'
 import {routines} from '../motion/routines.js'
 import {controlFinder} from './control-finder.js'

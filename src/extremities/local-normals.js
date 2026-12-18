@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {expand,normals} from '../math/mesh.js'
 
 // A lifted point changes every corner of every incident triangle. For an

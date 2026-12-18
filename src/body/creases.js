@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import { smooth } from './regions.js'
 
 // The high-resolution MHR scan has compressible creases on its canonical

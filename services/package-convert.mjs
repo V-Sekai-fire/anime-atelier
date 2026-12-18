@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // This converter takes verified publisher inputs. Never write an archive
 // member to disk. The caller checks the final bytes before installation.
 import {readFile} from 'node:fs/promises'

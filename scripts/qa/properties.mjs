@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Selection, tool and preview lifetimes in an isolated browser session.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'

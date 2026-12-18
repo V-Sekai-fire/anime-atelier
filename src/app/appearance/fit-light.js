@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createPortraitSampler} from '../auto-align/portrait-sampler.js'
 import {motionGuard,protectedPoints,displaced} from '../../precision/solve/parameters.js'
 import {moods,defaultKeyElevation} from '../../studio/rig-light.js'

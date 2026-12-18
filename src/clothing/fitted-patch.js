@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {topology} from '../math/mesh.js'
 
 // The two render vertices at a UV seam share one physical stitch. Walk

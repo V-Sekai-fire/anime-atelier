@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise real pointer input on an isolated editor and verify world-space
 // constraints independently of the SVG projection.
 import {resolveAsset} from '../../services/epic-paths.mjs'

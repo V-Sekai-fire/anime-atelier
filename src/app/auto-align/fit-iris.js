@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {SRGBColorSpace,Vector3,WebGLRenderTarget} from 'three'
 import {cameraForReference} from '../reference-camera.js'
 import {adjusted,sliders} from '../../precision/solve/parameters.js'

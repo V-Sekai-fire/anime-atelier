@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Evaluate the same local angles, fitted axes, corrective skin and pad finish
 // as the editor. Keep the ankle in the fitted rest frame until registration.
 import {createPoser} from '../posing/index.js'

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .window.conform-window{width:min(620px,96vw)}
 .conform-window .modal-main{gap:12px;font-size:12px;min-width:0}
 .conform-window .hint{margin:0}

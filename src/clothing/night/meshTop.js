@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {regions as tee,finish as jerseyFinish,fibreNoise} from './longTee.js'
 export {cut} from './longTee.js'
 

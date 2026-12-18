@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {knitLength} from './preview-layout.js'
 
 function describe({id,mesh}){

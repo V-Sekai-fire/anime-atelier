@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Quaternion} from 'three'
 
 // Bind the full precision fitting data to this editor's landmark rows.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {garmentKey,garmentURL,pulloverKey} from './cloth-host.js'
 
 // Per-origin derived data, independent of the project and the much larger

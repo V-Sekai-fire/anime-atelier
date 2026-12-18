@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Read only the fabric's physical properties from the selected .zfab file.
 import {unzipSync} from 'fflate'
 

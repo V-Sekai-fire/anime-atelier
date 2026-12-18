@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Inputs, outputs and conversion programs are fixed by the release. The
 // caller owns the staging directory. No character data is served from here.
 import {execFile} from 'node:child_process'

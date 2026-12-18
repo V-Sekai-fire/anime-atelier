@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // UHP1 reference playback. This file is also exported as plain ES module
 // source with the trusted shader strings appended by the bake worker.
 // Keep it independent of the editor, authoring groom and simulation.

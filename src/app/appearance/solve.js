@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fitLight} from './fit-light.js'
 import {fitCheeks} from './cheeks.js'
 import {fitBrows} from '../auto-align/fit-brows.js'

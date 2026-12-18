@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {graph,surfaces} from './eye-materials.js'
 export {graph}
 const names={EyeShell:'M_eye_occlusion_unified',LacrimalFluid:'M_eye_lacrimal_fluid_unified'}

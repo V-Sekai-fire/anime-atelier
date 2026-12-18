@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {waistHeight} from './pattern-fit.js'
 import {shoulderHeight} from './jacket-builder.js'

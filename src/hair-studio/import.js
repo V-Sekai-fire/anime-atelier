@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {validFlowMap,unpackFlowMap,packFlowMap} from './flow-map.js'
 import {readLocalGLB} from '../wardrobe/import.js'

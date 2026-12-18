@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {drivers} from './solver-data.js'
 
 // Match the *responses* to equivalent driver targets. The two arms keep

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Vector3} from 'three'
 import {clamp} from './ui.js'
 

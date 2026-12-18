@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {test,before,after} from 'node:test'
 import assert from 'node:assert/strict'
 import {Quaternion,Matrix3,Vector3} from 'three'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run against the local editor in a fresh Chrome profile. Do not touch the artist's draft.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

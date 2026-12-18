@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fitFace} from './fit-face.js'
 import {irisFractions,neutralEyes} from './iris-height.js'
 import {fitIris} from './fit-iris.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // FRMA v1. The header describes aligned little-endian typed array slices.
 // Keep numeric formatting stable for existing projects and content digests.
 import {createHash} from 'node:crypto'

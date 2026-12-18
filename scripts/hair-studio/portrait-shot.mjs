@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Mount the real downloaded hair back on the animated, detached character.
 // No replacement character or reference photography enters the game pack.
 import {readFileSync} from 'node:fs'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {min,max,mix} from './core.js'
 
 // Bound the fabric allowance by other nearby body surfaces, particularly

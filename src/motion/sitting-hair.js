@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {previewHair} from '../hair-studio/preview.js'
 
 // Section workers can finish in any order. Only the small lock state crosses

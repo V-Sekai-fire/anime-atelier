@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // COMPANION_BROWSER=1 node --test tests/companion/reconnect.test.mjs
 // A fresh browser context with an entirely synthetic service and popup.
 // No server, user profile, installed Companion or external origin is used.

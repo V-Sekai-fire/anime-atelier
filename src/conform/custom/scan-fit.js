@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferAttribute,BufferGeometry,Triangle,Vector3} from 'three'
 import {MeshBVH,CENTER} from 'three-mesh-bvh'
 import {normals} from '../../math/mesh.js'

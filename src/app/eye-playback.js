@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {eyeMotion} from '../portrait/eye-motion.js'
 import {div,span,choose,tool,pressed,clamp} from './ui.js'
 import './gaze.css'

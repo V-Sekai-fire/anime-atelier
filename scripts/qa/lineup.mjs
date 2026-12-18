@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 const [out='views',source='[{"key":"asian"}]',angles='[0,0.68,1.571,3.14159]',focus='full']=process.argv.slice(2)

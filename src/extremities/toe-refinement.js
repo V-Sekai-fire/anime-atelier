@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createPatch,reconstruct} from '../dynamics/refine.js'
 import {layerTree} from '../clothing/cloth-contact.js'
 import {smooth} from '../math/mesh.js'

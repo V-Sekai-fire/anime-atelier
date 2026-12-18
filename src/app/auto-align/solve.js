@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {step} from '../../precision/solve/step.js'
 
 const norm=v=>v.reduce((sum,n)=>sum+n*n,0)

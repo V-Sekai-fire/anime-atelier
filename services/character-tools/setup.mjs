@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Conversion tools live in Companion's private store. Only the local installer
 // and a reviewed package install may download them. A check stays offline.
 import {execFile} from 'node:child_process'

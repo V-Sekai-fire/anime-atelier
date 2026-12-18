@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Continuous measurements use real Dynamic stage updates with no readback,
 // encoding or synthetic draws. Paired measurements separately revisit the
 // same pose twice, toggling the hair passes and refreshing the shadows.

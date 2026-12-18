@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Small additive anatomical refinements in the fitted bind pose. All weights
 // live in the original neutral coordinates and therefore survive reposing.
 import {shinGain,shinDisplacement} from './shin.js'

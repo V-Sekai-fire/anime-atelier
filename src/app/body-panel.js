@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sculptOffsets} from './sculpt-offsets.js'
 export {sculptOffsets}
 import {pinned,estimated,forgetEstimate,fitBounds} from './fit-targets.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attachPack} from '../../platform/pack-reader.js'
 import './panel.css'
 import {h,button,div,span,attr,download} from '../../app/ui.js'

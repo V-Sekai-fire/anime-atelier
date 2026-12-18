@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 /**
  * Copyright (C) 2012 Jorge Jimenez (jorge@iryoku.com)
  * Copyright (C) 2012 Diego Gutierrez (diegog@unizar.es)

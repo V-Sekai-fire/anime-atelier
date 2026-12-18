@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Shape, pigment, cosmetic coverage and specular response are deliberately
 // independent. Rest-space distances travel with the skin through smiles.
 import * as T from 'three'

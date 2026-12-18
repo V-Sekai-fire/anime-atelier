@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createDigitSculpt} from '../../src/extremities/sculpt.js'

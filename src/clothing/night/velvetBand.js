@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {neckline,cord,sweep,tau} from './choker-fit.js'
 
 export const clearance=.0004

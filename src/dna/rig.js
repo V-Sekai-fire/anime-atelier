@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion, Euler, Vector3, Matrix4} from 'three'
 import {balanceShoulders} from '../posing/shoulders.js'
 import {gunzipSync} from 'fflate'

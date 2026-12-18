@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {lateralGain,lateralDisplacement} from './lateral-relief.js'
 
 // Cross-sections in the same welded material chart as foot-detail.

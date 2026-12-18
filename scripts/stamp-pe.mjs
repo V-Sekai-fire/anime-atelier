@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // Stamp a Windows executable: the product icon and the version resource,
 // written straight into the PE's .rsrc section.

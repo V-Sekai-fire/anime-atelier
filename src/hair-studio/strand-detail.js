@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {N,guides} from './curves.js'
 import {rootDefaults,rootLength,rootPigmentGLSL} from './root-pigment.js'

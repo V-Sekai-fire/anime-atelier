@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {fullFitKey} from './drape.js'
 import {garmentBackend,pulloverOptimizer} from './cloth-host.js'
 

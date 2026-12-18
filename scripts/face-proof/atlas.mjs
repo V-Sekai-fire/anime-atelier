@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run with an optional directory of licensed BodyParts3D 4.0 OBJ files.
 import {addonOutput} from '../../services/addon-path.mjs'
 import {convertAtlas} from '../../services/package-convert.mjs'

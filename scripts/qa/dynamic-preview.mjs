@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {saveSettings} from './settings-controls.mjs'
 // Exercise the actual Body toolbar and slider in a temporary browser profile.
 import {chromium} from 'playwright-core'

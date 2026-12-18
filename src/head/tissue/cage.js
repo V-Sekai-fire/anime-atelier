@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD} from '../archive.js'
 import {cable} from './path.js'
 import {registerSkull} from './skull.js'

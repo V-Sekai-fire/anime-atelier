@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {nickel} from './hipChain-hardware.js'
 import {cargoPockets} from './cargo-pockets.js'
 import {grid,bell,smooth,mix} from '../sand-finish.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute} from 'three'
 import {clamp,smooth} from '../math/mesh.js'
 

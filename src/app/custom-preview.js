@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {viewportCursor} from './viewport-cursor.js'
 import {cameraGuides} from './custom-guides.js'
 import {captureView} from '../conform/viewpoints.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Exercise both collections in a fresh browser profile using a built-in rig.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

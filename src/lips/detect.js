@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Both detector paths return the same editable screen-space trace. The face
 // model supplies a search region, not a trusted classification of contact.
 const rings={

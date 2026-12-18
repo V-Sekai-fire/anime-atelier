@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The terminal verifies either the download or this installed entry point.
 // cli-build.mjs embeds releaseFiles, the expected hashes of all other files.
 import {createHash} from 'node:crypto'

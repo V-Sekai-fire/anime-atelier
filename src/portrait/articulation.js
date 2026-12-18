@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {normals} from '../math/mesh.js'
 import {applyLashSlot} from '../studio/material-slots.js'
 import {dentition} from './dentition.js'

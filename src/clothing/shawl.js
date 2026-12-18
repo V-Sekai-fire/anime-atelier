@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export const shawlCourses=12
 
 // A single rectangular shawl. Each station runs across the fabric from

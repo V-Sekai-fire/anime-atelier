@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Pullover block in millimetres above the fitted waist. The sleeve opening on
 // the wearer's left extends over the upper arm in the fitting T pose. The
 // turned neckline follows that seam when the arm comes down.

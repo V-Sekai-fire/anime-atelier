@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Keep projected marks in the reference frame of tear-pattern.js. The
 // material UV chart can be rotated and may have seams through a mark.
 export const tearGLSL=/* glsl */`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,div,h,icon,info,pressed,span,title,titleRow,toggle,tool} from './ui.js'
 import './digit-library.css'
 

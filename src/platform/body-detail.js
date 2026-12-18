@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The private surface archive stores four row-differenced RGB planes.
 // Decode only the body normal and cavity planes. The other two belong
 // to the neck on the face tile. No albedo or character data is needed.

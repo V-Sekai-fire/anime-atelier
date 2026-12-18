@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import tables from '../epic/tables.js'
 
 // The private service and Companion supply only verified catalog keys.

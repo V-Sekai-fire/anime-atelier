@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {names} from './studio-presets.js'
 import {athleticKey} from '../epic/definition.js'
 import {blendSources} from '../head/operations.js'

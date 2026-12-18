@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local cosine-weighted obscurance from oriented skin patches. A symmetric
 // alternative to tracing rays per vertex (Bunnell, GPU Gems 2, ch. 14).
 // Input positions in metres, unit normals, all indexed by welded skin ID.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Real workers, isolated storage. Count starts as well as checking playback:
 // a second worker restoring the same loop from disk would hide a regression.
 import {chromium} from 'playwright-core'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {exportTextureSize} from './settings-controls.mjs'
 import {studio} from './material-mode.mjs'
 import {chromium} from 'playwright-core'

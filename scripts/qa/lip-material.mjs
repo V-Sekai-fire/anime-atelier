@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Synthetic chart only. Run against the local Vite dev server.
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'

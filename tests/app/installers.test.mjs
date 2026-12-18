@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {buildIcon} from '../../scripts/make-icon.mjs'
 // SPDX-License-Identifier: MIT
 import test from 'node:test'

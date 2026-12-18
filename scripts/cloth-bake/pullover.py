@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """NeDO patterns for the crew knit and hooded pullover.
 
 The render mesh has split UV seams, decorative trim, and doubled edges.

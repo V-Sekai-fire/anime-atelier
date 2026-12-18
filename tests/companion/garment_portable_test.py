@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Run with the companion core venv, PYTHONPATH=<source>:<metal/src>."""
 
 import base64

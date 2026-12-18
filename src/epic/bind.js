@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export function updateHelpers(data,positions,joints,round=Number){
   const prev=joints.slice()
   for(const [i,src] of data.dependent){

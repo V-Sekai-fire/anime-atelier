@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Map anatomical controls to the fitted DNA skeleton and the welded surface.
 // Prefixes include half-angle, joint-pad and tendon helper bones.
 import {Quaternion,Vector3} from 'three'

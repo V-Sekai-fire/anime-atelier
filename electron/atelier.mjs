@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // The desktop application: one process that serves the static editor and runs
 // the Companion beside it, so opening Anime Atelier is all a user has to do. The

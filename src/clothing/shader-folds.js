@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The optional normal atlas uses Sakura Rabbit's Stocking Tears artwork.
 // Each band wraps around a local axis. Its two rows belong to the negative
 // and positive sides, respectively. All distances here are rest millimetres.

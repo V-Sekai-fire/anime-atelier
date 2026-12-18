@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {jewelry} from './definitions.js'
 import {back,mandrelRadius as R} from '../content/accessories.js'
 

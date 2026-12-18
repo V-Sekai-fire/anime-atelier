@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import './style.css'
 import {download} from './app/download.js'
 import {previewSkin} from './skin/preview.js'

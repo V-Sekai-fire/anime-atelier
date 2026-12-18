@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {damageHold,damageRegions} from './definitions.js'
 
 export const MAX_DAMAGE_MARKS=128

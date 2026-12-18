@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {blocksRigEdit} from '../rig/schema.js'
 import {button,div,fmt,info,titleRow,toggle} from './ui.js'
 import {propertyNumber,propertyReadout} from './inspector.js'

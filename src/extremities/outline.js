@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {controlsFor,toes} from './controls.js'
 
 // Assign the welded skin once. Combined influence across both phalanges

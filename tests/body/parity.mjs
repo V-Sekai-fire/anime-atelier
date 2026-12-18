@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonPath} from '../../services/addon-path.mjs'
 // Dedicated numerical worker for scripts/body/parity.py. The stdout protocol
 // carries float32 arrays, never full 3D assets or rendered images.

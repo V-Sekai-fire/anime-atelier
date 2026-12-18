@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Local bending resistance. Fit a rotating material frame to each
 // overlapping patch. Match curvature in that frame, never to a world
 // orientation. Patches can hinge progressively along the entire drop.

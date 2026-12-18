@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {readRuntime} from '../epic/package-reader.js'
 // Local, topology-only template. Load on demand so the body editor can
 // start without touching the DNA assembly tables.

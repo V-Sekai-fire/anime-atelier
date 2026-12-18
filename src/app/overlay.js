@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {viewportCursor} from './viewport-cursor.js'
 import {smoothingStroke} from '../head/smoothing.js'
 import {pairedDrag,regionDrag} from './dual-blend.js'

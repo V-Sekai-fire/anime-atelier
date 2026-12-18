@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {problem} from './project-file.js'
 
 // Personal styles belong to the user's workspace. Both adapters expose the

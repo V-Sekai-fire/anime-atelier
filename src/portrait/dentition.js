@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {crownShadows} from './crown-shadows.js'
 import {dentalColors} from '../head/dental-color.js'

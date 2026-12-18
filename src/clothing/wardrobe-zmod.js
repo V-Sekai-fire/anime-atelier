@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Import a .zmod block as editable 2D pattern pieces. The user can arrange
 // the pieces and sew any open edges after import.
 import {createGarment} from './wardrobe.js'

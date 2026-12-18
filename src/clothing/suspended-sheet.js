@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // A panel hanging from one sewn edge. Integrate in world space. The
 // moving support only supplies positions along the seam and a tangent at
 // the seam. Everything past it is held up by the other threads or contact.

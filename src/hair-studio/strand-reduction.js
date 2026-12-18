@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {N} from './curves.js'
 import {fractions} from './strand-spans.js'
 import {viewAxes,visibility} from './strand-visibility.js'

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .pose-float{position:absolute;top:0;left:0;width:164px;padding:5px 6px;z-index:2;border-radius:8px;background:#202128f5;color:#f4f4f5;border:1px solid #ffffff2b;box-shadow:0 3px 12px #12121b38;user-select:none}
 .pose-float[hidden],.ref-active .canvas-host>.pose-float,.finding .pose-float,.pose-float.dragging .pose-caption,.pose-float:not(.dragging) .pose-readout{display:none}
 .pose-caption{display:flex;align-items:center;height:22px;justify-content:space-between;padding-left:5px}

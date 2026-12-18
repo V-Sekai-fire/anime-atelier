@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // JS evaluation of the Momentum Human Rig v1.2.2 (Meta Platforms, Apache-2.0).
 // This port uses sparse rows, reduced-precision direction vectors, and an affine
 // skinning palette. The raw solver operates in centimetres to match MHR units.

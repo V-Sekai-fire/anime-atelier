@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Vector3} from 'three'
 import {createNativeBody} from '../epic/native.js'
 import {solveDesign} from '../epic/design.js'

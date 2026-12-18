@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // One continuous piece of embroidered tulle. Draw the ground and then work
 // up from the open connecting bars to the much heavier clusters of buds.
 import {CanvasTexture,RepeatWrapping} from 'three'

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Run with the cloth-bake venv and PYTHONPATH pointing to its source checkout."""
 
 import unittest

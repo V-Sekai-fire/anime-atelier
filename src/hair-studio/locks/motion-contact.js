@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Work on the moving lock envelope, before individual hairs are expanded.
 // Use center, rail and chord probes in the same skull space as the rest fit.
 const {abs,max,min,sqrt}=Math

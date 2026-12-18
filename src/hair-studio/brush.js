@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import * as T from 'three'
 import {N,guides,style,accentMask} from './curves.js'
 import {scissors} from './scissors.js'

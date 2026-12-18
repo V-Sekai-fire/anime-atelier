@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {step,folded} from './step.js'
 export {step,folded}
 import {Vector3} from 'three'

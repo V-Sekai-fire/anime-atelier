@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // All four renders occupy the same decoded video frame. A seek, pause or
 // dropped video frame never shows different animation times on either side.
 const centers=JSON.parse(document.getElementById('centers').textContent)

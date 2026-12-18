@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {OrthographicCamera,PerspectiveCamera} from 'three'
 import {cameraForScan,customFaceCurves,customFaceLandmarks,projectScanPoint} from '../../../src/conform/custom/index.js'
 

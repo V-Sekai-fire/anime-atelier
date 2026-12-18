@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Matrix4,Vector3} from 'three'
 import {attr,button,choose,div,h,info,pressed,section,select,span,toggle,tool} from '../app/ui.js'
 import {guides,N,stride,validLockGroupName} from './curves.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {sampleEdge,edgeLength} from './pattern.js'
 import {panelBounds,reversedSeam} from './draft-tools.js'
 

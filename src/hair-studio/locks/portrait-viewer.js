@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The viewer imports its own loader and shaders. No code from a ZIP runs.
 import {createPortraitLoader} from './portrait-player.js'
 import {portraitPrograms} from './portrait-programs.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {faceOutline} from './face-outline.js'
 import {silhouette} from './silhouette.js'
 import {estimateCamera} from './projection.js'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Run with the development server up. Uses a fresh Chrome context.
 import {resolveAsset} from '../../services/epic-paths.mjs'
 import {chromium} from 'playwright-core'

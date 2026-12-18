@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {BufferGeometry,DirectionalLight,Float32BufferAttribute,Group,Mesh,PerspectiveCamera,Scene,Vector3} from 'three'

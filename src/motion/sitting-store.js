@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Long takes have a separate bounded cache so they cannot evict the
 // artist's short dynamic loops. Each section commits atomically.
 import {lockMotionLength,packLockMotion,unpackLockMotion} from '../hair-studio/locks/codec.js'

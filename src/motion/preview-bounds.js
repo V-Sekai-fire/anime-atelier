@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Linear interpolation cannot move a vertex outside the interpolated
 // bounds of the source keys. Cache each key once in the decoder worker.
 const cache=new WeakMap()

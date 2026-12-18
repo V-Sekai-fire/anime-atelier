@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {eyeLimits,eyeReset,defaultEyes,eyePresets,materialConstants} from './eye-defaults.js'
 import characters from './creator-character-data.json' with {type:'json'}
 export {eyeLimits,eyeReset,defaultEyes,eyePresets,materialConstants}

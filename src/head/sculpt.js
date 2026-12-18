@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion,Vector3} from 'three'
 
 // Solve (A^T W A + lambda I) x = A^T W d. Factor once per set of

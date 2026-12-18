@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createSculpt} from './sculpt.js'
 
 // Every drag starts from its own immutable BeginDragState. Store its actual

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // New profiles can open in plain sculpt mode. Exercise the real viewport
 // selector before comparing iris, skin, lash or makeup pixels.
 export async function studio(page){

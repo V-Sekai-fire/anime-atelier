@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Native design targets. Some require expanded ranges for manual entry.
 // Measurements are in cm, except for the last three semantic controls.
 export const asianPreset={

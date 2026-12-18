@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Publisher paths and file hashes only. The same plan drives Companion, local
 // development and the browser review. Never accept a URL or path from the UI.
 import pins from './character-pins.json' with {type:'json'}

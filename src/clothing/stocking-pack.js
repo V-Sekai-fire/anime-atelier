@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Shared by rendering, placement, and pose workers. Load data, never JS,
 // from the optional local pack. Each span is skip, count, data.
 import tables from '../epic/tables.js'

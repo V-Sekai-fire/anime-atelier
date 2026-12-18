@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Horizontal slices through bent legs include the knees. If used as the hip
 // circumference they turn a short pattern into a knee-length one. Instead,
 // measure each warp in the neutral cut and lay it over the lap by arc length.

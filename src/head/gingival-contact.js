@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Estimate tissue proximity in a narrow band in the solved rest pose.
 // Store distances in millimetres. Both sides of the interface share
 // the same distance samples, including after a crown has been intruded.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {starter} from '../content/starter.js'
 import {browMuscles} from './brow-muscles.js'
 // Licensed editor states are listed

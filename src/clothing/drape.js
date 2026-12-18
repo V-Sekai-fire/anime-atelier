@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {bodySurface} from '../head/body-surface.js'
 import {isPullover} from './definitions.js'
 import {requestBake} from './bake-request.js'

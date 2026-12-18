@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Ctrl + Shift. Prepare the
 // source bodies off the active layer stack. A release that races a load
 // is remembered and results in just one undoable operation when ready.

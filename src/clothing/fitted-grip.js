@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Triangle,Vector3} from 'three'
 import {clamp,smooth} from '../math/mesh.js'
 import {gripCollider} from './cloth-contact.js'

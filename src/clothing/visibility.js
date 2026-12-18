@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The master switch hides a whole outfit without changing individual layers.
 // Hidden alternatives and files sitting in the import slots aren't worn.
 export function hasClothing({engine,wardrobe,attachments,look}){

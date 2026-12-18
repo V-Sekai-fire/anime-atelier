@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 export const companionPurpose='Once installed on your computer, it prepares character files and uses your GPU for cloth simulation and 3D hair generation when supported.'
 
 // Use the exact same locally constructed, hash-pinned command for both choices.

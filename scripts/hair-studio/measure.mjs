@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Reproduce the CPU portion of the standard 5 s Dynamic hair loop.
 // From Anime Atelier run node scripts/hair-studio/measure.mjs path/to/style.hair
 // No editor, external service, project write, browser or GPU required.

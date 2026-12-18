@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Render the preset, settled shape and two edits with a fixed lens, camera
 // and base layer. Run with the editor's dev server on port 5848.
 import {chromium} from 'playwright-core'

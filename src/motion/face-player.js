@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD,LEFT,RIGHT,LIDS} from '../head/archive.js'
 import {headFrame} from '../head/projection.js'
 import {previewAttachments} from '../head/weld.js'

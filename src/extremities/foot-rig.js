@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Surface hinges for DNA meshes whose lesser toes have only two native
 // phalanges. All bands follow vertex identity, including in a rolled pose.
 import {Quaternion,Vector3} from 'three'

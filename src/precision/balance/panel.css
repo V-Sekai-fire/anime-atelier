@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .face-balance{display:grid;gap:0;min-width:0;color:var(--pg-text);font:12px/1.4 var(--pg-interface-font)}
 .face-balance [hidden],.face-balance .bal-note:empty{display:none!important}
 .face-balance button{border:1px solid var(--pg-border-2);border-radius:4px;min-height:26px;min-width:0;padding:3px 7px;gap:6px;background:var(--pg-raised);font:500 12px var(--pg-interface-font)}

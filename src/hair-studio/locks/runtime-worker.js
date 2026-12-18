@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {strFromU8,strToU8,zipSync} from 'fflate'
 import {N,stride,accentMask} from '../curves.js'
 import {guideRootLengths,rootMaterial,rootPigmentGLSL} from '../root-pigment.js'

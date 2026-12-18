@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Plate geometry is opt-in so older projects keep their original nail beds.
 export function addNailControls({shape,hands,fingers,feet,toes,labels,digitControls}){
   const start=digitControls.length

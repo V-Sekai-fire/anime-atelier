@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {createLegLift} from '../extremities/lift.js'
 import {createToeRelax} from '../extremities/relax.js'
 import {restProfile} from '../extremities/rest-profile.js'

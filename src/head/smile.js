@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {HEAD} from './archive.js'
 
 // Corrective in the welded template's millimetre frame. Cache the weights

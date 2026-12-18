@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The draft uses millimetres with positive Y pointing down. Keep the curve,
 // its grading marks and interior pins together under each 2D transformation.
 import {edgeLength, sampleEdge} from './pattern.js'

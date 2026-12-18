@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Offline synthesis of seamless skin microrelief, no scans or external assets.
 // 51.2 mm square, 50 µm / texel. Heights are in texels. Store normal slopes
 // and their mean squared length so mipmaps can retain unresolved variance.

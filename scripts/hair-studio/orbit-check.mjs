@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // PROJECT=/path/to/actor.ultrahuman DRAPE=/path/to/fit.json node scripts/hair-studio/orbit-check.mjs
 // Uses an ephemeral browser, an already-running local editor, and the real fitted
 // Hybrid scene. Pixel readbacks intentionally synchronize draws. These are NOT

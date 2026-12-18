@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {gluteControls,gluteSettings} from '../epic/glutes.js'
 import {breastControls,breastSettings,physicsControls,physicsSettings} from '../epic/breasts.js'
 import {button,choose,div,fmt,slider,span,toggle} from './ui.js'

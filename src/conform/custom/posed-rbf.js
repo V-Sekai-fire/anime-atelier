@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Reader,requireDNA,equalBytes} from '../../dna/format.js'
 
 // Parse offsets from the known assembly archive only. Never take a size or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {legacyCut} from './legacy.mjs'
 import {chromium} from 'playwright-core'
 import {mkdirSync} from 'node:fs'

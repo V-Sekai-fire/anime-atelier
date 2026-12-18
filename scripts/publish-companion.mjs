@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Maintainer command. Build and audit in isolation before asking the locally
 // authenticated Railway CLI for credentials. Never source a project .env.
 import {execFileSync} from 'node:child_process'

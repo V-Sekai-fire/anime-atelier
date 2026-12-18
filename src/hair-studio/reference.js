@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {attr,button,choose,div,info,pressed,readFile,section,slider,span,tool} from '../app/ui.js'
 import './reference.css'
 

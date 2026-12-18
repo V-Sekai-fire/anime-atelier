@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Box3,Sphere} from 'three'
 import {normals} from '../math/mesh.js'
 import {previewSurfaceMesh} from '../clothing/preview-geometry.js'

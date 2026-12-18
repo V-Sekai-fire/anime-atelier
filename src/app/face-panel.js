@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {neckFitControls} from '../survey/neck.js'
 import tables from '../epic/tables.js'
 import {atlasKey} from '../../services/package-catalog.mjs'

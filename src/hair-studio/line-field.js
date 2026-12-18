@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {smooth} from '../portrait/surface.js'
 
 // Each segment votes for an unoriented line. Interpolate the six entries

@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .texture-panel>.pad>.choose{width:100%}
 .texture-panel>.pad>.choose button{flex:1}
 .material-slots .pg-input{min-width:0;max-width:70%;font-size:11px;padding:3px 7px}

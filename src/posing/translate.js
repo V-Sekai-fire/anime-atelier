@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Quaternion,Vector3} from 'three'
 
 // Hand-placed offsets are metres in the parent's rotating frame. Apply after

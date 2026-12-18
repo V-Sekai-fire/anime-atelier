@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {random,sat,smooth,lerp} from './surface.js'
 
 // A shared clock for the pair. Targets are offsets in the native signed

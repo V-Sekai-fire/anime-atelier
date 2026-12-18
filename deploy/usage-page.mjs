@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Server-rendered, aggregate numbers only. No external resources or scripts.
 export function usageLogin(message=''){
   return `<!doctype html>

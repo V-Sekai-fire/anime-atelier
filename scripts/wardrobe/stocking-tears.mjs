@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {addonOutput} from '../../services/addon-path.mjs'
 // Offline only. Pass the updated Stocking Tears project zip as the first argument.
 // The application consumes raw linear RGBA bytes, one complete mask per layer,

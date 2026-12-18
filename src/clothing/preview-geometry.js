@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {Frustum,Sphere,Matrix4,Vector4} from 'three'
 import {previewIndexBuffer} from './preview-index.js'
 

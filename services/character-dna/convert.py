@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
 """Convert pinned DNA 2.5 inputs to Anime Atelier's private interchange tables.
 
 Only accept the exact input family in recipe.json. Mesh indices and record

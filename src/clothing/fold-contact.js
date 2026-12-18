@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Vertex / triangle contact within an open rectangular cloth net. A
 // vertex may land between samples even when all pairs of particles are
 // separated. Project along the normal on its original side of the face.

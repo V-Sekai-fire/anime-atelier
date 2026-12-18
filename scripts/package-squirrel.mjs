@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 // The installers, in the shape Discord ships: one file per platform that puts
 // the application under the user's own profile and replaces it in place.

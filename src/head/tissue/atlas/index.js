@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // Orbital and upper facial anatomy from BodyParts3D 4.0. See public/licenses/BodyParts3D.txt for provenance.
 // Patient left, superior, anterior. Units are millimetres in the scleral midpoint frame.
 import {inflateSync} from 'fflate'

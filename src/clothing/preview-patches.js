@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 import {MeshoptSimplifier} from 'meshoptimizer/meshopt_simplifier.module.js'
 
 // Work in local vertex numbers. A sparse patch in a large garment must

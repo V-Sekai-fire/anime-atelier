@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 chibifire */
+/* SPDX-License-Identifier: MIT */
 .saved-faces{border-bottom:1px solid var(--line)}
 .saved-faces .group-title{flex-wrap:wrap;gap:6px}
 .saved-faces .saved-face-actions{display:flex;gap:8px;align-items:center}

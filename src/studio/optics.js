@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 chibifire
+// SPDX-License-Identifier: MIT
 // The toolbar uses a horizontal Super 35 filmback and centimetres.
 // A Three perspective camera stores vertical FOV and metre-based distances.
 const degrees=180/Math.PI
