@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dev-shell:
+    name: flake.nix and the dev shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: determinatesystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Evaluate the flake for every declared system
+        run: nix flake check --no-build
+
+      - name: Enter the dev shell
+        run: |
+          node_version=$(nix develop --command node --version)
+          echo "node $node_version"
+          case "$node_version" in
+            v24.*) ;;
+            *) echo "Expected the Node.js CI tests on (v24.x), got $node_version" >&2; exit 1 ;;
+          esac
+
+      - name: The shell supplies its own toolchain
+        run: |
+          # The runner has Node and yarn of its own, and `nix develop` keeps the
+          # ambient PATH, so asking what is installed proves nothing. Ask where
+          # it came from: the flake's Node must be the store path it declares.
+          node_path=$(nix develop --command sh -c 'command -v node')
+          echo "node: $node_path"
+          case "$node_path" in
+            /nix/store/*) ;;
+            *) echo "Node came from the runner, not flake.nix: $node_path" >&2; exit 1 ;;
+          esac
+          nix develop --command sh -c 'command -v uv' >/dev/null \
+            || { echo "uv is declared in flake.nix but missing from the shell" >&2; exit 1; }
+
+      # The same checks the standalone CI job used to run, from inside the
+      # toolchain the flake declares: no second workflow, no second Node.
+      - name: The checks in the dev shell
+        run: |
+          nix develop --command npm ci
+          nix develop --command npm run licenses:check
+          nix develop --command npm run packages:audit -- --source-only
+          nix develop --command npm run test:public
+          nix develop --command npm run build:web
+          nix develop --command npm run packages:audit
