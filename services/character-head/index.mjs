@@ -12,7 +12,7 @@ import pins from '../character-pins.json' with {type:'json'}
 import {SetupError} from '../character-download.mjs'
 import {compressHead} from './archive.mjs'
 import {conversionEnv,verifiedPython} from '../character-tools/python.mjs'
-import {dataHome} from '../services/paths.mjs'
+import {dataHome} from '../paths.mjs'
 
 const run=promisify(execFile)
 const windows=process.platform==='win32'

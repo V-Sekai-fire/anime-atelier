@@ -17,18 +17,19 @@ export const productName=' Anime Atelier'.trim()
 export function dataHome(env=process.env,platform=process.platform){
   if(env.ATELIER_HOME)return resolve(env.ATELIER_HOME)
   const home=homedir()
+  // Windows keeps its files with the application rather than in the profile,
+  // which is where an installed program's data belongs and where the solver
+  // and the API keys already were.
   if(platform==='win32'){
     const local=join(env.LOCALAPPDATA||join(home,'AppData','Local'),productName)
     // A machine that ran an earlier build has its files under the profile.
-    // Reading them where they are beats moving a user's character files.
-    if(!existsSync(local)){
-      const legacy=join(home,productName)
-      if(existsSync(legacy))return legacy
-    }
+    // Reading them where they are beats moving a user's character library.
+    if(!existsSync(local)&&existsSync(join(home,productName)))return join(home,productName)
     return local
   }
-  if(platform==='darwin')return join(home,'Library','Application Support', productName)
-  return join(env.XDG_DATA_HOME||join(home,'.local','share'),productName)
+  // macOS and Linux keep the root the Companion has always used, so an update
+  // does not orphan a project library or a solver.
+  return join(home,productName)
 }
 
 // The solver runtimes, which are large and belong under the data root rather

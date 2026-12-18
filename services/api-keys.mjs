@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
-import {dataHome} from '../services/paths.mjs'
+import {dataHome} from './paths.mjs'
 
 function dataDir(){
   return dataHome()

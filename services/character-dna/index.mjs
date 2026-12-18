@@ -10,7 +10,7 @@ import {conversionEnv,verifiedPython} from '../character-tools/python.mjs'
 import {pythonFailure,verifiedOutput} from '../character-tools/results.mjs'
 import pins from '../character-pins.json' with {type:'json'}
 import recipe from './recipe.json' with {type:'json'}
-import {dataHome} from '../services/paths.mjs'
+import {dataHome} from '../paths.mjs'
 
 const script=fileURLToPath(new URL('./convert.py',import.meta.url))
 

@@ -4,7 +4,7 @@ import {link,lstat,mkdir,open,readdir,rename,unlink,writeFile} from 'node:fs/pro
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {unzipSync} from 'fflate'
-import {dataHome} from '../services/paths.mjs'
+import {dataHome} from './paths.mjs'
 
 import {validateGlb,validAsset,valid,validate,thumbnail,limit,extensions,problem,conflict} from '../src/platform/project-file.js'
 import {hairstylesFolder,validHairstyle,hairstylePreview,hairstyleRows,hairstyleLimit,checkHairstyle,
