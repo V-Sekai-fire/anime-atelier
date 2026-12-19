@@ -22,8 +22,13 @@ async function fixture(t) {
     'bin/LICENSE': 'Node license',
     'companion/main.mjs': 'console.log("companion")',
     'companion/native.mjs': 'export function nativeRuntime() {}',
+    'services/cloth-python.mjs': 'export function installClothBase() {}',
+    'services/managed-python.mjs': 'export function installManagedPython() {}',
     'scripts/cloth-bake/solve.py': 'solver',
     'scripts/cloth-bake/garment.py': 'garment',
+    'scripts/cloth-bake/pixi.toml': '[workspace]',
+    'scripts/cloth-bake/pixi.lock': 'version: 6',
+    'scripts/cloth-bake/metal/pixi.lock': 'version: 6',
     'scripts/speech/metahuman.py': 'voice',
     'node_modules/example/index.js': 'example',
   }

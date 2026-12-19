@@ -203,7 +203,7 @@ if(process.env.HAIR_BROWSER==='1')test('hair creation panel',async t=>{
         terms:[
           {name:'Test license',url:'https://example.test/terms',note:'Test notes',bytes:2e9},
           {name:'Python',url:'https://example.test/python'},
-          {name:'uv',url:'https://example.test/uv'}
+          {name:'pixi',url:'https://example.test/pixi'}
         ]}
       window.setupResponse=()=>{throw Error('Installation response lost')}
       mount();attach('paste')
@@ -216,7 +216,7 @@ if(process.env.HAIR_BROWSER==='1')test('hair creation panel',async t=>{
     const rows=page.getByRole('list',{name:'SAFE-Hair components'}).getByRole('listitem')
     assert.equal(await rows.count(),2)
     assert.equal(await rows.locator('a,input,button').count(),0)
-    assert.ok(await rows.last().getByText('Python + uv').isVisible())
+    assert.ok(await rows.last().getByText('Python + pixi').isVisible())
     assert.ok(await rows.last().getByText('≤ 300.0 MB').isVisible())
     assert.equal(await page.locator('.hair-setup input').count(),0)
     assert.equal(await button('Download').count(),1)
