@@ -5,7 +5,13 @@
 # pixi installs the pinned solver packages; pip builds only the native
 # accelerator from the same pinned checkout with the system compiler.
 set -eu
-root=${FORMA_NEDO_HOME:-"${XDG_DATA_HOME:-$HOME/.local/share}/anime atelier/cloth-bake"}
+root=${FORMA_NEDO_HOME:-"${XDG_DATA_HOME:-$HOME/.local/share}/anime-atelier/cloth-bake"}
+# The native accelerator is compiled with conda's toolchain, which cannot
+# handle a space in the install prefix. Refuse one up front instead of failing
+# deep in a confusing compiler error.
+case $root in
+  *\ *) echo 'The cloth solver builds a native module and cannot install under a path containing a space. Set FORMA_NEDO_HOME to a space-free path.' >&2; exit 1;;
+esac
 scripts=$(CDPATH='' cd "$(dirname "$0")" && pwd)
 services="$scripts/../../services"
 machine=$(uname -s)-$(uname -m)

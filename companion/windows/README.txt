@@ -36,7 +36,7 @@ NeDO and its dependencies. Setup tests the CPU solver and selects CUDA
 for garments when the local test succeeds. Other PCs can use CPU mode.
 When the checks finish, start the companion and connect again.
 
-The optional solver files stay under %LOCALAPPDATA%\atelier\cloth-bake
+The optional solver files stay under %LOCALAPPDATA%\anime-atelier\cloth-bake
 unless you set FORMA_NEDO_HOME. Keep them when updating the portable app.
 Python and compiler caches are separate. Removing the portable app leaves
 your solver files, project data and settings in place.
