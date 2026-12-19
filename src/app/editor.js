@@ -23,6 +23,7 @@ import {eyePlayback} from '../app/eye-playback.js'
 import {dynamics,isLab} from './dynamics.js'
 import {footLift} from './foot-lift.js'
 import {motionPlayback} from './motion.js'
+import {lipsyncPlayback} from './lipsync-panel.js'
 import './editor.css'
 import {createStage} from '../studio/stage.js'
 import {cameraTools} from '../studio/view.js'
@@ -50,7 +51,7 @@ const requestedFile=query.get('project')
 const params=requestedFile?new URLSearchParams([...query].filter(([key])=>['tab','tool','motion','precision'].includes(key))):query
 // Reload linked presets in this tab until Save or Open.
 const preview=!requestedFile&&history.state?.presetPreview
-const validTab=(tab,s)=>['Body','Style','Clothing','Pose'].includes(tab)||s.engine==='epic'&&['Face','Eyes','Hair','Hands','Feet','Dynamics','Animation'].includes(tab)
+const validTab=(tab,s)=>['Body','Style','Clothing','Pose'].includes(tab)||s.engine==='momentum'&&tab==='Animation'||s.engine==='epic'&&['Face','Eyes','Hair','Hands','Feet','Dynamics','Animation'].includes(tab)
 const cropFor=tab=>({Face:'head',Eyes:'eyes',Hair:'head',Hands:'hands',Feet:'feet'})[tab]||'full'
 const ctx={
   measurements:measurementPreview(),
@@ -624,7 +625,7 @@ const ctx={
     const resume=leaving&&id==='Body'?ctx.resumeDynamic:null
     if(!lab)ctx.resumeDynamic=null
     else if(!leaving)ctx.resumeDynamic=ctx.motion.dynamic&&!ctx.motion.clothing?ctx.motion.time:null
-    if(ctx.tab==='Animation'&&ctx.sub==='Voice'&&id!=='Animation')ctx.motion.stop()
+    if(ctx.tab==='Animation'&&ctx.sub==='Voice'&&id!=='Animation'){ctx.motion.stop();ctx.lipsync.stop()}
     if(ctx.motion.dynamic){
       if(id!==(ctx.motion.clothing?'Clothing':'Body'))ctx.motion.stop()
     }else if(!lab&&(id!=='Pose'||ctx.tab==='Body'&&ctx.motion.active||leaving))ctx.motion.stop()
@@ -765,6 +766,7 @@ ctx.eyes=eyePlayback(()=>ctx.stage.renderer.domElement,sample=>{
 ctx.clothing=clothingWorkspace(ctx)
 ctx.dynamics=dynamics(ctx)
 ctx.motion=motionPlayback(ctx)
+ctx.lipsync=lipsyncPlayback(ctx)
 bindRuntime(ctx)
 function refreshAccessories(){
   if(ctx.tab==='Clothing'&&ctx.sub==='Library')ctx.panel(true)
