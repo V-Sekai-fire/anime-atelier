@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 chibifire
+# SPDX-License-Identifier: MIT
+# Voice runtime for the lip-sync bake: NumPy and the CPU ONNX Runtime only.
+[workspace]
+name = "voice"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "win-64", "linux-64"]
+
+[system-requirements]
+macos = "14.0"
+
+[pypi-options]
+no-build = true
+
+[dependencies]
+python = "==3.12.15"
+
+# ONNX Runtime's last Intel macOS wheels are 1.23.2; the model needs only opset 17.
+[target.osx-arm64.pypi-dependencies]
+numpy = "==2.4.6"
+onnxruntime = "==1.32.0"
+
+[target.win-64.pypi-dependencies]
+numpy = "==2.4.6"
+onnxruntime = "==1.32.0"
+
+[target.linux-64.pypi-dependencies]
+numpy = "==2.4.6"
+onnxruntime = "==1.32.0"
+
+[target.osx-64.pypi-dependencies]
+numpy = "==2.3.5"
+onnxruntime = "==1.23.2"
