@@ -54,6 +54,19 @@ for(const [id,file] of Object.entries(models))Object.freeze(Object.assign(file,{
   revision:'mediapipe-v1-'+file.sha256,path:id+'.task'
 }))
 Object.freeze(models)
+// Speech to face shapes. Converted to ONNX from the upstream checkpoint and
+// published unchanged in weights (stored as fp16). Local only: the runner
+// reads it from disk, so the editor never downloads it into the browser.
+export const voices={
+  lipsync:{title:'Lip sync',use:'Animate face shapes from recorded speech on this computer.',
+    publisher:'Alibaba 3DAIGC · LAM-A2E',license:'Apache 2.0',terms:'./licenses/LAM-A2E.txt',
+    source:'https://huggingface.co/chibifire/lam-a2e-onnx',local:true,runtime:'voice',
+    url:'https://huggingface.co/chibifire/lam-a2e-onnx/resolve/77a4645c3909f946b0c5ba2733c66b05b9012fe8/lam_a2e_streaming_fp16w.onnx',
+    bytes:201628094,sha256:'c0f736292a4b145e53d71213219a276487a4616acf111089b63bcbb94e72921e',
+    revision:'lam-a2e-77a4645c3909f946b0c5ba2733c66b05b9012fe8',path:'lam_a2e_streaming_fp16w.onnx'}
+}
+for(const item of Object.values(voices))Object.freeze(item)
+Object.freeze(voices)
 export const conversions={
   anatomy:{...groups.anatomy,bytes:2797236,key:'Addons/anatomy/atlas.json',path:'atlas.json',
     url:anatomyArchive.url,
@@ -62,7 +75,7 @@ export const conversions={
 for(const [id,item] of Object.entries(conversions))Object.freeze(Object.assign(item,{
   revision:id+'-v1-'+files[item.key].sha256
 }))
-export const managed=Object.freeze({...models,...conversions})
+export const managed=Object.freeze({...models,...voices,...conversions})
 
 export const packageRoutes=new Map([
   [packageBase,['GET']],
