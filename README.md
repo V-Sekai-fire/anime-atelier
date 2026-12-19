@@ -116,6 +116,6 @@ See the [editor guide](docs/editor.md) for shortcuts, cloth previews, texture ma
 
 ## License and Credits
 
-Anime Atelier is a V-Sekai fork of [ Humanoit](https://humanoit.dev/) by [Avetis Zakharyan](AUTHORS), retargeted at anime characters. Created and maintained by [Avetis Zakharyan](AUTHORS). Anime Atelier’s original code, documentation and three Soft Porcelain v1 texture maps use the [MIT License](LICENSE). Keep the copyright and permission notices in copies or substantial portions of the software or maps. A visible credit such as “Based on Anime Atelier by Avetis Zakharyan” is welcome and optional.
+Anime Atelier is a V-Sekai fork of [ Humanoit](https://humanoit.dev/) by [Avetis Zakharyan](AUTHORS), retargeted at anime characters. [K. S. Ernest (iFire) Lee](AUTHORS) maintains the fork. Anime Atelier’s original code, documentation and three Soft Porcelain v1 texture maps use the [MIT License](LICENSE). Keep the copyright and permission notices in copies or substantial portions of the software or maps. A visible credit such as “Based on Anime Atelier, a fork of Humanoit by Avetis Zakharyan” is welcome and optional.
 
 [Third-party components and assets](LICENSES.md) have their own terms. The editor lists them under **About Anime Atelier → Licenses and credits**.

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Contributing to Anime Atelier
 
-[Avetis Zakharyan](AUTHORS) maintains Anime Atelier. Bug reports, documentation fixes and pull requests are welcome.
+[K. S. Ernest (iFire) Lee](AUTHORS) maintains Anime Atelier, a fork of Humanoit by Avetis Zakharyan. Bug reports, documentation fixes and pull requests are welcome.
 
 Use the [private reporting process](SECURITY.md) for security issues.
 
