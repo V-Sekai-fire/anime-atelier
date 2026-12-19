@@ -1,7 +1,8 @@
 {
   "name": "anime-atelier-editor",
   "version": "0.1.0",
-  "author": "Avetis Zakharyan",
+  "author": "K. S. Ernest (iFire) Lee",
+  "contributors": ["Avetis Zakharyan"],
   "license": "MIT",
   "private": true,
   "type": "module",
