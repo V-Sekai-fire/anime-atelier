@@ -20,7 +20,7 @@ const terms=[
     return {...term,host,bytes,files:files.length}
   }),
   {name:'Python',url:'https://docs.python.org/3/license.html'},
-  {name:'uv',url:'https://docs.astral.sh/uv/reference/policies/license/'},
+  {name:'pixi',url:'https://github.com/prefix-dev/pixi'},
   ...process.platform==='win32'?[
     {name:'Visual C++ runtime',url:'https://pypi.org/project/msvc-runtime/'},
     {name:'NVIDIA CUDA',url:'https://docs.nvidia.com/cuda/eula/index.html'},
