@@ -188,7 +188,7 @@ export function bindRuntime(ctx){
     ctx.fixed=!s.parametric&&!!(file?.kind==='fixed'||file?.fixed||file?.info?.fixed)
     await prepareBlend(s)
   }
-  ctx.fitIdentity=(follow=false,s=ctx.s,{inspectTeeth=false,bodyStateOnly=false,measurementPreview,posePreview,blendPreview}={})=>{
+  ctx.fitIdentity=(follow=false,s=ctx.s,{inspectTeeth=false,bodyStateOnly=false,measurementPreview,posePreview,blendPreview,expressions}={})=>{
     const last=s.layers?.at(-1)
     const live=blendPreview&&ctx.layers&&!last?.pair&&(blendPreview.plan===ctx.layers||last?.sources.some(x=>x.weight>0))&&
       !bodyStateOnly&&!s.solved&&!Object.keys(s.targets).length
@@ -213,7 +213,7 @@ export function bindRuntime(ctx){
     ctx.activeFile=result
     const body=adapt(ctx.runtime.root,result)
     const coupledFace=!bodyStateOnly&&!!s.head&&creatorSource(result,s)&&body.head?.direct
-    const opts={continueFit:follow,inspectTeeth,coupledFace,bodyStateOnly,measurementPreview,posePreview}
+    const opts={continueFit:follow,inspectTeeth,coupledFace,bodyStateOnly,measurementPreview,posePreview,expressions}
     if(result&&result!==ctx.file){
       Object.assign(opts,{prior:result.prior,sourceRaw:Array.from(result.raw),blend:{amount:0}})
     }
