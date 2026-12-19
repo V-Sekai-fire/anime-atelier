@@ -20,6 +20,7 @@ atelier.png
 licenses/BodyParts3D.txt
 licenses/Dependencies.txt
 licenses/Anime-Atelier.txt
+licenses/LAM-A2E.txt
 licenses/MediaPipe.txt
 licenses/Native-Web.txt
 licenses/NixieFX.txt
