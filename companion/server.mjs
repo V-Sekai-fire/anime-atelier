@@ -14,6 +14,7 @@ const routes=new Map([
   ['/api/clothing/nedo/garment',['POST']],
   ['/api/clothing/nedo/metal',['POST']],
   ['/api/voice/bake',['POST']],
+  ['/api/voice/lipsync',['POST']],
   ['/api/forma-hair/status',['GET']],
   ['/api/forma-hair/concept',['POST']],
   ['/api/forma-hair/shape',['POST']],
@@ -28,7 +29,7 @@ const routes=new Map([
 const forwarded=['accept','content-type','cache-control','x-forma','x-atelier']
 const allowedHeaders=[...forwarded,'authorization','pragma']
 const identity={protocol:1,service:'atelier-companion'}
-const selectedStatus=/^\/v1\/status\?feature=(cloth|garment|voice|keys|hair|lips|mcp|connection|packages)$/
+const selectedStatus=/^\/v1\/status\?feature=(cloth|garment|voice|lipsync|keys|hair|lips|mcp|connection|packages)$/
 
 export function editorOrigin(value){
   const url=new URL(value)

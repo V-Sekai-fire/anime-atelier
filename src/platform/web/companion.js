@@ -15,13 +15,14 @@ const features={
   cloth:['Cloth baking','Companion fits cloth to your character using a local solver.'],
   garment:['Garment baking','Companion tests your GPU and CPU to find a working garment solver on this computer.'],
   voice:['Voice baking','Companion animates your character from audio using your local MetaHuman speech models.'],
+  lipsync:['Lip sync','Companion animates face shapes from recorded speech on this computer with the LAM-A2E model.'],
   keys:['Provider settings','Companion stores your API keys on this computer. Generating with Google or Tripo can incur charges.'],
   hair:['Hair generation','SAFE-Hair processes portraits on this computer. Generating a portrait with Nano Banana sends your prompt and any reference image to Google and may incur charges.'],
   lips:['Lip texture generation','Companion uses your local settings. Generating a texture sends the chart to Google and can incur charges.'],
   mcp:['AI assistant (MCP)','Companion includes the local MCP server and its guide. You choose which assistant can control this tab.']
 }
 const routes={
-  cloth:['/api/clothing/bake'],garment:['/api/clothing/nedo/garment'],voice:['/api/voice/bake'],
+  cloth:['/api/clothing/bake'],garment:['/api/clothing/nedo/garment'],voice:['/api/voice/bake'],lipsync:['/api/voice/lipsync'],
   keys:['/api/atelier/keys'],lips:['/api/forma-lips/status','/api/forma-lips/height'],
   hair:['/api/forma-hair/status','/api/forma-hair/concept','/api/forma-hair/shape','/api/forma-hair/poll',
     '/api/forma-hair/safe-start','/api/forma-hair/safe-poll','/api/forma-hair/safe-setup']
@@ -188,7 +189,7 @@ export function createConnection(){
         services.connection={available:true}
         services[key]=feature
         checked.set(key,Date.now())
-        if(feature.available&&['cloth','garment','voice'].includes(key)){
+        if(feature.available&&['cloth','garment','voice','lipsync'].includes(key)){
           try{localStorage.setItem(storageKey(key),feature.backend)}catch{}
         }
         // If the first check after approval was interrupted, a later status
