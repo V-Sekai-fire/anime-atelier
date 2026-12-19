@@ -32,7 +32,7 @@ test('Windows probes the same isolated environment and dispatches only the worki
   const job=bakeCommand(first.garment.backend)
   assert.deepEqual(job.args.slice(-2),['--backend','cuda'])
   assert.equal(job.program,command.program)
-  const root='C:\\Users\\Test Person\\AppData\\Local\\Anime Atelier\\cloth-bake'
+  const root='C:\\Users\\Test Person\\AppData\\Local\\anime-atelier\\cloth-bake'
   assert.equal(job.program,root+'\\env\\.pixi\\envs\\default\\python.exe')
   assert.deepEqual(job.options,command.options)
   assert.equal(job.options.env.PYTHONPATH,root+'\\source;'+root+'\\metal\\src')

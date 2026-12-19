@@ -32,11 +32,18 @@ export function dataHome(env=process.env,platform=process.platform){
   return join(home,productName)
 }
 
-// The solver runtimes, which are large and belong under the data root rather
-// than the configuration directory.
+// The cloth solver, unlike every other runtime, compiles a native accelerator
+// at setup, and conda's C toolchain bakes the environment prefix into its
+// compiler flags unquoted, so a single space anywhere in the prefix breaks the
+// build. The data root is "Anime Atelier", which has one, so the solver keeps
+// its own space-free root under the user's data directory. Hair and the rest
+// need none of this: they install only prebuilt wheels and invoke no compiler.
 export function clothBakeRoot(env=process.env,platform=process.platform){
   if(env.FORMA_NEDO_HOME)return resolve(env.FORMA_NEDO_HOME)
-  return join(dataHome(env,platform),'cloth-bake')
+  const home=homedir()
+  if(platform==='win32')
+    return join(env.LOCALAPPDATA||join(home,'AppData','Local'),'anime-atelier','cloth-bake')
+  return join(env.XDG_DATA_HOME||join(home,'.local','share'),'anime-atelier','cloth-bake')
 }
 
 export function safeHairRoot(env=process.env){

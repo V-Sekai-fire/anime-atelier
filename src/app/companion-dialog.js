@@ -9,8 +9,8 @@ import './companion-dialog.css'
 function setup(key,platform){
   if(key==='voice')return 'Check the models, face mapping and .venv in Anime Atelier/PrivateAssets/Speech inside your home folder.'
   if(key!=='garment'&&key!=='cloth')return ''
-  if(platform==='windows')return 'In the installed Companion folder, run node companion/windows/setup.mjs from an x64 Visual Studio Developer PowerShell. Setup requires Git, uv and the C++ build tools.'
-  return 'In the installed Companion folder, run sh scripts/cloth-bake/setup.sh. Setup requires Git, uv and C++ build tools.'+
+  if(platform==='windows')return 'In the installed Companion folder, run node companion/windows/setup.mjs from an x64 Visual Studio Developer PowerShell. Setup requires Git and the C++ build tools.'
+  return 'In the installed Companion folder, run sh scripts/cloth-bake/setup.sh. Setup requires Git and C++ build tools.'+
     (platform==='macos'&&key==='garment'?' Pattern baking on Mac requires Apple silicon.':'')
 }
 
