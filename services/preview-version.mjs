@@ -40,7 +40,8 @@ async function versions(root,watch,files,privateInputs=new Map()){
 const garmentSources=['garment.py','garment_portable.py']
 
 async function clothVersions(root,watch){
-  const version=async files=>(await versions(root,watch,['setup.sh',...files].map(f=>'scripts/cloth-bake/'+f))).hash
+  const env=['setup.sh','pixi.toml','pixi.lock','metal/pixi.toml','metal/pixi.lock']
+  const version=async files=>(await versions(root,watch,[...env,...files].map(f=>'scripts/cloth-bake/'+f))).hash
   return {
     '/api/clothing/nedo/garment':await version(garmentSources),
     '/api/clothing/bake':await version(['solve.py','knit_motion.py','pullover.py','apple_optimizer.py','fold.py','body.py','body.cpp'])
@@ -55,7 +56,7 @@ async function previewVersions(root,watch,web=false){
   // The generated data and the source modules that load it are distinct inputs.
   const pack=new Map(tables.map(key=>['Tables/'+key,resolveTable('src/'+key)]))
   return versions(root,watch,[...files,
-    ...['setup.sh',...garmentSources,'solve.py','knit_motion.py','pullover.py','apple_optimizer.py','fold.py','body.py','body.cpp'].map(f=>'scripts/cloth-bake/'+f)],web?new Map():pack)
+    ...['setup.sh','pixi.toml','pixi.lock','metal/pixi.toml','metal/pixi.lock',...garmentSources,'solve.py','knit_motion.py','pullover.py','apple_optimizer.py','fold.py','body.py','body.cpp'].map(f=>'scripts/cloth-bake/'+f)],web?new Map():pack)
 }
 export const previewVersion=async(root,watch)=>(await previewVersions(root,watch)).hash
 

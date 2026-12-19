@@ -6,6 +6,7 @@ import {existsSync, mkdirSync, mkdtempSync, renameSync, rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {nativeRuntime} from '../native.mjs'
+import {installClothBase} from '../../services/cloth-python.mjs'
 
 function execute(program, args, {capture = false, env = process.env} = {}) {
   const result = spawnSync(program, args, {
@@ -41,33 +42,32 @@ function checkout(root, name, url, revision, run) {
   return dir
 }
 
-export function installCloth({root, bakeCommand} = nativeRuntime(), run = execute) {
+export async function installCloth({root, bakeCommand} = nativeRuntime(), run = execute,
+  install = installClothBase) {
   run('git.exe', ['--version'])
-  run('uv.exe', ['--version'])
   mkdirSync(root, {recursive: true})
   const source = checkout(root, 'source', 'https://github.com/Ni-zav/nedo-blender.git',
     '50feb2ca5fa6e9c20010ca0a78c32f7b3c757720', run)
   // The portable Warp kernels live in this checkout alongside the Mac backend.
   checkout(root, 'metal', 'https://github.com/eDeveloperOZ/NeDO-Metal.git',
     '6322482fb651c9f0c5016c982587b8d3acc442a2', run)
-  const venv = join(root, 'venv')
+  // A pinned pixi install of NumPy, SciPy and Warp. The installer is verified.
+  await install(root, {progress: ({message}) => console.log(message)})
   const cloth = bakeCommand(null)
   const garment = bakeCommand('auto')
   const python = cloth.program
-  if (!existsSync(python)) {
-    if (existsSync(venv)) throw new Error(`Incomplete Python environment in ${venv}. Move it aside and run setup again.`)
-    run('uv.exe', ['venv', '--python', '3.12', venv])
-  }
-  run('uv.exe', ['pip', 'install', '--python', python, 'numpy==2.5.5', 'scipy==1.18.1', source])
+  if (!existsSync(python)) throw new Error(`Incomplete Python environment under ${join(root, 'env')}. Move it aside and run setup again.`)
+  // Build the native accelerator from the pinned checkout with the environment's
+  // interpreter and the Visual Studio C++ toolchain on the current path.
+  run(python, ['-m', 'pip', 'install', source])
   run(python, [...cloth.args, '--probe'], cloth.options)
-  run('uv.exe', ['pip', 'install', '--python', python, 'warp-lang==1.18.0'])
   run(garment.program, [...garment.args, '--probe'], garment.options)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     if (process.platform !== 'win32') throw new Error('Use this setup on Windows.')
-    installCloth()
+    await installCloth()
     console.log('Cloth baking is ready. Restart Anime Atelier Companion and connect in the editor.')
   } catch (error) {
     console.error(error.message)

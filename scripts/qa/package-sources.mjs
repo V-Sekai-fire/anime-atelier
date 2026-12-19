@@ -61,7 +61,8 @@ console.log('Checked '+pixiChecked+' pixi installer archives with HEAD.')
 // real integrity check; this proves the pins resolve to allowed sources.
 const hosts={conda:'https://conda.anaconda.org/conda-forge/',
   pypi:['https://files.pythonhosted.org/','https://download.pytorch.org/','https://download-r2.pytorch.org/']}
-const locks=['services/character-tools/pixi.lock','services/hair-python/pixi.lock','services/hair-python/cuda/pixi.lock']
+const locks=['services/character-tools/pixi.lock','services/hair-python/pixi.lock','services/hair-python/cuda/pixi.lock',
+  'scripts/cloth-bake/pixi.lock','scripts/cloth-bake/metal/pixi.lock']
 let packages=0
 for(const path of locks){
   const text=await readFile(new URL('../../'+path,import.meta.url),'utf8')

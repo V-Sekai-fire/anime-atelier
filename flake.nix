@@ -42,7 +42,6 @@
             packages = [
               pkgs.nodejs_24
               pkgs.git
-              pkgs.uv # npm run setup:cloth builds its solver venv with uv
               # FoundationDB's pair for Python: black formats, flake8 judges.
               pkgs.python3
               pkgs.python3Packages.black

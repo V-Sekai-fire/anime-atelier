@@ -37,7 +37,8 @@ export async function buildWindows({stage, out, arch}) {
     }
   }
   await collect(stage)
-  for (const name of ['bin/node.exe', 'companion/main.mjs', 'companion/native.mjs', 'scripts/cloth-bake/solve.py', 'scripts/cloth-bake/garment.py']) {
+  for (const name of ['bin/node.exe', 'companion/main.mjs', 'companion/native.mjs', 'scripts/cloth-bake/solve.py', 'scripts/cloth-bake/garment.py',
+    'services/cloth-python.mjs', 'services/managed-python.mjs', 'scripts/cloth-bake/pixi.toml', 'scripts/cloth-bake/pixi.lock', 'scripts/cloth-bake/metal/pixi.lock']) {
     if (!files[name]?.length) throw new Error(`Missing staged file: ${name}`)
   }
   checkRuntime(files['bin/node.exe'], arch)

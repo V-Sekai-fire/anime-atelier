@@ -19,7 +19,7 @@ enum Command {
         }
         var env = ProcessInfo.processInfo.environment
         let home = FileManager.default.homeDirectoryForCurrentUser.path
-        // Finder does not initialize the user's shell or include Homebrew and uv.
+        // Finder does not initialize the user's shell or include Homebrew.
         env["PATH"] = "\(Self.runtime.path)/bin:\(home)/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         env["NODE_OPTIONS"] = nil
         env["NODE_PATH"] = nil
@@ -81,7 +81,7 @@ final class Companion: NSObject, NSApplicationDelegate {
     @objc private func setUpCloth() {
         let alert = NSAlert()
         alert.messageText = "Set up cloth baking on this Mac?"
-        alert.informativeText = "Requires Xcode Command Line Tools (including Git) and uv. Setup downloads NeDO and Python dependencies to your user account. Wait for any running cloth jobs to finish first."
+        alert.informativeText = "Requires Xcode Command Line Tools (including Git). Setup downloads NeDO and Python dependencies to your user account. Wait for any running cloth jobs to finish first."
         #if arch(x86_64)
         alert.informativeText += " The Intel version supports tailored cloth on the CPU. Pattern baking requires Apple silicon."
         #endif
@@ -166,7 +166,7 @@ final class Companion: NSObject, NSApplicationDelegate {
                 alert.runModal()
             } else {
                 alert.messageText = "Couldn’t set up cloth baking"
-                alert.informativeText = "Check that Xcode Command Line Tools and uv are installed. See the log for details."
+                alert.informativeText = "Check that Xcode Command Line Tools are installed. See the log for details."
                 alert.addButton(withTitle: "Show Log")
                 alert.addButton(withTitle: "Close")
                 if alert.runModal() == .alertFirstButtonReturn { showLog() }

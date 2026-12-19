@@ -14,7 +14,7 @@ const windows={platform:'win32',home:'C:/Users/Test Person',env:{
 }}
 const backend=name=>Buffer.from(JSON.stringify({backend:name}))
 
-test('Windows probes the same isolated venv and dispatches only the working device',async()=>{
+test('Windows probes the same isolated environment and dispatches only the working device',async()=>{
   const calls=[]
   const {nativeCapabilities,bakeCommand,voiceCommand}=nativeRuntime({...windows,probe:async(command,timeout)=>{
     calls.push({command,timeout})
@@ -33,7 +33,7 @@ test('Windows probes the same isolated venv and dispatches only the working devi
   assert.deepEqual(job.args.slice(-2),['--backend','cuda'])
   assert.equal(job.program,command.program)
   const root='C:\\Users\\Test Person\\AppData\\Local\\Anime Atelier\\cloth-bake'
-  assert.equal(job.program,root+'\\venv\\Scripts\\python.exe')
+  assert.equal(job.program,root+'\\env\\.pixi\\envs\\default\\python.exe')
   assert.deepEqual(job.options,command.options)
   assert.equal(job.options.env.PYTHONPATH,root+'\\source;'+root+'\\metal\\src')
   assert.equal(job.options.env.SYSTEMROOT,'C:/Windows')
@@ -58,7 +58,7 @@ test('Mac uses Metal only after a successful solve, falls back to a separately t
     const {garment}=await runtime.nativeCapabilities('garment')
     assert.equal(garment.backend,metal?'metal':'cpu')
     assert.equal(calls.length,metal?1:2)
-    assert.match(calls[0].program,/metal\/.venv\/bin\/python$/)
+    assert.match(calls[0].program,/metal\/env\/\.pixi\/envs\/default\/bin\/python$/)
     assert.equal(calls[0].options.env.PYTHONPATH,'')
     const job=runtime.bakeCommand(garment.backend)
     assert.equal(job.program,calls.at(-1).program)
@@ -138,7 +138,7 @@ test('Apple Silicon validates the pullover optimizer independently of pattern Me
     assert.equal(calls.length,mode==='metal'?1:2)
     assert.deepEqual(calls[0].args.slice(-2),['--metal-optimizer','--probe'])
     assert.equal(calls[0].options.env.GEMINI_API_KEY,undefined)
-    assert.match(calls[0].program,/cloth-bake\/venv\/bin\/python$/)
+    assert.match(calls[0].program,/cloth-bake\/env\/\.pixi\/envs\/default\/bin\/python$/)
     if(!cloth.available)continue
     const job=runtime.bakeCommand(null,true,cloth.backend)
     assert.equal(job.program,calls.at(-1).program)
