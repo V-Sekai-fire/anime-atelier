@@ -56,7 +56,8 @@ async function openSetup({referenceOnly=false,startup=false}){
   function render({present,installed:models},missing){
     const groups=referenceOnly?[]:character.filter(item=>item.outputs.some(key=>!present.includes(key)))
     verified=models
-    const addons=extras.filter(item=>!(referenceOnly&&item.key)&&!models.includes(item.id))
+    // Local-only packages, such as lip sync, install from their own feature.
+    const addons=extras.filter(item=>!item.local&&!(referenceOnly&&item.key)&&!models.includes(item.id))
     addons.push(...missing)
     queue=[...groups,...addons]
     coreReady=referenceOnly||!missingCharacter(present).length

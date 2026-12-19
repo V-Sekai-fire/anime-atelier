@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 // One content-addressed attachment contains the UHV1 solve and the original
 // audio bytes. Channel names keep the clip independent of the current face.
+import {unifiedExpressions} from './unified-expressions.js'
 export const voiceRate=16000,voiceFps=50,maxVoiceSeconds=600,maxVoiceBytes=64*1024*1024
 export const voiceSlot=key=>/^voice_[0-9a-f]{64}$/.test(key)
 export function checkVoice(slot,item){
@@ -22,22 +23,25 @@ export function waveform(samples){
   if(!Number.isFinite(top)||top===0)throw Error('The recording is silent. Choose a file with speech.')
   return peaks.map(v=>Math.round(100*Math.sqrt(v/top)))
 }
-export function readVoice(bytes,names,meta=null){
+// UHV1 carries MetaHuman rig controls. FAC1 carries Unified Expressions face
+// shapes. Both: magic, samples, header size and width, a JSON list of the
+// active channels, 50 fps u16 frames and, in a stored clip, the audio.
+function decode(bytes,magic,names,meta,size){
   const check=ok=>{if(!ok)throw Error('The voice bake is incomplete or incompatible. Import the recording again.')}
   check(bytes.length>=16)
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
-  const samples=view.getUint32(4,true),size=view.getUint32(8,true),width=view.getUint32(12,true)
+  const samples=view.getUint32(4,true),header=view.getUint32(8,true),width=view.getUint32(12,true)
   const frames=Math.floor(samples/320),length=samples/voiceRate
-  const start=16+size,end=start+2*frames*width
-  check(view.getUint32(0)===0x55485631&&size<=16384&&frames>=1&&length<=maxVoiceSeconds&&width<=names.length)
+  const start=16+header,end=start+2*frames*width
+  check(view.getUint32(0)===magic&&header<=16384&&frames>=1&&length<=maxVoiceSeconds&&width<=names.length)
   check(meta?length===meta.duration&&bytes.length>end&&bytes.length-end<=maxVoiceBytes:bytes.length===end)
   const channels=JSON.parse(new TextDecoder().decode(bytes.subarray(16,start)))
   check(Array.isArray(channels)&&channels.length===width&&new Set(channels).size===width)
   const ids=channels.map(k=>names.indexOf(k))
-  check(ids.every(i=>i>=0&&i<263))
+  check(ids.every(i=>i>=0&&i<size))
   const face={frames,fps:voiceFps,length}
-  return {...face,face,id:'Voice',audioBytes:bytes.subarray(end),sampler(){
-    const raw=new Float32Array(263)
+  return {...face,face,id:'Voice',channels,audioBytes:bytes.subarray(end),sampler(){
+    const raw=new Float32Array(size)
     return t=>{
       const pos=Math.max(0,Math.min(frames-1,t*voiceFps)),i=Math.floor(pos),f=pos-i
       const a=start+i*width*2,b=Math.min(a+width*2,end-width*2)
@@ -48,4 +52,11 @@ export function readVoice(bytes,names,meta=null){
       return {raw}
     }
   }}
+}
+export function readVoice(bytes,names,meta=null){
+  return decode(bytes,0x55485631,names,meta,263)
+}
+// Shape weights come back indexed like unifiedExpressions.
+export function readVoiceFacs(bytes,meta=null){
+  return decode(bytes,0x46414331,unifiedExpressions,meta,unifiedExpressions.length)
 }

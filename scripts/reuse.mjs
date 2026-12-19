@@ -25,7 +25,7 @@ const textable=new Set(['.js','.mjs','.cjs','.ts','.tsx','.css','.scss','.py','.
 // The trees that belong to someone else. Their licenses are in LICENSES/ and
 // the DEP-5 entry names the path, so no header is added over their text.
 // A pinned download list is data: the setup script parses its first line as a URL.
-const dataFiles=['services/character-tools/','services/hair-python/']
+const dataFiles=['services/character-tools/','services/hair-python/','services/voice-python/']
 
 const foreign={
   'public/licenses/':'LicenseRef-proprietary-notice',

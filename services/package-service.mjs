@@ -12,6 +12,8 @@ import {characterBase,characterPackages,characterRoute} from './character-catalo
 import {installCharacter,inspectCharacter} from './character-install.mjs'
 import {setupCharacterTools} from './character-tools/setup.mjs'
 import {SetupError} from './character-download.mjs'
+import {installLipsyncRuntime,lipsyncRuntimeReady} from './lipsync.mjs'
+import {stat} from 'node:fs/promises'
 
 const loopback=new Set(['127.0.0.1','::1','::ffff:127.0.0.1'])
 const builds=new Map(Object.keys(characterPackages).map(id=>[characterRoute(id),id]))
@@ -35,7 +37,11 @@ async function install(id,root,download,progress,signal){
   }finally{await rm(temp,{recursive:true,force:true})}
 }
 
-export function packageHandler({root=modelRoot,pack,source,download=downloadVerified}={}){
+export function packageHandler({root=modelRoot,pack,source,download=downloadVerified,
+  runtimes={voice:installLipsyncRuntime},runtimeReady=id=>!managed[id].runtime||lipsyncRuntimeReady()}={}){
+  async function localPresent(id){
+    try{return (await stat(join(root,managed[id].path))).size===managed[id].bytes}catch{return false}
+  }
   const library=libraryStore({root,pack,source,download})
   const busy=new Set()
   let prepared
@@ -83,7 +89,12 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
       }
       if(req.url===packageBase){
         const installed=await Promise.all(Object.keys(managed).map(async name=>{
-          try{await model(name);return name}catch{return null}
+          try{
+            // Local-only models are large: check size and runtime here, and the
+            // digest when they are loaded.
+            if(managed[name].local)return (await localPresent(name))&&runtimeReady(name)?name:null
+            await model(name);return name
+          }catch{return null}
         }))
         const present=new Set(await availableMountedFiles(pack,root,source))
         // The editor uses this inventory to avoid requesting absent or
@@ -95,6 +106,7 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
         return json(200,{present:[...present],installed:installed.filter(Boolean)})
       }
       try{
+        if(id&&managed[id].local)throw Error('Local-only package.')
         const bytes=content?await library.get(revision,Number(index)):
           id?await model(id):await readMountedFile(req.url.slice(fileRoute('').length),pack,root,source)
         return res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':bytes.length}).end(bytes)
@@ -130,6 +142,8 @@ export function packageHandler({root=modelRoot,pack,source,download=downloadVeri
         await install(id,root,download,bytes=>report({bytes}),controller.signal)
         await model(id)
       }
+      if(item.runtime&&!runtimeReady(id))
+        await runtimes[item.runtime](join(root,item.path),{progress:({message})=>report({bytes:item.bytes,message}),signal:controller.signal})
       report({bytes:item.bytes,verified:true})
     }catch(error){
       if(group)prepared=undefined

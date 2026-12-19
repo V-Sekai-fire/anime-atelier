@@ -111,7 +111,7 @@ test('missing native installations are isolated and do not expose local paths',a
   assert.equal(root,join(home,'custom root'))
   assert.equal(voiceInstalled(),false)
   const all=await nativeCapabilities()
-  assert.deepEqual(Object.keys(all),['cloth','garment','voice'])
+  assert.deepEqual(Object.keys(all),['cloth','garment','voice','lipsync'])
   for(const status of Object.values(all)){
     assert.equal(status.available,false)
     assert.equal(status.backend,null)

@@ -42,6 +42,7 @@ const sources=[
   'services/hair-python/pixi.toml','services/hair-python/pixi.lock',
   'services/hair-python/cuda/pixi.toml','services/hair-python/cuda/pixi.lock',
   'scripts/speech/metahuman.py','scripts/speech/requirements.txt',
+  'scripts/speech/lam.py','services/lipsync.mjs','services/voice-python/pixi.toml','services/voice-python/pixi.lock',
   ...['solve.py','body.py','body.cpp','fold.py','knit_motion.py','pullover.py','apple_optimizer.py','garment.py','garment_portable.py','setup.sh',
     'pixi.toml','pixi.lock','metal/pixi.toml','metal/pixi.lock']
     .map(file=>'scripts/cloth-bake/'+file),
@@ -49,7 +50,7 @@ const sources=[
   'mcp/SKILL.md','AUTHORS','LICENSE','LICENSES.md','public/body/NOTICE.txt','public/body/LICENSE.txt',
   'public/hair-solver/NOTICE.txt','public/hair-solver/LICENSE',
   ...['index.html','Anime-Atelier.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
-    'MediaPipe.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
+    'MediaPipe.txt','LAM-A2E.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
 ]
 
 // Use the actual bundle graph, including transitive packages the browser

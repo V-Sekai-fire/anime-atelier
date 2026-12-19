@@ -22,6 +22,10 @@ The editor includes 12 eye preset illustrations, 15 makeup previews, six eyelash
 
 Anime Atelier generates both tooth arches, gums and enamel colors locally for the viewport and mesh exports. The shared face package still supplies the animated jaw attachments, tongue and throat. Native DNA export retains the fixed mouth topology required by that format. No separate tooth variants, inspection solver, dental material or enamel maps are needed.
 
+### Lip Sync
+
+The lip sync package is installed separately from the editor files, when a voice is first baked on a character that uses face shapes. Companion downloads the LAM-A2E model from [chibifire/lam-a2e-onnx](https://huggingface.co/chibifire/lam-a2e-onnx) at a pinned revision, checks its size and SHA-256, then installs a private NumPy and ONNX Runtime environment and runs a short self-test. Settings checks the model by size and the runtime by its interpreter; every bake checks the model digest again. See the [license and notice](../public/licenses/LAM-A2E.txt).
+
 ### What a New Computer Still Needs
 
 Petite’s authored measurements and clothing designs remain in the source tree. Companion prepares the underlying mesh and rig.

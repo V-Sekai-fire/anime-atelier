@@ -6,6 +6,7 @@ import {homedir} from 'node:os'
 import {posix,win32} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {clothBakeRoot} from '../services/paths.mjs'
+import {lipsyncArgs,lipsyncModelPath,lipsyncPython} from '../services/lipsync.mjs'
 
 const solve=fileURLToPath(new URL('../scripts/cloth-bake/solve.py',import.meta.url))
 const garment=fileURLToPath(new URL('../scripts/cloth-bake/garment.py',import.meta.url))
@@ -72,6 +73,13 @@ export function nativeRuntime({platform=process.platform,arch=process.arch,env=p
     ...['AnimationDecoder','AudioEncoder'].map(kind=>path.join(assets,'epic/data/NNE_AudioDrivenAnimation_'+kind+'.uasset'))]
   const voiceInstalled=()=>voiceFiles.every(file=>existsSync(file))
 
+  // Lip sync runs the LAM-A2E model on the CPU on every platform.
+  async function lipsyncCommand(mode='--pcm'){
+    const program=lipsyncPython(env,platform),model=await lipsyncModelPath(home,env)
+    if(!model||!existsSync(program))throw Error('Lip sync is not installed.')
+    return {program,args:lipsyncArgs(mode,model),options:{windowsHide:true,env:base}}
+  }
+
   async function checkBake(backend,timeout,allowed,optimizer){
     const command=bakeCommand(backend,false,optimizer)
     command.args.push('--probe')
@@ -105,14 +113,20 @@ export function nativeRuntime({platform=process.platform,arch=process.arch,env=p
         result.length!==16+result.readUInt32LE(8)+result.readUInt32LE(12)*2*(frames/320))
         throw Error('Invalid speech result')
       return 'cpu'
-    },'The local MetaHuman speech models or Python environment are missing or failed their self-test.')
+    },'The local MetaHuman speech models or Python environment are missing or failed their self-test.'),
+    lipsync:cachedProbe(async()=>{
+      // Loads the verified model and bakes 200 ms of silence into FAC1.
+      const result=await probe(await lipsyncCommand('--probe'),60000)
+      if(JSON.parse(result.toString().trim().split('\n').at(-1)).backend!=='cpu')throw Error('Unexpected lip sync backend')
+      return 'cpu'
+    },'Lip sync is not installed or failed its self-test.')
   }
 
   async function nativeCapabilities(key){
     const keys=Object.keys(probes).filter(name=>key===undefined||key===name)
     return Object.fromEntries(await Promise.all(keys.map(async name=>[name,await probes[name]()])))
   }
-  return {root,nativeCapabilities,bakeCommand,voiceCommand,voiceInstalled}
+  return {root,nativeCapabilities,bakeCommand,voiceCommand,voiceInstalled,lipsyncCommand}
 }
 
-export const {nativeCapabilities,bakeCommand,voiceCommand,voiceInstalled}=nativeRuntime()
+export const {nativeCapabilities,bakeCommand,voiceCommand,voiceInstalled,lipsyncCommand}=nativeRuntime()
