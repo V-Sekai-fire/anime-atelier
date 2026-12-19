@@ -72,7 +72,7 @@ osslsigncode sign -pkcs12 cert.pem -pass '' \
 
 ## What the Nix Shell Provides
 
-`nix develop` puts these on `PATH`: `nodejs_24`, `git`, `uv`, `zip`, `unzip`, `xz`, `binutils`, `ffmpeg`, and `python3` with `black` and `flake8` for the style checks. On Linux the shell also carries `electron`.
+`nix develop` puts these on `PATH`: `nodejs_24`, `git`, `zip`, `unzip`, `xz`, `binutils`, `ffmpeg`, and `python3` with `black` and `flake8` for the style checks. On Linux the shell also carries `electron`.
 
 OSXCross is not in nixpkgs. Building it is a derivation that fetches the repository and an SDK tarball; until then it runs outside the shell, as the Godot documentation describes.
 

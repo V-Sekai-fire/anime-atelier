@@ -43,6 +43,8 @@ export function nativeRuntime({platform=process.platform,arch=process.arch,env=p
   const path=windows?win32:posix
   const root=clothBakeRoot(env,platform)
   const python=windows?'Scripts/python.exe':'bin/python'
+  // The cloth solver environments are pixi installs; Metal lives beside its source.
+  const pixi=windows?'.pixi/envs/default/python.exe':'.pixi/envs/default/bin/python'
   const source=path.join(root,'source')
   const base={HOME:home,PYTHONNOUSERSITE:'1',PYTHONUTF8:'1'}
   for(const key of ['PATH','TMPDIR','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMROOT',
@@ -58,7 +60,7 @@ export function nativeRuntime({platform=process.platform,arch=process.arch,env=p
     if(!backend&&optimizer==='metal')args.push('--metal-optimizer')
     if(!backend&&progress)args.push('--progress')
     const imports=backend?[source,path.join(root,'metal/src')]:[source]
-    return {program:path.join(root,metal?'metal/.venv':'venv',python),args,
+    return {program:path.join(root,metal?'metal/env':'env',pixi),args,
       options:{windowsHide:true,env:{...base,NEDO_PATH:source,PYTHONPATH:metal?'':imports.join(path.delimiter)}}}
   }
 

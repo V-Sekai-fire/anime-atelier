@@ -44,8 +44,6 @@ jobs:
             /nix/store/*) ;;
             *) echo "Node came from the runner, not flake.nix: $node_path" >&2; exit 1 ;;
           esac
-          nix develop --command sh -c 'command -v uv' >/dev/null \
-            || { echo "uv is declared in flake.nix but missing from the shell" >&2; exit 1; }
 
       - name: Documentation and Python style
         run: |

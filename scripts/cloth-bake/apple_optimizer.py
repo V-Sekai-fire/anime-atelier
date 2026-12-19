@@ -22,9 +22,8 @@ class AppleOptimizer:
         # NumPy and the native bridge from the ordinary tailored environment.
         metal = Path(os.environ["NEDO_PATH"]).parent / "metal"
         abi = f"python{sys.version_info.major}.{sys.version_info.minor}"
-        sys.path.extend(
-            [str(metal / "src"), str(metal / ".venv" / "lib" / abi / "site-packages")]
-        )
+        site = metal / "env" / ".pixi" / "envs" / "default" / "lib" / abi / "site-packages"
+        sys.path.extend([str(metal / "src"), str(site)])
         import mlx.core as mx
         from nedo_metal.network import graph_neighbors, load_optimizer
 

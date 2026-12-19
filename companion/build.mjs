@@ -27,7 +27,7 @@ const sources=[
   'companion/main.mjs','companion/paths.mjs','companion/ports.mjs','companion/native.mjs','companion/server.mjs','companion/pairing.mjs',
   'services/companion-install.mjs','services/character-catalog.mjs','services/character-pins.json','services/character-download.mjs','services/character-install.mjs',
   'services/character-maps/index.mjs','services/character-maps/bake.mjs','services/character-maps/recipe.json',
-  'services/managed-python.mjs',
+  'services/managed-python.mjs','services/cloth-python.mjs',
   'services/character-tools/setup.mjs','services/character-tools/python.mjs','services/character-tools/projection.py','services/character-tools/results.mjs',
   'services/character-tools/pixi.toml','services/character-tools/pixi.lock',
   'services/character-head/index.mjs','services/character-head/convert.py',
@@ -42,7 +42,8 @@ const sources=[
   'services/hair-python/pixi.toml','services/hair-python/pixi.lock',
   'services/hair-python/cuda/pixi.toml','services/hair-python/cuda/pixi.lock',
   'scripts/speech/metahuman.py','scripts/speech/requirements.txt',
-  ...['solve.py','body.py','body.cpp','fold.py','knit_motion.py','pullover.py','apple_optimizer.py','garment.py','garment_portable.py','setup.sh']
+  ...['solve.py','body.py','body.cpp','fold.py','knit_motion.py','pullover.py','apple_optimizer.py','garment.py','garment_portable.py','setup.sh',
+    'pixi.toml','pixi.lock','metal/pixi.toml','metal/pixi.lock']
     .map(file=>'scripts/cloth-bake/'+file),
   ...['lime','magenta'].flatMap(key=>['front','back','wearerLeft','wearerRight'].map(view=>'public/hair-bust/'+key+'-'+view+'.png')),
   'mcp/SKILL.md','AUTHORS','LICENSE','LICENSES.md','public/body/NOTICE.txt','public/body/LICENSE.txt',
