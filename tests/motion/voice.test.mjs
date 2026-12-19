@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {checkVoice,readVoice,readVoiceFacs,voiceSlot,waveform} from '../../src/motion/voice.js'
+import {checkVoice,lipsyncSlot,readVoice,readVoiceFacs,voiceSlot,waveform} from '../../src/motion/voice.js'
 import {unifiedExpressions} from '../../src/motion/unified-expressions.js'
 
 function pack(names=['jawOpen','blink'],magic='UHV1'){
@@ -70,4 +70,13 @@ test('the Unified Expressions list is unique and has no tracking-vendor names',(
   assert.equal(new Set(unifiedExpressions).size,unifiedExpressions.length)
   assert.ok(unifiedExpressions.every(n=>/^[A-Z][A-Za-z]+$/.test(n)))
   assert.ok(unifiedExpressions.includes('EyeClosedRight')&&unifiedExpressions.includes('JawOpen'))
+})
+test('lip sync takes use their own slot family and the same checks',()=>{
+  const item={id:'c'.repeat(64),name:'Line',duration:1,mime:'audio/wav',peaks:new Array(96).fill(10)}
+  assert.ok(lipsyncSlot('lipsync_'+item.id))
+  assert.ok(!lipsyncSlot('voice_'+item.id)&&!voiceSlot('lipsync_'+item.id))
+  checkVoice('lipsync_'+item.id,item)
+  checkVoice('voice_'+item.id,item)
+  assert.throws(()=>checkVoice('lipsync_'+'d'.repeat(64),item))
+  assert.throws(()=>checkVoice('lipsync_'+item.id,{...item,duration:601}))
 })

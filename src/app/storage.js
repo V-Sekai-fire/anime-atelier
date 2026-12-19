@@ -4,7 +4,7 @@ import {checkNeckFit} from '../survey/neck.js'
 import {tx} from './project-library.js'
 import {athleticKey} from '../epic/definition.js'
 export {listProjects} from './project-library.js'
-import {voiceSlot,checkVoice} from '../motion/voice.js'
+import {voiceSlot,lipsyncSlot,checkVoice} from '../motion/voice.js'
 import {restProfile} from '../extremities/rest-profile.js'
 import {checkedFootDetail} from '../extremities/foot-detail.js'
 import {checkedHandDetail} from '../extremities/hand-detail.js'
@@ -311,7 +311,7 @@ export function normalizeProject(input,library){
   const slots=['outer','head','bottom','body','face','groom',...textureSlots,...legacyTextureSlots,...materialFiles,...referenceSlots,...rigSlots]
   for(const [slot,x] of Object.entries(s.attachments)){
     if(!plain(x)||typeof x.id!=='string'||!/^[0-9a-f]{64}$/.test(x.id))throw Error('Invalid attachment reference')
-    if(voiceSlot(slot))checkVoice(slot,x)
+    if(voiceSlot(slot)||lipsyncSlot(slot))checkVoice(slot,x)
     else if(!slots.includes(slot))throw Error('Invalid attachment reference')
   }
   validateRig(s)

@@ -5,8 +5,10 @@
 import {unifiedExpressions} from './unified-expressions.js'
 export const voiceRate=16000,voiceFps=50,maxVoiceSeconds=600,maxVoiceBytes=64*1024*1024
 export const voiceSlot=key=>/^voice_[0-9a-f]{64}$/.test(key)
+// Lip sync takes (FAC1, Unified Expressions) live beside MetaHuman takes (UHV1).
+export const lipsyncSlot=k=>/^lipsync_[0-9a-f]{64}$/.test(k)
 export function checkVoice(slot,item){
-  if(slot!=='voice_'+item.id||typeof item.name!=='string'||!item.name.trim()||item.name.length>144||
+  if(slot!==(lipsyncSlot(slot)?'lipsync_':'voice_')+item.id||typeof item.name!=='string'||!item.name.trim()||item.name.length>144||
      !Number.isFinite(item.duration)||item.duration<.02||item.duration>maxVoiceSeconds||
      typeof item.mime!=='string'||!/^audio\/[a-z0-9.+_-]{1,64}$/i.test(item.mime)||
      !Array.isArray(item.peaks)||item.peaks.length!==96||item.peaks.some(p=>!Number.isInteger(p)||p<0||p>100))
