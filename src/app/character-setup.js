@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 import {libraryItems} from '../../services/content-catalog.mjs'
 import {characterBase,characterPackages,characterInstallSize,missingCharacter,requiredKeys,sourceManifest} from '../../services/character-catalog.mjs'
-import {managed,modelRoute} from '../../services/package-catalog.mjs'
+import {characters,managed,modelRoute,openCharacterReady,packageBase} from '../../services/package-catalog.mjs'
 import {currentCompanion,ensureCompanion,localFetch} from '../platform/companion.js'
 import {attr,button,div,h,icon,info,span} from './ui.js'
 import {editorFileSize} from './editor-file-size.js'
@@ -32,11 +32,15 @@ async function openSetup({referenceOnly=false,startup=false}){
   const install=button('Download',run,'Download','primary')
   const cancel=button('Close',close,'','secondary')
   const recheck=button('Check again',()=>check(true),'RefreshCw','secondary')
+  // Without the licensed Epic files the editor can still open Momentum
+  // characters from the open character pack (Apache 2.0 and MIT).
+  const openOnly=button('Open character pack only',runOpen,'Download','secondary')
+  openOnly.hidden=true
   const notice=div('character-terms')
-  let task,ready=false,coreReady=false,installed=false,queue=[],verified=[]
+  let task,ready=false,coreReady=false,installed=false,queue=[],verified=[],openQueue=[]
   progress.hidden=install.hidden=recheck.hidden=true
   dialog.append(div('modal-top',h('h2','',icon('Download'),'Editor files')),
-    div('modal-main',title,list,notice,progress,status),div('modal-bottom',recheck,cancel,install))
+    div('modal-main',title,list,notice,progress,status),div('modal-bottom',recheck,cancel,openOnly,install))
   const done=new Promise(resolve=>{
     dialog.onclose=()=>{lifetime.abort();task?.abort();dialog.remove();resolve({ready,coreReady,installed,verified})}
   })
@@ -53,14 +57,17 @@ async function openSetup({referenceOnly=false,startup=false}){
     cancel.disabled=true
     status.textContent='Cancelling…'
   }
-  function render({present,installed:models},missing){
+  function render({present,installed:models,open=[]},missing){
     const groups=referenceOnly?[]:character.filter(item=>item.outputs.some(key=>!present.includes(key)))
     verified=models
     // Local-only packages, such as lip sync, install from their own feature.
     const addons=extras.filter(item=>!item.local&&!(referenceOnly&&item.key)&&!models.includes(item.id))
     addons.push(...missing)
     queue=[...groups,...addons]
-    coreReady=referenceOnly||!missingCharacter(present).length
+    coreReady=referenceOnly||!missingCharacter(present).length||openCharacterReady(open)
+    const openItems=extras.filter(item=>characters[item.id]&&!open.includes(item.key))
+    openOnly.hidden=!startup||!groups.length||!openItems.length
+    openQueue=openItems
     ready=coreReady&&!queue.length
     if(startup&&coreReady&&!ready)cancel.lastElementChild.textContent='Open editor'
     const service=currentCompanion()?.services?.packages
@@ -128,6 +135,11 @@ async function openSetup({referenceOnly=false,startup=false}){
       if(!result.ok||!result.headers.get('content-type')?.includes('application/json'))throw Error('Update the local service to prepare editor files.')
       const data=await result.json()
       if(!Array.isArray(data.installed)||!Array.isArray(data.present))throw Error('Update Companion to prepare editor files.')
+      // The character check covers the Epic files only; the package inventory
+      // also lists the open character pack.
+      const inventory=await localFetch('packages',packageBase,{cache:'no-store',signal:lifetime.signal},{interactive:false})
+        .then(r=>r.ok?r.json():null).catch(()=>null)
+      data.open=Array.isArray(inventory?.present)?inventory.present:[]
       const missing=[]
       let warning=''
       if(!referenceOnly)for(const item of libraryItems){
@@ -149,6 +161,16 @@ async function openSetup({referenceOnly=false,startup=false}){
       status.textContent=error.message
       recheck.hidden=false
     }finally{recheck.disabled=false}
+  }
+  function runOpen(){
+    if(task||!openQueue.length)return
+    queue=openQueue
+    list.replaceChildren(...queue.map(item=>h('li','character-row',span('',item.title),span('hint',packageSize(item.bytes)))))
+    const publishers=new Map(queue.map(item=>[item.publisher,item]))
+    notice.replaceChildren(h('p','hint','By choosing Open character pack only, you agree to the terms from ',
+      [...publishers.values()].flatMap((item,i)=>{const t=terms({...item,license:item.publisher});return i?[' · ',t]:[t]}),'. Momentum characters only.'))
+    openOnly.hidden=true
+    return run()
   }
   async function run(){
     if(task||install.disabled||!queue.length)return

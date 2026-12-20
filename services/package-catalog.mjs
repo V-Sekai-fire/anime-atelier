@@ -83,6 +83,8 @@ export const characters={
 for(const [id,item] of Object.entries(characters))Object.freeze(Object.assign(item,{
   bytes:files[item.key].bytes,sha256:files[item.key].sha256,revision:id+'-v1-'+files[item.key].sha256
 }))
+// The editor can open with these files alone (Momentum characters).
+export const openCharacterReady=present=>Object.values(characters).every(item=>present.includes(item.key))
 export const conversions={
   anatomy:{...groups.anatomy,bytes:2797236,key:'Addons/anatomy/atlas.json',path:'atlas.json',
     url:anatomyArchive.url,

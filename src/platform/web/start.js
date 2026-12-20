@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
+import {openCharacterReady} from '../../../services/package-catalog.mjs'
 import {packFetch,usePageReader} from '../pack-reader.js'
 import {attr,button,div,h,icon,span} from '../../app/ui.js'
 import {editorFrame,sections} from '../../app/frame.js'
@@ -58,11 +59,12 @@ function showFrame(entry){
 async function characterFiles(){
   let present=await nativeFiles()
   if(!present)return
-  if(missingCharacter(present).length){
+  const usable=files=>!missingCharacter(files).length||openCharacterReady(files)
+  if(!usable(present)){
     const {characterSetup}=await import('../../app/character-setup.js')
     if(!(await characterSetup({startup:true}))?.coreReady)return
     present=await nativeFiles()
-    if(!present||missingCharacter(present).length)throw Error('Check the local character installation and reconnect.')
+    if(!present||!usable(present))throw Error('Check the local character installation and reconnect.')
   }
   return present
 }
@@ -86,10 +88,15 @@ async function mount(present,sw){
       direct=pagePack(present,bridge.read)
       usePageReader(direct)
     }
-    const check=await packFetch('/api/atelier/epic-tables',{cache:'no-store'})
-    if(!check.ok||!check.headers.get('content-type')?.includes('application/json'))
-      throw Error('Cannot read the character tables. Check Companion and try again.')
-    const bytes=await check.arrayBuffer()
+    // With only the open character pack there are no Epic tables to read;
+    // the editor then opens Momentum characters with an empty table set.
+    let bytes=new TextEncoder().encode('{}').buffer
+    if(!missingCharacter(present).length){
+      const check=await packFetch('/api/atelier/epic-tables',{cache:'no-store'})
+      if(!check.ok||!check.headers.get('content-type')?.includes('application/json'))
+        throw Error('Cannot read the character tables. Check Companion and try again.')
+      bytes=await check.arrayBuffer()
+    }
     if(direct)await direct.prepare(bytes)
     setPackVersion(await digest(bytes))
     mountPackages(present,true)
