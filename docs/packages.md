@@ -26,6 +26,10 @@ Anime Atelier generates both tooth arches, gums and enamel colors locally for th
 
 The lip sync package is installed separately from the editor files, when a voice is first baked on a character that uses face shapes. Companion downloads the LAM-A2E model from [chibifire/lam-a2e-onnx](https://huggingface.co/chibifire/lam-a2e-onnx) at a pinned revision, checks its size and SHA-256, then installs a private NumPy and ONNX Runtime environment and runs a short self-test. Settings checks the model by size and the runtime by its interpreter; every bake checks the model digest again. See the [license and notice](../public/licenses/LAM-A2E.txt).
 
+### Open Character Pack
+
+Without the licensed character pack, the editor offers **Download open character pack** at startup and opens Momentum characters. Companion downloads three files from the [`open-character-v1` release](https://github.com/V-Sekai-fire/anime-atelier/releases/tag/open-character-v1) and checks each SHA-256: the Momentum Human Rig v1.2.2 body (Apache 2.0), repacked unchanged by `scripts/body/pack.py`, and the skin and shading maps that `scripts/body/studio-maps.mjs` computes from it. Both scripts are reproducible. See the [notice](../public/licenses/Open-Character.txt).
+
 ### What a New Computer Still Needs
 
 Petite’s authored measurements and clothing designs remain in the source tree. Companion prepares the underlying mesh and rig.
