@@ -79,7 +79,7 @@ function evaluate(body,s,extra) {
   const values={...body.defaults,...s.targets}
   const poseDeltas=new Float32Array(130)
   for(const [key,v] of Object.entries(s.angles))if(+key>=0&&+key<130)poseDeltas[+key]=Number(v)*Math.PI/180
-  const m=body.evaluate(values,s.pose,{correctives:s.correctives,poseDeltas,angles:s.angles,translations:s.translations,posePreview:extra.posePreview})
+  const m=body.evaluate(values,s.pose,{correctives:s.correctives,poseDeltas,angles:s.angles,translations:s.translations,posePreview:extra.posePreview,expressions:extra.expressions})
   return {...m,values,stature:values.height}
 }
 
