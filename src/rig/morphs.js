@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 import epicTables from '../epic/tables.js'
-const poses=epicTables['rig/mapping.json']
+const poses=epicTables['rig/mapping.json']??[]
 import {gzipSync,gunzipSync} from 'fflate'
 import {LIDS,LASH} from '../head/archive.js'
 export {poses}

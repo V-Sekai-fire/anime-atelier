@@ -50,7 +50,7 @@ const sources=[
   'mcp/SKILL.md','AUTHORS','LICENSE','LICENSES.md','public/body/NOTICE.txt','public/body/LICENSE.txt',
   'public/hair-solver/NOTICE.txt','public/hair-solver/LICENSE',
   ...['index.html','Anime-Atelier.txt','Unreal-Engine.txt','OpenRigLogic.txt','NixieFX.txt','BodyParts3D.txt',
-    'MediaPipe.txt','LAM-A2E.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
+    'MediaPipe.txt','Open-Character.txt','LAM-A2E.txt','Native-Web.txt','SeparableSSS.txt','Dependencies.txt'].map(file=>'public/licenses/'+file)
 ]
 
 // Use the actual bundle graph, including transitive packages the browser

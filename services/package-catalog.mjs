@@ -67,6 +67,22 @@ export const voices={
 }
 for(const item of Object.values(voices))Object.freeze(item)
 Object.freeze(voices)
+// The open character pack replaces the Epic data for Momentum characters.
+// Published on this repository's releases; see scripts/body/pack.py and
+// scripts/body/studio-maps.mjs for how each file is made.
+const openRelease='https://github.com/V-Sekai-fire/anime-atelier/releases/download/open-character-v1/'
+const openPack=(title,file,key,license,terms)=>({title,publisher:'Meta · Anime Atelier',license,terms,
+  source:'https://github.com/V-Sekai-fire/anime-atelier/releases/tag/open-character-v1',
+  url:openRelease+file,key,path:'open-character-'+file,direct:true,
+  use:'Open character pack for Momentum characters. Replaces the Epic Games character data.'})
+export const characters={
+  openBody:openPack('Open character body','momentum.fmr','Addons/body/momentum.fmr','Apache 2.0','./body/NOTICE.txt'),
+  openSkin:openPack('Open character skin optics','momentum.skin','Addons/studio/momentum.skin','MIT','./licenses/Open-Character.txt'),
+  openShade:openPack('Open character shading','momentum.ao','Addons/studio/momentum.ao','MIT','./licenses/Open-Character.txt')
+}
+for(const [id,item] of Object.entries(characters))Object.freeze(Object.assign(item,{
+  bytes:files[item.key].bytes,sha256:files[item.key].sha256,revision:id+'-v1-'+files[item.key].sha256
+}))
 export const conversions={
   anatomy:{...groups.anatomy,bytes:2797236,key:'Addons/anatomy/atlas.json',path:'atlas.json',
     url:anatomyArchive.url,
@@ -75,7 +91,7 @@ export const conversions={
 for(const [id,item] of Object.entries(conversions))Object.freeze(Object.assign(item,{
   revision:id+'-v1-'+files[item.key].sha256
 }))
-export const managed=Object.freeze({...models,...voices,...conversions})
+export const managed=Object.freeze({...models,...voices,...characters,...conversions})
 
 export const packageRoutes=new Map([
   [packageBase,['GET']],

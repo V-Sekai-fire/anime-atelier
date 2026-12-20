@@ -11,6 +11,9 @@ function allowedRedirect(original,url){
   if(url.protocol!=='https:'||url.username||url.password||url.port)return false
   if(url.host===original.host)return true
   if(original.host==='www.dropbox.com')return url.host==='dl.dropboxusercontent.com'||url.host.endsWith('.dl.dropboxusercontent.com')
+  // GitHub release assets are served from one storage host.
+  if(original.host==='github.com'&&/^\/[^/]+\/[^/]+\/releases\/download\//.test(original.pathname))
+    return url.host==='release-assets.githubusercontent.com'||url.host==='objects.githubusercontent.com'
   return original.host==='huggingface.co'&&url.host.endsWith('.hf.co')
 }
 

@@ -64,18 +64,29 @@ async function start(){
       if(!legacy&&(!response.ok||missingCharacter((await response.json()).present).length))
         throw Error('Local character files need preparation.')
     }
-    await import('./epic/tables.js')
+    const {epicAvailable}=await import('./epic/tables.js')
+    if(!epicAvailable)throw Error('Epic character data unavailable.')
   }catch{
+    if(await openPackReady())return open()
     const panel=document.createElement('section')
     panel.className='pack-message'
     panel.innerHTML=`<img src="./atelier.png" alt="" width="44" height="44">
-      <h1>Local character data required</h1>
-      <p>This edition of Anime Atelier needs a licensed character pack. The pack is stored separately from the editor.</p>
+      <h1>Character data required</h1>
+      <p>Download the open character pack (Momentum Human Rig, Apache 2.0, about 43 MB) to start with Momentum characters, or set up the licensed character pack.</p>
       <p>Choose Set up packages to download missing character files.</p>
       <button type="button">Try again</button> <a href="./licenses/index.html">Licenses and credits</a>`
     if(web)panel.querySelectorAll('p')[1].textContent='Reconnect the local character pack and check its Runtime and Tables folders.'
     const retry=panel.querySelector('button')
     retry.onclick=()=>location.reload()
+    const openButton=document.createElement('button')
+    openButton.type='button'
+    openButton.textContent='Download open character pack'
+    openButton.onclick=async()=>{
+      openButton.disabled=true
+      try{await installOpenPack(text=>{panel.querySelectorAll('p')[1].textContent=text});location.reload()}
+      catch(error){panel.querySelectorAll('p')[1].textContent=error.message;openButton.disabled=false}
+    }
+    retry.before(openButton)
     if(!web){
       const setup=document.createElement('button')
       setup.type='button'
@@ -92,7 +103,26 @@ async function start(){
     app.replaceChildren(panel)
     return
   }
-  await entries[entry](choice)
-  if(document.documentElement.dataset.ready==='true')editorReady?.()
+  return open()
+  async function open(){
+    await entries[entry](choice)
+    if(document.documentElement.dataset.ready==='true')editorReady?.()
+  }
+}
+// Momentum characters need the momentum file group: the open character
+// pack or an equivalent local pack.
+async function openPackReady(){
+  try{
+    const {packageStatus}=await import('./platform/packages.js')
+    const momentum=(await packageStatus()).groups?.momentum
+    return !!momentum&&momentum.count>0&&momentum.missing.length===0
+  }catch{return false}
+}
+async function installOpenPack(report){
+  const [{characters,modelRoute},{transferPackage,packageSize},{ensureCompanion}]=await Promise.all([
+    import('../services/package-catalog.mjs'),import('./app/package-install.js'),import('./platform/companion.js')])
+  if(!await ensureCompanion('packages'))throw Error('Connect Companion to download the open character pack.')
+  for(const [id,item] of Object.entries(characters))
+    await transferPackage(item,modelRoute(id),undefined,bytes=>report(item.title+' · '+packageSize(bytes)+' / '+packageSize(item.bytes)))
 }
 start()

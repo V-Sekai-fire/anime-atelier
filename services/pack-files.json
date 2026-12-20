@@ -197,12 +197,12 @@
   "Addons/studio/momentum.skin": {
     "group": "momentum",
     "bytes": 151332,
-    "sha256": "fd1456282243520b3a3e1eaac7745553ef23e14ab4e09fab799ec3655db57891"
+    "sha256": "b67f26cf6943fd3343f4fb974be0961329ab43fca59921a0e1e943a9f348c198"
   },
   "Addons/studio/momentum.ao": {
     "group": "momentum",
     "bytes": 151332,
-    "sha256": "bc3e98ab6d5f196c531393b533dfcf030d2b22a94db468da1cb8d2f1b36817c4"
+    "sha256": "394f057853934739ef6b2734c5720081c97118cdde2be8b049ff3c5edfa1c9b6"
   },
   "Addons/stockings/stocking-folds.png": {
     "group": "stockings",
