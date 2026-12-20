@@ -23,7 +23,7 @@ const ids=new Map(Object.keys(managed).map(id=>[modelRoute(id),id]))
 // only after review, in a private staging directory on the same volume.
 async function install(id,root,download,progress,signal){
   const item=managed[id],target=join(root,item.path)
-  if(!item.key)return download(target,item,progress,signal)
+  if(!item.key||item.direct)return download(target,item,progress,signal)
   if(id!=='anatomy')throw Error('Unknown converter.')
   const {convertAtlas}=await import('./package-convert.mjs')
   const temp=await mkdtemp(join(root,'.prepare-'))

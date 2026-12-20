@@ -8,7 +8,7 @@ import {generatedKeys,managedFolder} from './character-catalog.mjs'
 import {contentFiles} from './content-catalog.mjs'
 import {epicRoot,modelRoot} from './epic-paths.mjs'
 import files from './pack-files.json' with {type:'json'}
-import {expectedHash,matchesHash,entries,managed,conversions} from './package-catalog.mjs'
+import {expectedHash,matchesHash,entries,managed,characters,conversions} from './package-catalog.mjs'
 
 export {modelRoot}
 export function validate(bytes,record){
@@ -42,7 +42,7 @@ export function readModel(id,root=modelRoot){
   return readVerified(root,item.path,item.key?files[item.key]:item)
 }
 
-const supplements=new Map(Object.entries(conversions).map(([id,item])=>[item.key,id]))
+const supplements=new Map(Object.entries({...characters,...conversions}).map(([id,item])=>[item.key,id]))
 const extras=entries.filter(([key])=>!generatedKeys.has(key))
 const libraryPath=key=>join('Library',files[key].sha256)
 export async function readMountedFile(key,pack,root=modelRoot,source){
@@ -88,6 +88,9 @@ export async function availableMountedFiles(pack=epicRoot,root=modelRoot,source)
   if(source)for(const key of await discover(source,extras))present.add(key)
   const library=[...contentFiles.keys()].map(key=>[key,files[key]])
   for(const key of await discover(root,library,libraryPath))present.add(key)
+  // Installed open character files stand in for the same pack keys.
+  for(const key of await discover(root,[...supplements].filter(([,id])=>characters[id]).map(([key,id])=>[key,files[key]]),
+    key=>characters[supplements.get(key)].path))present.add(key)
   await Promise.all([...generatedKeys].map(async([key,id])=>{
     if(present.has(key))return
     try{

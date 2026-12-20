@@ -1,0 +1,17 @@
+Anime Atelier open character pack v1 (github.com/V-Sekai-fire/anime-atelier/releases/tag/open-character-v1)
+
+Replaces the Epic Games character data for the Momentum Human Rig engine. No
+file in this pack contains or derives from Epic Games or MetaHuman material.
+
+momentum.fmr
+  Momentum Human Rig v1.2.2 (Meta Platforms, Inc.), Apache License 2.0.
+  Source: https://github.com/facebookresearch/MHR/releases/tag/v1.2.2
+  (rig.npz and lod0.npz from the release assets). Repacked without changes to
+  the model data by scripts/body/pack.py in V-Sekai-fire/anime-atelier.
+  The build is reproducible: SHA-256 b584baefddb3e20e293329398f0d48749d9733900e2080cacdb0b72e6a4e5336.
+  License: MHR-LICENSE.txt.
+
+momentum.skin, momentum.ao
+  Per-vertex skin curvature, tissue thickness, visibility and cavity, computed
+  from the MHR rest mesh by scripts/body/studio-maps.mjs in
+  V-Sekai-fire/anime-atelier. Copyright 2026 chibifire, MIT License.

@@ -22,6 +22,7 @@ licenses/Dependencies.txt
 licenses/Anime-Atelier.txt
 licenses/LAM-A2E.txt
 licenses/MediaPipe.txt
+licenses/Open-Character.txt
 licenses/Native-Web.txt
 licenses/NixieFX.txt
 licenses/OpenRigLogic.txt
