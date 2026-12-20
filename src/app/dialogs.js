@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 chibifire
 // SPDX-License-Identifier: MIT
 import {assetTerms} from './asset-terms.js'
+import {epicAvailable} from '../epic/tables.js'
 import {showAbout} from './about.js'
 import {settingsDialog} from './settings/dialog.js'
 import {legacyDraft,assemblyIncludesProject,projectTypes} from './storage.js'
@@ -143,7 +144,7 @@ export function bindDialogs(ctx){
   }
   ctx.changeEngine=()=>{
     const {main,close}=modal('Choose a body engine')
-    for(const [key,name] of Object.entries(engines))main.append(action(name,key==='epic'?'MetaHuman body, face, rig and wardrobe':'Momentum parametric body and pose preview',key==='epic'?'UserRound':'PersonStanding',async()=>{
+    for(const [key,name] of Object.entries(engines))if(key!=='epic'||epicAvailable)main.append(action(name,key==='epic'?'MetaHuman body, face, rig and wardrobe':'Momentum parametric body and pose preview',key==='epic'?'UserRound':'PersonStanding',async()=>{
       close()
       if(key!==ctx.s.engine)ctx.task('Preparing model…',()=>ctx.replace(stateFor(undefined,key),{newProject:true,tab:'Body',sub:'Params'}))
     }))

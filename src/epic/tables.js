@@ -31,4 +31,10 @@ function workerTables(){
 }
 
 const inWorker=typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis instanceof DedicatedWorkerGlobalScope
-export default inWorker?(inheritedTables??(workerPack&&await workerPack)??workerTables()):await readTables()
+// Momentum characters run from the open character pack. Without the licensed
+// Epic data the page gets an empty table set and epicAvailable is false.
+let available=true
+const loaded=inWorker?(inheritedTables??(workerPack&&await workerPack)??workerTables()):
+  await readTables().catch(()=>{available=false;return {}})
+export const epicAvailable=available
+export default loaded

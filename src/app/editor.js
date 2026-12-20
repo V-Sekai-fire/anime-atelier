@@ -23,6 +23,7 @@ import {eyePlayback} from '../app/eye-playback.js'
 import {dynamics,isLab} from './dynamics.js'
 import {footLift} from './foot-lift.js'
 import {motionPlayback} from './motion.js'
+import {epicAvailable} from '../epic/tables.js'
 import {lipsyncPlayback} from './lipsync-panel.js'
 import './editor.css'
 import {createStage} from '../studio/stage.js'
@@ -794,7 +795,7 @@ export async function start(choice){
     const prev=record?.state
     let origin
     const key=params.get('source')==='creator'?'neutral':params.get('preset')||choice?.preset||preview?.key
-    const engine=(params.get('engine')||choice?.engine||preview?.engine||(!key&&(workspace?.engine||prev?.engine)))==='momentum'?'momentum':'epic'
+    const engine=!epicAvailable||(params.get('engine')||choice?.engine||preview?.engine||(!key&&(workspace?.engine||prev?.engine)))==='momentum'?'momentum':'epic'
     // Engine progress ends before the project, materials and viewport are ready.
     const data=await engineFor(engine,f=>advance(Math.round(5+70*f),f>.59?'Preparing face and rig…':'Reading body model…'))
     advance(80,'Opening project…')
@@ -890,7 +891,7 @@ export async function start(choice){
     catch(e){
       console.error(e)
       warning='Project unavailable. Open a saved project or import a bundled copy.'
-      await ctx.setup(stateFor(undefined,'epic'))
+      await ctx.setup(stateFor(undefined,epicAvailable?'epic':'momentum'))
     }
     advance(95,'Finishing setup…')
     if(params.has('view'))ctx.view.orient(params.get('view'),false)

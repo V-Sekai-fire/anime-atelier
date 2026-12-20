@@ -7,11 +7,12 @@ import {balanceShoulders} from './shoulders.js'
 import {gunzipSync} from 'fflate'
 import {drivers,twists,count,packed} from './solver-data.js'
 
-const blob=gunzipSync(Uint8Array.from(atob(packed),c=>c.charCodeAt(0)))
-const rows=new Uint16Array(blob.buffer,blob.byteOffset,count)
-const columns=new Uint16Array(blob.buffer,blob.byteOffset+count*2,count)
-const basis=new Float32Array(blob.buffer,blob.byteOffset+count*4,count*16)
-const setups=Object.entries(twists).map(([j,rules])=>[Number(j),rules])
+// Empty without the Epic data; only MetaHuman bodies use these correctives.
+const blob=packed?gunzipSync(Uint8Array.from(atob(packed),c=>c.charCodeAt(0))):new Uint8Array(0)
+const rows=new Uint16Array(blob.buffer,blob.byteOffset,count??0)
+const columns=new Uint16Array(blob.buffer,blob.byteOffset+(count??0)*2,count??0)
+const basis=new Float32Array(blob.buffer,blob.byteOffset+(count??0)*4,(count??0)*16)
+const setups=Object.entries(twists??{}).map(([j,rules])=>[Number(j),rules])
 // Joint metadata in the matching body DNA specifies quaternion blending.
 // Each sparse rotation column supplies one XYZ vector in radians. Group the
 // three components by joint and solver control once, in native column order.
