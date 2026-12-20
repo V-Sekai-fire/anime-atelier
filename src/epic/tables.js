@@ -36,5 +36,5 @@ const inWorker=typeof DedicatedWorkerGlobalScope!=='undefined'&&globalThis insta
 let available=true
 const loaded=inWorker?(inheritedTables??(workerPack&&await workerPack)??workerTables()):
   await readTables().catch(()=>{available=false;return {}})
-export const epicAvailable=available
+export const epicAvailable=available&&Object.keys(loaded).length>0
 export default loaded
